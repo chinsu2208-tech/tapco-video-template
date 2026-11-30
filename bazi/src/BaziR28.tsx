@@ -62,9 +62,9 @@ const S3: React.FC<SP> = ({t}) => (
           <g>
             <rect x={-80} y={-200} width={160} height={400} rx={18} fill={PF[i]} {...L} />
             <text y={-152} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={38} fill={P.navy}>{n}</text>
-            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 13.4 ? P.yellow : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 13.4 ? P.yellow : P.white} {...L} strokeWidth={5} />
             <text y={-46} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 13.4 ? 'can' : '?'}</text>
-            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 14.0 ? P.mint : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 14.0 ? P.mint : P.white} {...L} strokeWidth={5} />
             <text y={108} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 14.0 ? 'chi' : '?'}</text>
           </g>
         </Pop>
@@ -100,10 +100,10 @@ const S5: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={20.3} x={270} y={1360} s={0.9}><Person c={P.yellow} mood="smile" /></Pop>
       <Pop t={t} at={22.6} x={270} y={870} s={0.9}><Calendar label="đều đặn" /></Pop>
-      <Lbl at={23.0} t={t} x={270} y={1080} w={250} fill="#fff" r={-2} size={34}>ổn định</Lbl>
+      <Lbl at={23.0} t={t} x={270} y={1080} w={250} fill={P.white} r={-2} size={34}>ổn định</Lbl>
       <Pop t={t} at={20.6} x={730} y={1360} s={0.9}><Person c={P.coral} mood="talk" /></Pop>
       <Pop t={t} at={24.1} x={730} y={880} s={0.9}><Gear r={90} c={P.coral} rot={(t - 24) * 70} /></Pop>
-      <Lbl at={24.5} t={t} x={730} y={1080} w={250} fill="#fff" r={2} size={34}>thay đổi</Lbl>
+      <Lbl at={24.5} t={t} x={730} y={1080} w={250} fill={P.white} r={2} size={34}>thay đổi</Lbl>
       <Pop t={t} at={20.4} x={500} y={1220}><TT size={60}>≠</TT></Pop>
     </g>
   </g>
@@ -121,7 +121,7 @@ const S6: React.FC<SP> = ({t}) => {
         <path d="M880 760 V1320" stroke={P.red} strokeWidth={8} strokeLinecap="round" opacity={A(t, 26.0)} />
         <g opacity={A(t, 26.9)} transform={`translate(${200 + run * 560} 890) scale(0.75)`}><Person c={P.mint} mood="smile" /></g>
         <g opacity={A(t, 26.9)} transform={`translate(${200 + run * 120} 1170) scale(0.75)`}><Person c={P.blue} mood="flat" /></g>
-        <Lbl at={28.2} t={t} x={640} y={1040} w={440} fill="#fff" r={-1} size={34}>chưa chắc vì giỏi hơn</Lbl>
+        <Lbl at={28.2} t={t} x={640} y={1040} w={440} fill={P.white} r={-1} size={34}>chưa chắc vì giỏi hơn</Lbl>
         <Pop t={t} at={30.1} x={330} y={1400} s={0.6}><Gear c={P.mint} rot={(t - 30) * 60} /></Pop>
         <Pop t={t} at={30.3} x={520} y={1400} s={0.45}><Gear c={P.blue} rot={-(t - 30) * 90} /></Pop>
         <Lbl at={30.6} t={t} x={740} y={1400} w={300} fill={P.yellow} r={2} size={32}>vận hành khác</Lbl>

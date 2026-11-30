@@ -31,7 +31,7 @@ const Talisman: React.FC = () => (
 const Pillow: React.FC = () => (
   <g>
     <rect x={-210} y={-20} width={420} height={110} rx={20} fill={P.blue} {...L} />
-    <path d="M-170 -20 C-170 -80 -40 -80 -40 -20Z" fill="#fff" {...L} strokeWidth={5} />
+    <path d="M-170 -20 C-170 -80 -40 -80 -40 -20Z" fill={P.white} {...L} strokeWidth={5} />
   </g>
 );
 const Moon: React.FC = () => <path d="M20 -60 A60 60 0 1 0 60 30 A48 48 0 1 1 20 -60Z" fill={P.yellow} {...L} strokeWidth={5} />;
@@ -43,7 +43,7 @@ const S1: React.FC<SP> = ({t}) => (
     <Head t={t} at={0.05} note="Mới tìm hiểu bát tự?" text="Hỷ dụng thần" size={140} />
     <g filter="url(#wob)">
       <Pop t={t} at={3.8} x={500} y={720} r={-2}>
-        <Tag w={520} h={170} fill="#fff">
+        <Tag w={520} h={170} fill={P.white}>
           <text y={10} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={84} fill={P.navy}>喜用神</text>
           <text y={60} textAnchor="middle" fontFamily={H} fontWeight={700} fontSize={34} fill={P.navy}>hỷ dụng thần</text>
         </Tag>
@@ -72,12 +72,12 @@ const S2: React.FC<SP> = ({t}) => {
           <g transform={`rotate(${tip})`}>
             <path d="M-270 0 H270" stroke={P.navy} strokeWidth={9} strokeLinecap="round" />
             <g transform={`translate(-270 0) rotate(${-tip})`}>
-              <path d="M-80 0 Q0 60 80 0Z" fill="#fff" {...L} strokeWidth={5} />
+              <path d="M-80 0 Q0 60 80 0Z" fill={P.white} {...L} strokeWidth={5} />
               <g transform="translate(-28 -42)"><ElBall el="Hỏa" r={40} /></g>
               <g transform="translate(30 -42)"><ElBall el="Hỏa" r={40} /></g>
             </g>
             <g transform={`translate(270 0) rotate(${-tip})`}>
-              <path d="M-80 0 Q0 60 80 0Z" fill="#fff" {...L} strokeWidth={5} />
+              <path d="M-80 0 Q0 60 80 0Z" fill={P.white} {...L} strokeWidth={5} />
               <g opacity={add} transform={`translate(0 ${-42 - 160 * (1 - add)})`}><ElBall el="Thủy" r={40} /></g>
             </g>
           </g>
@@ -89,7 +89,7 @@ const S2: React.FC<SP> = ({t}) => {
           <Pop t={t} at={12.6} x={330} y={1200}><Gear r={95} c={P.mint} rot={(t - 12.6) * 40} /></Pop>
           <Pop t={t} at={12.9} x={520} y={1310}><Gear r={65} c={P.yellow} rot={-(t - 12.6) * 60 + 20} /></Pop>
         </g>
-        <Lbl at={13.3} t={t} x={720} y={1190} w={300} fill="#fff" r={-2} size={40}>bổ trợ</Lbl>
+        <Lbl at={13.3} t={t} x={720} y={1190} w={300} fill={P.white} r={-2} size={40}>bổ trợ</Lbl>
         <Lbl at={14.5} t={t} x={500} y={1460} w={560} fill={P.yellow} r={1} size={36}>cho cách bạn vận hành</Lbl>
         <Note t={t} at={9.0} x={500} y={1050}>ví dụ minh hoạ, không phải lá số thật</Note>
       </g>
@@ -115,7 +115,7 @@ const S3: React.FC<SP> = ({t}) => {
         <Pop t={t} at={20.2} x={530} y={1240}><Tick /></Pop>
         <Pop t={t} at={20.9} x={740} y={1150} r={6}><Talisman /></Pop>
         <Pop t={t} at={21.6} x={810} y={1010}><Cross /></Pop>
-        <Lbl at={21.8} t={t} x={720} y={1360} w={220} fill="#fff" r={3} size={36}>lá bùa</Lbl>
+        <Lbl at={21.8} t={t} x={720} y={1360} w={220} fill={P.white} r={3} size={36}>lá bùa</Lbl>
       </g>
     </g>
   );
@@ -138,7 +138,7 @@ const S4: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={22.8} x={300} y={880} r={-6}><Talisman /></Pop>
         <Pop t={t} at={23.2} x={600} y={860} s={1.1}><Clover /></Pop>
-        <Pop t={t} at={24.4} x={500} y={1200} r={-1}><Tag w={560} h={110} fill="#fff"><TT size={50} y={18}>bùa may mắn</TT></Tag></Pop>
+        <Pop t={t} at={24.4} x={500} y={1200} r={-1}><Tag w={560} h={110} fill={P.white}><TT size={50} y={18}>bùa may mắn</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M220 1220 L${220 + 560 * strike} 1180`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={25.7} x={820} y={1150}><Cross /></Pop>
       </g>
@@ -160,7 +160,7 @@ const S5: React.FC<SP> = ({t}) => {
           {[0, 1, 2].map(k => <path key={k} d={`M${120 + k * 40} ${1180 + k * 50} q50 -24 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0`} stroke={P.blue} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8 - k * 0.2} />)}
           <g transform={`translate(500 ${1100 + bob}) rotate(${tilt})`}>
             <path d="M0 -320 V-40" stroke={P.navy} strokeWidth={8} strokeLinecap="round" />
-            <path d="M8 -310 L160 -110 H8Z" fill="#fff" {...L} strokeWidth={5} />
+            <path d="M8 -310 L160 -110 H8Z" fill={P.white} {...L} strokeWidth={5} />
             <path d="M-300 -40 H300 L230 70 H-230Z" fill={P.orange} {...L} />
             <g transform="translate(-180 -90)"><ElBall el="Kim" r={44} /></g>
             <g transform="translate(-90 -90)"><ElBall el="Kim" r={44} /></g>
@@ -185,7 +185,7 @@ const S6: React.FC<SP> = ({t}) => (
       <Pop t={t} at={34.9} x={260} y={760}><Coin r={80} /></Pop>
       <Lbl at={35.0} t={t} x={260} y={910} w={250} fill={P.yellow} r={-2} size={36}>tiền bạc</Lbl>
       <Pop t={t} at={35.6} x={720} y={770} s={0.75}><Briefcase /></Pop>
-      <Lbl at={35.7} t={t} x={720} y={910} w={270} fill="#fff" r={2} size={36}>công việc</Lbl>
+      <Lbl at={35.7} t={t} x={720} y={910} w={270} fill={P.white} r={2} size={36}>công việc</Lbl>
       <Pop t={t} at={36.4} x={260} y={1150} s={0.6} r={-3}><Block txt="áp lực" w={420} /></Pop>
       <Pop t={t} at={38.3} x={650} y={1170} s={0.7}><Person c={P.blue} /></Pop>
       <Pop t={t} at={38.5} x={800} y={1170} s={0.7}><Person c={P.coral} /></Pop>

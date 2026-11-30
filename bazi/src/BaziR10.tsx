@@ -18,7 +18,7 @@ const S1: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={0.6} x={620} y={1300} s={1.35}><Person c={P.coral} mood="smile" /></Pop>
         {Array.from({length: 5}).map((_, i) => i < n ? <g key={i} transform={`translate(${260 + (i % 2 ? 14 : -10)} ${1340 - i * 66}) rotate(${(i % 2 ? 3 : -3)})`} opacity={A(t, 1.8 + (i - 1) * 0.65, 0.25)}><Book c={BOOKC[i]} /></g> : null)}
-        <Lbl at={2.8} t={t} x={300} y={760} w={360} fill="#fff" r={-3} size={38}>chưa xong…</Lbl>
+        <Lbl at={2.8} t={t} x={300} y={760} w={360} fill={P.white} r={-3} size={38}>chưa xong…</Lbl>
         <Lbl at={4.0} t={t} x={680} y={720} w={380} fill={P.yellow} r={2} size={38}>đăng ký tiếp!</Lbl>
         <Pop t={t} at={7.0} x={860} y={1300} s={1.0}><Person c={P.mint} mood="smile" /></Pop>
         <g opacity={A(t, 7.3)}><path d="M800 1180 Q760 1150 720 1170" fill="none" stroke={P.navy} strokeWidth={8} strokeLinecap="round" /></g>
@@ -77,11 +77,11 @@ const S4: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <TermCard t={t} at={22.9} x={290} y={770} vi="Chính Ấn" han="正印" fill={P.mint} r={-2} />
       <Pop t={t} at={24.6} x={290} y={1060} s={0.9}><Steps /></Pop>
-      <Lbl at={24.6} t={t} x={290} y={1200} w={300} fill="#fff" r={-2} size={38}>bài bản</Lbl>
+      <Lbl at={24.6} t={t} x={290} y={1200} w={300} fill={P.white} r={-2} size={38}>bài bản</Lbl>
       <Lbl at={25.4} t={t} x={290} y={1310} w={300} fill={P.yellow} r={2} size={38}>hệ thống</Lbl>
       <TermCard t={t} at={26.25} x={730} y={770} vi="Thiên Ấn" han="偏印" fill={P.coral} r={2} />
       <g transform="translate(730 1060)" opacity={A(t, 27.7)}><Trail k={A(t, 27.7, 0.8)} /></g>
-      <Lbl at={27.8} t={t} x={730} y={1200} w={300} fill="#fff" r={2} size={38}>lối riêng</Lbl>
+      <Lbl at={27.8} t={t} x={730} y={1200} w={300} fill={P.white} r={2} size={38}>lối riêng</Lbl>
       <Lbl at={28.7} t={t} x={730} y={1310} w={320} fill={P.yellow} r={-2} size={38}>tự tìm hướng</Lbl>
     </g>
   </g>
@@ -99,11 +99,11 @@ const S5: React.FC<SP> = ({t}) => {
         <Pop t={t} at={32.0} x={400} y={1040} s={1.1} r={-8}><Person c={P.blue} mood="flat" /></Pop>
         <Lbl at={34.6} t={t} x={300} y={1180} w={300} fill={P.mint} r={-2} size={40}>chỗ dựa</Lbl>
         {Array.from({length: 4}).map((_, i) => i < n ? <g key={i} transform={`translate(${700 + (i % 2 ? 10 : -10)} ${1000 - i * 64})`}><Book c={BOOKC[i + 1]} w={220} /></g> : null)}
-        <Lbl at={36.8} t={t} x={700} y={1100} w={300} fill="#fff" r={2} size={40}>học thêm</Lbl>
+        <Lbl at={36.8} t={t} x={700} y={1100} w={300} fill={P.white} r={2} size={40}>học thêm</Lbl>
         <Pop t={t} at={37.9} x={700} y={620} s={0.85}><Shield /></Pop>
         <Lbl at={38.3} t={t} x={720} y={480} w={300} fill={P.yellow} r={-2} size={36}>an toàn</Lbl>
         <Pop t={t} at={39.0} x={260} y={1340} s={0.55}><Briefcase /></Pop>
-        <Lbl at={39.2} t={t} x={300} y={1450} w={300} fill="#fff" r={-1} size={36}>công việc</Lbl>
+        <Lbl at={39.2} t={t} x={300} y={1450} w={300} fill={P.white} r={-1} size={36}>công việc</Lbl>
         <Lbl at={40.7} t={t} x={690} y={1400} w={400} fill={P.coral} r={2} size={36}>áp lực cuộc sống</Lbl>
       </g>
     </g>

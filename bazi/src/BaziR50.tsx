@@ -36,7 +36,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={5.3} note="Ít người để ý" text="Nhật chủ" size={145} />
     <g filter="url(#wob)">
       <Pop t={t} at={6.6} x={310} y={950} r={-3}><LaSo /></Pop>
-      <Lbl at={7.6} t={t} x={310} y={1210} w={280} fill="#fff" r={2} size={34}>trong lá số</Lbl>
+      <Lbl at={7.6} t={t} x={310} y={1210} w={280} fill={P.white} r={2} size={34}>trong lá số</Lbl>
       <Pop t={t} at={9.1} x={680} y={950}><g><circle r={120} fill={P.yellow} {...L} /><TT size={40} y={14}>nhật chủ</TT></g></Pop>
       <Lbl at={9.6} t={t} x={680} y={1150} w={260} fill={P.mint} r={-2} size={34}>chìa khoá</Lbl>
     </g>
@@ -53,7 +53,7 @@ const S3: React.FC<SP> = ({t}) => (
       {PIL.map((n, i) => (
         <Pop key={n} t={t} at={PAT[i]} x={150 + i * 200} y={930} s={0.85}><Pillar name={n} fill={PF[i]} /></Pop>
       ))}
-      <Lbl at={14.6} t={t} x={300} y={1180} w={280} fill="#fff" r={-2} size={34}>trên: thiên can</Lbl>
+      <Lbl at={14.6} t={t} x={300} y={1180} w={280} fill={P.white} r={-2} size={34}>trên: thiên can</Lbl>
       <Lbl at={15.6} t={t} x={660} y={1180} w={280} fill={P.yellow} r={2} size={34}>dưới: địa chi</Lbl>
       <Note t={t} at={11} x={450} y={1300} size={26}>khung trống · chưa có lá số thật</Note>
     </g>
@@ -67,7 +67,7 @@ const S4: React.FC<SP> = ({t}) => (
     <Head t={t} at={16.7} note="Can trụ ngày" text="Là nhật chủ" size={125} />
     <g filter="url(#wob)">
       <Pop t={t} at={17.0} x={250} y={930} s={0.85}><Pillar name="ngày" fill={P.coral} hi={A(t, 18.2, 0.4)} /></Pop>
-      <Lbl at={18.6} t={t} x={250} y={1180} w={260} fill="#fff" r={-2} size={34}>= nhật chủ</Lbl>
+      <Lbl at={18.6} t={t} x={250} y={1180} w={260} fill={P.white} r={-2} size={34}>= nhật chủ</Lbl>
       <Pop t={t} at={19.6} x={640} y={900} s={0.62} r={2}><GZ can="Quý" chi="Dậu" year="1993" /></Pop>
       <Note t={t} at={20.2} x={640} y={1090} size={26}>đây là trụ năm</Note>
       <Pop t={t} at={22.4} x={640} y={1260} s={0.7}><Drop /></Pop>
@@ -86,7 +86,7 @@ const S5: React.FC<SP> = ({t}) => (
       <Lbl at={27.4} t={t} x={290} y={1120} w={260} fill={P.coral} r={-2} size={36}>chạy nhanh</Lbl>
       <Pop t={t} at={28.4} x={680} y={900} s={0.95}><Metro k={Math.sin(t * 3)} c={P.mint} /></Pop>
       <Lbl at={28.8} t={t} x={680} y={1120} w={300} fill={P.mint} r={2} size={36}>chậm mà chắc</Lbl>
-      <Pop t={t} at={24.6} x={480} y={1320}><Tag w={460} h={90} fill="#fff"><TT size={36} y={12}>nhịp vận hành riêng</TT></Tag></Pop>
+      <Pop t={t} at={24.6} x={480} y={1320}><Tag w={460} h={90} fill={P.white}><TT size={36} y={12}>nhịp vận hành riêng</TT></Tag></Pop>
     </g>
   </g>
 );

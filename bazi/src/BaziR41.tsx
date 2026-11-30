@@ -23,7 +23,7 @@ export const Tree: React.FC<{snow?: number; sprout?: number; leaves?: number; dr
     </g>}
     {snow > 0.01 && <g opacity={snow}>
       <path d="M-120 -120 Q-90 -142 -62 -122 M52 -152 Q80 -170 108 -150 M-82 -168 Q-60 -186 -38 -168" stroke="#fff" strokeWidth={16} strokeLinecap="round" fill="none" />
-      <path d="M-170 200 Q0 160 170 200Z" fill="#fff" {...L} strokeWidth={5} />
+      <path d="M-170 200 Q0 160 170 200Z" fill={P.white} {...L} strokeWidth={5} />
     </g>}
     {sprout > 0.01 && <g transform={`translate(80 -150) scale(${sprout})`}>
       <path d="M0 0 Q10 -30 0 -50" stroke={P.navy} strokeWidth={6} fill="none" strokeLinecap="round" />
@@ -36,7 +36,7 @@ export const Flake: React.FC<{t: number; x: number; y: number; o?: number}> = ({
   <g opacity={o}>
     {[0, 1, 2, 3, 4, 5].map((i) => {
       const yy = ((y + (t * 60 + i * 97) % 300)) ;
-      return <text key={i} x={x + i * 60 - 150 + 10 * Math.sin(t * 2 + i)} y={yy} fontSize={34} fill="#fff" stroke={P.navy} strokeWidth={2} textAnchor="middle">✻</text>;
+      return <text key={i} x={x + i * 60 - 150 + 10 * Math.sin(t * 2 + i)} y={yy} fontSize={34} fill={P.white} stroke={P.navy} strokeWidth={2} textAnchor="middle">✻</text>;
     })}
   </g>
 );
@@ -90,7 +90,7 @@ const S3: React.FC<SP> = ({t}) => (
         <Pop key={n} t={t} at={PAT[i]} x={170 + i * 220} y={980} s={0.85}><Pillar name={n} fill={PF[i]} hi={i === 2 ? A(t, 14.2, 0.4) : 0} /></Pop>
       ))}
       <Lbl at={14.4} t={t} x={610} y={1260} w={340} fill={P.yellow} r={-2} size={34}>nhật chủ ↑ can ngày</Lbl>
-      <Lbl at={16.4} t={t} x={430} y={1370} w={300} fill="#fff" r={2} size={36}>= chính bạn</Lbl>
+      <Lbl at={16.4} t={t} x={430} y={1370} w={300} fill={P.white} r={2} size={36}>= chính bạn</Lbl>
       <Note t={t} at={11} x={500} y={1460} size={24}>khung trụ trống · minh hoạ</Note>
     </g>
   </g>
@@ -120,7 +120,7 @@ const S5: React.FC<SP> = ({t}) => {
       <Head t={t} at={25.34} note="Điều này có nghĩa là" text="Muốn dừng lại" size={125} />
       <g filter="url(#wob)">
         <Pop t={t} at={26.6} x={500} y={760}><PauseBtn /></Pop>
-        <Pop t={t} at={27.3} x={500} y={1000} r={-2}><Tag w={420} h={100} fill="#fff"><TT size={48} y={17}>bỏ cuộc</TT></Tag></Pop>
+        <Pop t={t} at={27.3} x={500} y={1000} r={-2}><Tag w={420} h={100} fill={P.white}><TT size={48} y={17}>bỏ cuộc</TT></Tag></Pop>
         {st > 0.01 && <path d={`M300 1010 L${300 + 400 * st} 990`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={28.0} x={760} y={980}><Cross /></Pop>
         <Lbl at={29.4} t={t} x={480} y={1250} w={460} fill={P.mint} r={1} size={40}>nhịp cần thiết</Lbl>

@@ -16,9 +16,9 @@ export const Pillar: React.FC<{name: string; fill: string; hi?: number; top?: st
   <g>
     <rect x={-80} y={-200} width={160} height={400} rx={18} fill={fill} {...L} />
     <text y={-152} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={38} fill={P.navy}>{name}</text>
-    <rect x={-58} y={-120} width={116} height={124} rx={12} fill="#fff" {...L} strokeWidth={5} />
+    <rect x={-58} y={-120} width={116} height={124} rx={12} fill={P.white} {...L} strokeWidth={5} />
     <text y={-38} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={56} fill={P.navy}>{top}</text>
-    <rect x={-58} y={36} width={116} height={124} rx={12} fill="#fff" {...L} strokeWidth={5} />
+    <rect x={-58} y={36} width={116} height={124} rx={12} fill={P.white} {...L} strokeWidth={5} />
     <text y={118} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={56} fill={P.navy}>?</text>
     {hi > 0.01 && <rect x={-72} y={-134} width={144} height={152} rx={14} fill="none" stroke={P.red} strokeWidth={10} opacity={hi} />}
   </g>
@@ -28,7 +28,7 @@ export const Battery: React.FC<{k: number}> = ({k}) => {
   const c = k > 0.5 ? P.mint : k > 0.25 ? P.yellow : P.coral;
   return (
     <g>
-      <rect x={-90} y={-46} width={170} height={92} rx={16} fill="#fff" {...L} />
+      <rect x={-90} y={-46} width={170} height={92} rx={16} fill={P.white} {...L} />
       <rect x={84} y={-20} width={16} height={40} rx={5} fill={P.navy} />
       {k > 0.02 && <rect x={-76} y={-32} width={142 * k} height={64} rx={8} fill={c} />}
     </g>
@@ -43,7 +43,7 @@ const Door: React.FC = () => (
   <g>
     <rect x={-110} y={-200} width={220} height={400} rx={10} fill={P.peach} {...L} />
     <circle cx={70} cy={10} r={14} fill={P.yellow} {...L} strokeWidth={4} />
-    <rect x={-70} y={-150} width={140} height={64} rx={10} fill="#fff" {...L} strokeWidth={4} />
+    <rect x={-70} y={-150} width={140} height={64} rx={10} fill={P.white} {...L} strokeWidth={4} />
     <text y={-104} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={40} fill={P.navy}>KÉO</text>
   </g>
 );
@@ -59,7 +59,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.4} x={760} y={780} s={0.75} r={3}><GZ can="Canh" chi="Ngọ" year="1990" /></Pop>
       {[0, 1, 2].map((i) => <Pop key={i} t={t} at={1.0 + i * 0.35} x={150} y={700 + i * 110}><Tick /></Pop>)}
-      <Lbl at={1.2} t={t} x={330} y={810} w={250} fill="#fff" r={-2} size={34}>làm đúng hết</Lbl>
+      <Lbl at={1.2} t={t} x={330} y={810} w={250} fill={P.white} r={-2} size={34}>làm đúng hết</Lbl>
       <Pop t={t} at={1.8} x={330} y={1260} s={1.05}><Person c={P.silver} mood={t > 2.4 ? 'sad' : 'flat'} /></Pop>
       <Pop t={t} at={2.2} x={620} y={1120}><Battery k={Math.max(0.12, 1 - A(t, 2.3, 2.2) * 0.88)} /></Pop>
       <Pop t={t} at={6.6} x={640} y={1300} r={-2}><Tag w={360} h={110} fill={P.coral}><TT size={52} y={18}>nhật chủ?</TT></Tag></Pop>
@@ -76,7 +76,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={7.9} note="Bát tự gồm" text="Bốn trụ" size={150} />
     <g filter="url(#wob)">
       {PIL.map((n, i) => <Pop key={n} t={t} at={POP2[i]} x={200 + i * 200} y={940}><Pillar name={n} fill={PF[i]} /></Pop>)}
-      <Lbl at={12.0} t={t} x={500} y={650} w={360} fill="#fff" r={-2} size={36}>trên: thiên can</Lbl>
+      <Lbl at={12.0} t={t} x={500} y={650} w={360} fill={P.white} r={-2} size={36}>trên: thiên can</Lbl>
       <Lbl at={12.9} t={t} x={500} y={1240} w={360} fill={P.yellow} r={2} size={36}>dưới: địa chi</Lbl>
       <Note t={t} at={9.0} x={500} y={1340} size={28}>khung trống minh hoạ, chưa phải lá số thật</Note>
     </g>
@@ -93,7 +93,7 @@ const S3: React.FC<SP> = ({t}) => (
       <TermCard t={t} at={15.4} x={620} y={800} vi="nhật chủ" han="日主" fill={P.coral} r={3} w={300} />
       <Pop t={t} at={16.6} x={560} y={1170}><Gear r={95} c={P.mint} rot={(t - 16.6) * 50} /></Pop>
       <Pop t={t} at={16.9} x={730} y={1250}><Gear r={62} c={P.yellow} rot={-(t - 16.9) * 75 + 20} /></Pop>
-      <Lbl at={17.3} t={t} x={430} y={1370} w={460} fill="#fff" r={-1} size={36}>cách bạn vận hành</Lbl>
+      <Lbl at={17.3} t={t} x={430} y={1370} w={460} fill={P.white} r={-1} size={36}>cách bạn vận hành</Lbl>
     </g>
   </g>
 );
@@ -135,7 +135,7 @@ const S5: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={26.45} note="Mệt không phải vì" text="Làm sai" size={150} />
       <g filter="url(#wob)">
-        <Pop t={t} at={27.0} x={500} y={640} r={-2}><Tag w={440} h={100} fill="#fff"><TT size={46} y={16}>bạn làm sai</TT></Tag></Pop>
+        <Pop t={t} at={27.0} x={500} y={640} r={-2}><Tag w={440} h={100} fill={P.white}><TT size={46} y={16}>bạn làm sai</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M290 660 L${290 + 420 * strike} 622`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={29.1} x={790} y={620}><Cross /></Pop>
         <Pop t={t} at={30.7} x={660} y={1060}><Door /></Pop>
@@ -158,7 +158,7 @@ const S6: React.FC<SP> = ({t}) => {
         <Pop t={t} at={34.3} x={300} y={860}><g transform={`scale(1 ${Math.max(0.05, 1 - flip)})`}><Calendar label="2026" /></g></Pop>
         {flip > 0.95 && <Pop t={t} at={35.7} x={300} y={860}><Calendar label="2027" /></Pop>}
         <Pop t={t} at={36.3} x={680} y={1150} s={1.0}><Person c={P.blue} mood="smile" /></Pop>
-        <Lbl at={36.6} t={t} x={680} y={760} w={260} fill="#fff" r={3} size={36}>nhìn lại</Lbl>
+        <Lbl at={36.6} t={t} x={680} y={760} w={260} fill={P.white} r={3} size={36}>nhìn lại</Lbl>
         <Lbl at={37.6} t={t} x={330} y={1150} w={300} fill={P.mint} r={-2} size={36}>rồi bước tiếp</Lbl>
         {A(t, 37.8) > 0.02 && <path d="M200 1260 Q420 1320 560 1240" fill="none" stroke={P.red} strokeWidth={10} strokeLinecap="round" opacity={A(t, 37.8)} />}
       </g>

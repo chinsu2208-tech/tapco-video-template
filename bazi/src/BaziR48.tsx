@@ -37,7 +37,7 @@ const S1: React.FC<SP> = ({t}) => (
         <Pop key={n} t={t} at={1.8 + i * 0.22} x={PX[i]} y={950} s={0.85}><Pillar name={n} fill={PF[i]} /></Pop>
       ))}
       <Pop t={t} at={3.0} x={760} y={680} s={0.8}><Burst txt="?" /></Pop>
-      <Lbl at={3.5} t={t} x={480} y={1290} w={380} fill="#fff" r={-1} size={38}>đọc từ đâu?</Lbl>
+      <Lbl at={3.5} t={t} x={480} y={1290} w={380} fill={P.white} r={-1} size={38}>đọc từ đâu?</Lbl>
     </g>
   </g>
 );
@@ -53,7 +53,7 @@ const S2: React.FC<SP> = ({t}) => (
           <g><rect x={-300 + k * 30} y={-62} width={600 - k * 60} height={124} rx={18} fill={PF[3 - i]} {...L} /><TT size={40} y={14}>tầng {k + 1}</TT></g>
         </Pop>
       ))}
-      <Lbl at={8.6} t={t} x={480} y={1430} w={420} fill="#fff" r={1} size={36}>nói về chuyện khác nhau</Lbl>
+      <Lbl at={8.6} t={t} x={480} y={1430} w={420} fill={P.white} r={1} size={36}>nói về chuyện khác nhau</Lbl>
     </g>
   </g>
 );
@@ -66,7 +66,7 @@ const S3: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={9.5} x={250} y={960} s={0.85}><Pillar name="năm" fill={PF[0]} /></Pop>
       <Pop t={t} at={10.6} x={640} y={900} s={1.3}><House /></Pop>
-      <Lbl at={11.0} t={t} x={640} y={1150} w={340} fill="#fff" r={2} size={38}>gốc gia đình</Lbl>
+      <Lbl at={11.0} t={t} x={640} y={1150} w={340} fill={P.white} r={2} size={38}>gốc gia đình</Lbl>
     </g>
   </g>
 );
@@ -79,7 +79,7 @@ const S4: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={12.0} x={220} y={900} s={0.75}><Pillar name="tháng" fill={PF[1]} /></Pop>
       <g transform="translate(610 830)"><Pop t={t} at={12.6} x={0} y={0}><Sprout k={A(t, 12.8, 1.6)} /></Pop></g>
-      <Lbl at={13.5} t={t} x={610} y={1020} w={420} fill="#fff" r={-1} size={34}>môi trường mình lớn lên</Lbl>
+      <Lbl at={13.5} t={t} x={610} y={1020} w={420} fill={P.white} r={-1} size={34}>môi trường mình lớn lên</Lbl>
       <Pop t={t} at={15.4} x={360} y={1200} r={-3}><Tag w={380} h={96} fill={P.sky}><TT size={34} y={12}>thói quen làm việc</TT></Tag></Pop>
       <Pop t={t} at={17.1} x={620} y={1340} r={3}><Tag w={380} h={96} fill={P.yellow}><TT size={34} y={12} x={30}>nhìn về tiền bạc</TT></Tag></Pop>
       <Pop t={t} at={17.4} x={455} y={1340} s={0.8}><Coin /></Pop>
@@ -95,7 +95,7 @@ const S5: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={18.3} x={260} y={960} s={0.9}><Pillar name="ngày" fill={PF[2]} hi={A(t, 20.6, 0.4)} /></Pop>
       <Pop t={t} at={19.4} x={660} y={1040} s={1.3}><Person c={P.blue} mood="smile" /></Pop>
-      <Lbl at={19.6} t={t} x={660} y={1120} w={280} fill="#fff" r={2} size={36}>bản thân</Lbl>
+      <Lbl at={19.6} t={t} x={660} y={1120} w={280} fill={P.white} r={2} size={36}>bản thân</Lbl>
       <Lbl at={21.2} t={t} x={480} y={1300} w={560} fill={P.yellow} r={-1} size={36}>thiên can = nhật chủ</Lbl>
     </g>
   </g>
@@ -110,7 +110,7 @@ const S6: React.FC<SP> = ({t}) => (
       <Pop t={t} at={22.4} x={240} y={960} s={0.85}><Pillar name="giờ" fill={PF[3]} /></Pop>
       {A(t, 23.6, 0.6) > 0.01 && <path d={`M380 1080 Q520 ${1080 - 120 * A(t, 23.6, 0.6)} ${380 + 260 * A(t, 23.6, 0.6)} 980`} fill="none" stroke={P.navy} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" />}
       <Pop t={t} at={24.2} x={720} y={880}><Flag /></Pop>
-      <Lbl at={24.4} t={t} x={600} y={1180} w={380} fill="#fff" r={-2} size={36}>hướng tới về sau</Lbl>
+      <Lbl at={24.4} t={t} x={600} y={1180} w={380} fill={P.white} r={-2} size={36}>hướng tới về sau</Lbl>
     </g>
   </g>
 );
@@ -127,7 +127,7 @@ const S7: React.FC<SP> = ({t}) => (
       <Pop t={t} at={31.6} x={480} y={900} s={0.8}><Block txt="áp lực" /></Pop>
       <Pop t={t} at={32.8} x={280} y={1340} s={1.0}><Person c={P.coral} mood="sad" /></Pop>
       <Pop t={t} at={33.2} x={680} y={1340} s={1.0}><Person c={P.mint} mood="smile" /></Pop>
-      <Lbl at={33.7} t={t} x={480} y={1460} w={540} fill="#fff" r={-1} size={34}>mỗi người phản ứng một kiểu</Lbl>
+      <Lbl at={33.7} t={t} x={480} y={1460} w={540} fill={P.white} r={-1} size={34}>mỗi người phản ứng một kiểu</Lbl>
     </g>
   </g>
 );

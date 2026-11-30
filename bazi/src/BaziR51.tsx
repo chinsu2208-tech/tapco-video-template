@@ -29,7 +29,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.84} note="Nguyên nhân nằm ở" text="Lưu niên" size={145} />
     <g filter="url(#wob)">
       <Pop t={t} at={5.6} x={480} y={820}><Tag w={420} h={120} fill={P.yellow}><TT size={52} y={18}>lưu niên</TT></Tag></Pop>
-      <Pop t={t} at={7.0} x={300} y={1130} r={-3}><g><rect x={-150} y={-120} width={300} height={240} rx={16} fill="#fff" {...L} />{[-60, 0, 60].map((y) => <path key={y} d={`M-110 ${y} H110`} stroke={P.silver} strokeWidth={8} strokeLinecap="round" />)}<TT size={34} y={-74}>tổng kết</TT></g></Pop>
+      <Pop t={t} at={7.0} x={300} y={1130} r={-3}><g><rect x={-150} y={-120} width={300} height={240} rx={16} fill={P.white} {...L} />{[-60, 0, 60].map((y) => <path key={y} d={`M-110 ${y} H110`} stroke={P.silver} strokeWidth={8} strokeLinecap="round" />)}<TT size={34} y={-74}>tổng kết</TT></g></Pop>
       <Lbl at={7.8} t={t} x={680} y={1130} w={280} fill={P.mint} r={2} size={34}>ít ai để ý</Lbl>
     </g>
   </g>
@@ -44,7 +44,7 @@ const S3: React.FC<SP> = ({t}) => (
       <Pop t={t} at={11.6} x={270} y={900} s={0.62} r={-3}><GZ can="Bính" chi="Ngọ" year="2026" /></Pop>
       <Lbl at={12.6} t={t} x={270} y={1100} w={220} fill={P.coral} r={2} size={36}>hành Hỏa</Lbl>
       <Pop t={t} at={13.3} x={680} y={880} s={0.9}><Metro k={Math.sin(t * 12)} c={P.coral} /></Pop>
-      <Lbl at={13.6} t={t} x={680} y={1090} w={260} fill="#fff" r={-2} size={34}>nhịp nhanh</Lbl>
+      <Lbl at={13.6} t={t} x={680} y={1090} w={260} fill={P.white} r={-2} size={34}>nhịp nhanh</Lbl>
       <Pop t={t} at={14.6} x={480} y={1330}><Tag w={520} h={90} fill={P.mint}><TT size={36} y={12}>nhật chủ phải chạy theo</TT></Tag></Pop>
     </g>
   </g>
@@ -59,7 +59,7 @@ const S4: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={16.6} note="Nói đơn giản hơn" text="Năm đẩy đi" size={140} />
       <g filter="url(#wob)">
-        <Pop t={t} at={18.2} x={300} y={760}><Tag w={280} h={100} fill="#fff"><TT size={42} y={14}>vì cần</TT></Tag></Pop>
+        <Pop t={t} at={18.2} x={300} y={760}><Tag w={280} h={100} fill={P.white}><TT size={42} y={14}>vì cần</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M170 780 L${170 + 260 * strike} 740`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={19.6} x={520} y={740}><Cross /></Pop>
         {push > 0.01 && [0, 1, 2].map((i) => <path key={i} d={`M${130} ${1040 + i * 70} H${130 + 230 * push}`} stroke={P.coral} strokeWidth={14} strokeLinecap="round" opacity={0.9} />)}
@@ -77,7 +77,7 @@ const S5: React.FC<SP> = ({t}) => (
     <Page tint={P.sky} />
     <Head t={t} at={21.55} note="Trước khi đặt mục tiêu 2027" text="Kiểm tra 3 chỗ" size={118} />
     <g filter="url(#wob)">
-      <Pop t={t} at={22.4} x={480} y={1000} r={-1}><rect x={-370} y={-330} width={740} height={660} rx={24} fill="#fff" {...L} /></Pop>
+      <Pop t={t} at={22.4} x={480} y={1000} r={-1}><rect x={-370} y={-330} width={740} height={660} rx={24} fill={P.white} {...L} /></Pop>
       {CHK.map(([s, at, i]) => (
         <g key={s}>
           <Pop t={t} at={at} x={200} y={790 + i * 200} s={0.55}>{i === 0 ? <Briefcase /> : i === 1 ? <Coin r={70} /> : <Heart />}</Pop>

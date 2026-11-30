@@ -45,7 +45,7 @@ const S2: React.FC<SP> = ({t}) => {
       <Head t={t} at={10.55} note="Thực ra không có" text="Hành xấu" size={150} />
       <g filter="url(#wob)">
         <g opacity={1 - A(t, 12.9, 0.4)}>
-          <Pop t={t} at={10.8} x={510} y={760} r={-2}><Tag w={300} h={100} fill="#fff"><TT size={52} y={18}>xấu</TT></Tag></Pop>
+          <Pop t={t} at={10.8} x={510} y={760} r={-2}><Tag w={300} h={100} fill={P.white}><TT size={52} y={18}>xấu</TT></Tag></Pop>
           {t > 11.6 && <path d={`M370 790 L${370 + 280 * A(t, 11.6, 0.4)} 730`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
           <Pop t={t} at={12.1} x={720} y={720}><Cross /></Pop>
         </g>
@@ -57,7 +57,7 @@ const S2: React.FC<SP> = ({t}) => {
           })}
           {order.map((el, k) => <Pop key={el} t={t} at={13.4 + k * 0.2} x={pts[k].x} y={pts[k].y}><ElBall el={el} r={84} /></Pop>)}
           <Lbl at={14.6} t={t} x={cx} y={cy - 10} w={330} fill={P.yellow} size={36}>5 nhóm năng lượng</Lbl>
-          <Lbl at={17.0} t={t} x={cx} y={cy + 80} w={260} fill="#fff" size={36}>sinh · khắc</Lbl>
+          <Lbl at={17.0} t={t} x={cx} y={cy + 80} w={260} fill={P.white} size={36}>sinh · khắc</Lbl>
         </g>
       </g>
     </g>
@@ -68,7 +68,7 @@ const S2: React.FC<SP> = ({t}) => {
 const Bowl: React.FC<{c: string; s?: number}> = ({c, s = 1}) => (
   <g transform={`scale(${s})`}>
     <path d={`M-64 -28 C-40 -70 40 -70 64 -28Z`} fill={c} {...L} strokeWidth={5} />
-    <path d="M-72 -28 H72 C66 22 36 40 0 40 C-36 40 -66 22 -72 -28Z" fill="#fff" {...L} strokeWidth={5} />
+    <path d="M-72 -28 H72 C66 22 36 40 0 40 C-36 40 -66 22 -72 -28Z" fill={P.white} {...L} strokeWidth={5} />
   </g>
 );
 const S3: React.FC<SP> = ({t}) => {
@@ -87,7 +87,7 @@ const S3: React.FC<SP> = ({t}) => {
             return <Pop key={el} t={t} at={20.6 + i * 0.18} x={Math.cos(a) * 250} y={Math.sin(a) * 72 + 10}><Bowl c={EC[el]} s={SC[i]} /></Pop>;
           })}
         </g>
-        <Lbl at={21.0} t={t} x={510} y={760} w={320} fill="#fff" r={-2} size={40}>5 món</Lbl>
+        <Lbl at={21.0} t={t} x={510} y={760} w={320} fill={P.white} r={-2} size={40}>5 món</Lbl>
         <Lbl at={22.6} t={t} x={260} y={1300} w={220} fill={P.coral} r={-3} size={38}>dư</Lbl>
         <Lbl at={23.0} t={t} x={760} y={1300} w={220} fill={P.blue} r={3} size={38}>thiếu</Lbl>
         <Lbl at={25.0} t={t} x={510} y={1420} w={320} fill={P.yellow} r={-1} size={44}>mâm lệch!</Lbl>
@@ -113,11 +113,11 @@ const S4: React.FC<SP> = ({t}) => {
           </g>
           <circle r={18} fill={P.red} {...L} strokeWidth={4} />
         </g>
-        <Lbl at={28.6} t={t} x={510} y={640} w={340} fill="#fff" r={-1} size={38}>mất cân bằng</Lbl>
+        <Lbl at={28.6} t={t} x={510} y={640} w={340} fill={P.white} r={-1} size={38}>mất cân bằng</Lbl>
         <Pop t={t} at={30.1} x={210} y={1150}><Coin r={70} /></Pop>
         <Lbl at={30.2} t={t} x={210} y={1290} w={240} fill={P.yellow} r={-2} size={36}>tiền bạc</Lbl>
         <Pop t={t} at={31.1} x={510} y={1160} s={0.7}><Briefcase /></Pop>
-        <Lbl at={31.2} t={t} x={510} y={1290} w={260} fill="#fff" r={1} size={36}>công việc</Lbl>
+        <Lbl at={31.2} t={t} x={510} y={1290} w={260} fill={P.white} r={1} size={36}>công việc</Lbl>
         <Pop t={t} at={32.5} x={810} y={1150} s={1.6}><path d="M0 30 C-60 -10 -40 -60 0 -30 C40 -60 60 -10 0 30Z" fill={P.red} {...L} strokeWidth={4} /></Pop>
         <Lbl at={32.6} t={t} x={810} y={1290} w={260} fill={P.mint} r={2} size={36}>tình cảm</Lbl>
         <Pop t={t} at={34.2} x={510} y={1440} s={0.6} r={-2}><Block txt="áp lực nhất" w={460} /></Pop>

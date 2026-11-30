@@ -14,7 +14,7 @@ const ORDER = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'
 // vòng 12 địa chi, hi = độ sáng cặp đối diện Tý–Ngọ
 const Wheel: React.FC<{t: number; at: number; hi: number}> = ({t, at, hi}) => (
   <g>
-    <circle r={300} fill="#fff" {...L} />
+    <circle r={300} fill={P.white} {...L} />
     {hi > 0.01 && <path d={`M0 -230 V${-230 + 460 * hi}`} stroke={P.red} strokeWidth={12} strokeLinecap="round" strokeDasharray="22 18" />}
     {ORDER.map((c, i) => {
       const a = (i / 12) * Math.PI * 2;
@@ -58,7 +58,7 @@ const S2: React.FC<SP> = ({t}) => {
         <g transform="translate(480 900) scale(0.95)"><Wheel t={t} at={5.0} hi={A(t, 7.6, 0.8)} /></g>
         <Note t={t} at={8.2} x={480} y={1250} size={28}>ví dụ: Tý – Ngọ đối nhau trên vòng 12 chi</Note>
         <Pop t={t} at={9.6} x={300} y={1380} r={-2}><Tag w={300} h={90} fill={P.mint}><TT size={36} y={13}>nhịp khác</TT></Tag></Pop>
-        <Pop t={t} at={10.6} x={660} y={1380} r={2}><Tag w={260} h={90} fill="#fff"><TT size={36} y={13}>cấm kỵ</TT></Tag></Pop>
+        <Pop t={t} at={10.6} x={660} y={1380} r={2}><Tag w={260} h={90} fill={P.white}><TT size={36} y={13}>cấm kỵ</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M540 1395 L${540 + 240 * strike} 1360`} stroke={P.red} strokeWidth={10} strokeLinecap="round" />}
       </g>
     </g>
@@ -76,10 +76,10 @@ const S3: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={13.6} x={240} y={850} s={0.62}><Metro k={ka} c={P.yellow} /></Pop>
         <Pop t={t} at={13.8} x={400} y={850} s={0.62}><Metro k={ka} c={P.yellow} /></Pop>
-        <Lbl at={14.4} t={t} x={320} y={1010} w={250} fill="#fff" r={-2} size={32}>hợp · cùng chiều</Lbl>
+        <Lbl at={14.4} t={t} x={320} y={1010} w={250} fill={P.white} r={-2} size={32}>hợp · cùng chiều</Lbl>
         <Pop t={t} at={15.5} x={580} y={850} s={0.62}><Metro k={t > 17.25 ? fast : 0} c={P.coral} /></Pop>
         <Pop t={t} at={15.7} x={740} y={850} s={0.62}><Metro k={t > 18.36 ? slow : 0} c={P.blue} /></Pop>
-        <Lbl at={16.2} t={t} x={660} y={1010} w={250} fill="#fff" r={2} size={32}>xung · nhịp lệch</Lbl>
+        <Lbl at={16.2} t={t} x={660} y={1010} w={250} fill={P.white} r={2} size={32}>xung · nhịp lệch</Lbl>
         <Pop t={t} at={17.3} x={520} y={1240} r={-3}><Tag w={220} h={88} fill={P.coral}><TT size={36} y={13}>nhanh</TT></Tag></Pop>
         <Pop t={t} at={18.4} x={740} y={1240} r={3}><Tag w={200} h={88} fill={P.blue}><TT size={36} y={13}>chậm</TT></Tag></Pop>
       </g>
@@ -131,7 +131,7 @@ const S6: React.FC<SP> = ({t}) => (
       {PIL.map((n, i) => (
         <Pop key={n} t={t} at={31.6 + i * 0.25} x={190 + i * 195} y={900} s={0.8}><Pillar name={n} fill={PF[i]} /></Pop>
       ))}
-      <Pop t={t} at={32.9} x={480} y={1110}><Tag w={420} h={80} fill="#fff"><TT size={32} y={11}>mỗi trụ một địa chi</TT></Tag></Pop>
+      <Pop t={t} at={32.9} x={480} y={1110}><Tag w={420} h={80} fill={P.white}><TT size={32} y={11}>mỗi trụ một địa chi</TT></Tag></Pop>
       {A(t, 34.4) > 0.01 && <rect x={120} y={940} width={140} height={110} rx={14} fill="none" stroke={P.red} strokeWidth={8} opacity={A(t, 34.4)} />}
       {A(t, 34.6) > 0.01 && <rect x={310} y={940} width={140} height={110} rx={14} fill="none" stroke={P.red} strokeWidth={8} opacity={A(t, 34.6)} />}
       <Lbl at={35.2} t={t} x={480} y={1290} w={560} fill={P.yellow} r={-1} size={34}>1 cặp xung ≠ cả lá số</Lbl>

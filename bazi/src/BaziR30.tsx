@@ -47,7 +47,7 @@ const Bed: React.FC = () => (
   <g>
     <rect x={-150} y={-20} width={300} height={70} rx={14} fill={P.sky} {...L} />
     <rect x={-150} y={-90} width={30} height={180} rx={8} fill={P.orange} {...L} strokeWidth={5} />
-    <rect x={-110} y={-48} width={80} height={36} rx={14} fill="#fff" {...L} strokeWidth={4} />
+    <rect x={-110} y={-48} width={80} height={36} rx={14} fill={P.white} {...L} strokeWidth={4} />
     <path d="M120 50 V90" stroke={P.navy} strokeWidth={8} strokeLinecap="round" />
     <text x={60} y={-60} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={40} fill={P.navy}>z z</text>
   </g>
@@ -97,11 +97,11 @@ const S3: React.FC<SP> = ({t}) => (
       <Lbl at={13.6} t={t} x={260} y={640} w={240} fill={P.blue} r={-2} size={40}>Ấn</Lbl>
       <Pop t={t} at={14.0} x={190} y={960} s={0.75}><Person c={P.silver} mood="smile" /></Pop>
       <Pop t={t} at={14.3} x={330} y={960} s={0.75}><Person c={P.peach} mood="smile" /></Pop>
-      <Lbl at={14.6} t={t} x={260} y={1040} w={250} fill="#fff" r={1} size={30}>bố mẹ</Lbl>
+      <Lbl at={14.6} t={t} x={260} y={1040} w={250} fill={P.white} r={1} size={30}>bố mẹ</Lbl>
       <Note t={t} at={15.5} x={260} y={1110} size={28}>người đi trước</Note>
       <Lbl at={16.7} t={t} x={720} y={640} w={330} fill={P.mint} r={2} size={40}>Thực Thương</Lbl>
       <Pop t={t} at={17.6} x={720} y={960} s={0.55}><Person c={P.coral} mood="smile" /></Pop>
-      <Lbl at={18.0} t={t} x={720} y={1040} w={200} fill="#fff" r={-1} size={30}>con</Lbl>
+      <Lbl at={18.0} t={t} x={720} y={1040} w={200} fill={P.white} r={-1} size={30}>con</Lbl>
       <Note t={t} at={18.9} x={720} y={1110} size={28}>người đi sau</Note>
       <Pop t={t} at={15.0} x={480} y={1330} s={0.8}><Pole k={A(t, 17.6, 1.2)} la="trước" lb="sau" /></Pop>
     </g>
@@ -133,7 +133,7 @@ const S5: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={28.6} x={270} y={820} r={-4}><Calendar label="2027" /></Pop>
       <Pop t={t} at={30.6} x={700} y={860} s={0.9}><Battery k={Math.max(0.12, 0.9 - A(t, 31.0, 2) * 0.8)} /></Pop>
-      <Lbl at={31.8} t={t} x={500} y={1100} w={420} fill="#fff" r={-1} size={34}>chưa nghỉ lần nào</Lbl>
+      <Lbl at={31.8} t={t} x={500} y={1100} w={420} fill={P.white} r={-1} size={34}>chưa nghỉ lần nào</Lbl>
       <Pop t={t} at={33.1} x={250} y={1380} s={0.55}><Briefcase /></Pop>
       <Pop t={t} at={34.2} x={500} y={1380}><Coin r={52} /></Pop>
       <Pop t={t} at={34.9} x={740} y={1380} s={1.2}><Heart /></Pop>

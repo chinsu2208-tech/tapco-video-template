@@ -36,7 +36,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Page tint={P.sky} />
     <Head t={t} at={4.25} note="Ít người để ý" text="Tài · Quan Sát" size={115} />
     <g filter="url(#wob)">
-      <Pop t={t} at={8.0} x={480} y={680}><g><circle r={70} fill="#fff" {...L} strokeWidth={5} /><TT size={34} y={12}>nhật chủ</TT></g></Pop>
+      <Pop t={t} at={8.0} x={480} y={680}><g><circle r={70} fill={P.white} {...L} strokeWidth={5} /><TT size={34} y={12}>nhật chủ</TT></g></Pop>
       <TermCard t={t} at={9.7} x={290} y={1010} vi="Tài" han="財" fill={P.yellow} r={-3} w={280} />
       <TermCard t={t} at={10.4} x={680} y={1010} vi="Quan Sát" han="官殺" fill={P.silver} r={3} w={320} />
       <Note t={t} at={10.4} x={480} y={1300} size={26}>thuật ngữ minh hoạ · không phải lá số cụ thể</Note>
@@ -69,7 +69,7 @@ const S4: React.FC<SP> = ({t}) => (
       <TermCard t={t} at={15.2} x={260} y={860} vi="Tỉ Kiếp" han="比劫" fill={P.coral} r={-3} w={300} />
       <Pop t={t} at={16.5} x={560} y={1150} s={0.9}><Person c={P.blue} mood="flat" /></Pop>
       <Pop t={t} at={16.9} x={720} y={1080}><Shield /></Pop>
-      <Lbl at={17.3} t={t} x={640} y={780} w={360} fill="#fff" r={2} size={36}>giữ khoảng cách</Lbl>
+      <Lbl at={17.3} t={t} x={640} y={780} w={360} fill={P.white} r={2} size={36}>giữ khoảng cách</Lbl>
     </g>
   </g>
 );
@@ -83,7 +83,7 @@ const S5: React.FC<SP> = ({t}) => (
       <TermCard t={t} at={18.3} x={260} y={860} vi="Ấn" han="印" fill={P.blue} r={-3} w={260} />
       <Pop t={t} at={19.3} x={600} y={1250}><Person c={P.mint} mood="flat" /></Pop>
       {[[520, 880], [650, 820], [760, 930]].map(([x, y], i) => (
-        <Pop key={i} t={t} at={19.6 + i * 0.25} x={x} y={y} r={i * 8 - 8}><Tag w={90} h={90} fill="#fff"><TT size={60} y={22}>?</TT></Tag></Pop>
+        <Pop key={i} t={t} at={19.6 + i * 0.25} x={x} y={y} r={i * 8 - 8}><Tag w={90} h={90} fill={P.white}><TT size={60} y={22}>?</TT></Tag></Pop>
       ))}
       <Lbl at={20.2} t={t} x={480} y={1360} w={460} fill={P.yellow} r={-1} size={34}>nghĩ trước khi làm</Lbl>
     </g>
@@ -96,7 +96,7 @@ const S6: React.FC<SP> = ({t}) => (
     <Page tint={P.peach} />
     <Head t={t} at={20.93} note="Nhắn hay không nhắn" text="Kéo ngược" size={140} />
     <g filter="url(#wob)">
-      <Pop t={t} at={21.2} x={480} y={880} s={0.8}><Phone><g><rect x={-80} y={-60} width={160} height={70} rx={20} fill="#fff" /><TT size={40} y={-12}>{'…'.repeat(1 + (Math.floor(t * 3) % 3))}</TT></g></Phone></Pop>
+      <Pop t={t} at={21.2} x={480} y={880} s={0.8}><Phone><g><rect x={-80} y={-60} width={160} height={70} rx={20} fill={P.white} /><TT size={40} y={-12}>{'…'.repeat(1 + (Math.floor(t * 3) % 3))}</TT></g></Phone></Pop>
       <Lbl at={22.3} t={t} x={260} y={660} w={300} fill={P.coral} r={-2} size={34}>nhắn: sợ phiền</Lbl>
       <Lbl at={24.0} t={t} x={680} y={660} w={340} fill={P.blue} r={2} size={34}>không nhắn: thiếu</Lbl>
       <g transform="translate(480 1200)">
@@ -119,7 +119,7 @@ const S7: React.FC<SP> = ({t}) => {
         <Pop t={t} at={28.8} x={250} y={780} s={0.6}><Briefcase /></Pop>
         <Pop t={t} at={29.8} x={460} y={790}><Coin r={56} /></Pop>
         <Pop t={t} at={31.0} x={300} y={1120} s={1.1}><Clock t={t} ring /></Pop>
-        <Lbl at={31.4} t={t} x={300} y={1300} w={330} fill="#fff" r={-2} size={34}>cân nhắc quá lâu</Lbl>
+        <Lbl at={31.4} t={t} x={300} y={1300} w={330} fill={P.white} r={-2} size={34}>cân nhắc quá lâu</Lbl>
         <Pop t={t} at={32.4} x={640 + 200 * drift} y={1080 - 60 * drift} r={8}><g opacity={1 - 0.6 * drift}><Tag w={220} h={80} fill={P.yellow}><TT size={36} y={13}>cơ hội</TT></Tag></g></Pop>
       </g>
     </g>
@@ -139,7 +139,7 @@ const S9: React.FC<SP> = ({t}) => (
       {CHK.map((c, i) => (
         <g key={c}>
           <Pop t={t} at={38.8 + i * 0.4} x={230} y={640 + i * 120}><Tick /></Pop>
-          <Lbl at={38.9 + i * 0.4} t={t} x={500} y={640 + i * 120} w={420} fill="#fff" r={i % 2 ? 1 : -1} size={34}>{c}</Lbl>
+          <Lbl at={38.9 + i * 0.4} t={t} x={500} y={640 + i * 120} w={420} fill={P.white} r={i % 2 ? 1 : -1} size={34}>{c}</Lbl>
         </g>
       ))}
       <CommentBar t={t} at={41.6} text="năm sinh … · nhật chủ …" y={1070} dur={1.3} />

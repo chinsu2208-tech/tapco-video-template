@@ -15,7 +15,7 @@ export const R29_TOTAL = totalFrames(56.93);
 const Hill: React.FC<{k: number}> = ({k}) => (
   <g>
     <path d="M-380 220 L-120 -60 L20 40 L230 -200 L400 220Z" fill={P.silver} {...L} />
-    <path d="M230 -200 L180 -140 L230 -120 L270 -150Z" fill="#fff" {...L} strokeWidth={4} />
+    <path d="M230 -200 L180 -140 L230 -120 L270 -150Z" fill={P.white} {...L} strokeWidth={4} />
     {[[-300, 160], [-160, 20], [-40, 60], [120, -60], [210, -170]].map(([x, y], i) => (
       <circle key={i} cx={x} cy={y} r={11} fill={P.orange} stroke={P.navy} strokeWidth={4} opacity={k > i / 5 ? 1 : 0} />
     ))}
@@ -41,7 +41,7 @@ const Lens: React.FC = () => (
 // xúc xắc: may rủi
 const Dice: React.FC = () => (
   <g>
-    <rect x={-80} y={-80} width={160} height={160} rx={26} fill="#fff" {...L} />
+    <rect x={-80} y={-80} width={160} height={160} rx={26} fill={P.white} {...L} />
     {[[-40, -40], [40, 40], [0, 0], [40, -40], [-40, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={13} fill={P.red} />)}
   </g>
 );
@@ -82,7 +82,7 @@ const S1: React.FC<SP> = ({t}) => {
           <g transform="translate(-70 -90)"><Pack /></g>
           <Person c={P.coral} mood={t > 5.0 ? 'flat' : 'smile'} />
         </g>
-        <Lbl at={5.2} t={t} x={300} y={720} w={380} fill="#fff" r={-2} size={36}>vẫn chưa nhẹ</Lbl>
+        <Lbl at={5.2} t={t} x={300} y={720} w={380} fill={P.white} r={-2} size={36}>vẫn chưa nhẹ</Lbl>
       </g>
     </g>
   );
@@ -96,7 +96,7 @@ const S2: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={7.6} x={480} y={1000} r={-2}>
         <g>
-          <rect x={-260} y={-200} width={520} height={400} rx={24} fill="#fff" {...L} />
+          <rect x={-260} y={-200} width={520} height={400} rx={24} fill={P.white} {...L} />
           {[0, 1, 2, 3].map((i) => <rect key={i} x={-220 + i * 115} y={-150} width={90} height={300} rx={12} fill={PF[i]} {...L} strokeWidth={4} opacity={0.75} />)}
         </g>
       </Pop>
@@ -119,9 +119,9 @@ const S3: React.FC<SP> = ({t}) => (
           <g>
             <rect x={-80} y={-200} width={160} height={400} rx={18} fill={PF[i]} {...L} />
             <text y={-152} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={38} fill={P.navy}>{n}</text>
-            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 17.9 ? P.yellow : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 17.9 ? P.yellow : P.white} {...L} strokeWidth={5} />
             <text y={-46} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 17.9 ? 'can' : '?'}</text>
-            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 18.6 ? P.mint : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 18.6 ? P.mint : P.white} {...L} strokeWidth={5} />
             <text y={108} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 18.6 ? 'chi' : '?'}</text>
           </g>
         </Pop>
@@ -178,7 +178,7 @@ const S6: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={34.2} x={260} y={820} r={-8}><Dice /></Pop>
         <Pop t={t} at={35.4} x={360} y={720} s={0.9}><Cross /></Pop>
-        <Lbl at={34.6} t={t} x={620} y={820} w={300} fill="#fff" r={2} size={36}>may rủi?</Lbl>
+        <Lbl at={34.6} t={t} x={620} y={820} w={300} fill={P.white} r={2} size={36}>may rủi?</Lbl>
         <path d="M140 1360 C300 1180 420 1400 560 1220 S800 1080 880 1100" fill="none" stroke={P.navy} strokeWidth={8} strokeDasharray="22 18" strokeLinecap="round" opacity={A(t, 36.5) * 0.8} />
         <g opacity={A(t, 36.5)} transform={`translate(${160 + k * 640} ${1330 - k * 220}) scale(0.55)`}><Person c={P.coral} mood="smile" /></g>
         <Lbl at={38.0} t={t} x={430} y={1480} w={460} fill={P.yellow} r={-1} size={36}>cách bạn đã đi qua</Lbl>

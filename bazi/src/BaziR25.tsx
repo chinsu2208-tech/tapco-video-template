@@ -14,7 +14,7 @@ const ORDER = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'
 // vòng 12 địa chi, màu theo hành; k = số ô đã hiện (0..12)
 const Wheel: React.FC<{k: number; R?: number}> = ({k, R = 300}) => (
   <g>
-    <circle r={R + 70} fill="#fff" {...L} />
+    <circle r={R + 70} fill={P.white} {...L} />
     <circle r={R - 75} fill={P.cream} {...L} strokeWidth={5} />
     {ORDER.map((n, i) => {
       const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
@@ -32,9 +32,9 @@ const Wheel: React.FC<{k: number; R?: number}> = ({k, R = 300}) => (
 // thẻ can chi chia đôi: hi = 'can' | 'chi' | ''
 const Half: React.FC<{hi: string}> = ({hi}) => (
   <g>
-    <rect x={-150} y={-230} width={300} height={220} rx={20} fill={hi === 'chi' ? '#fff' : P.yellow} {...L} opacity={hi === 'chi' ? 0.5 : 1} />
+    <rect x={-150} y={-230} width={300} height={220} rx={20} fill={hi === 'chi' ? P.white : P.yellow} {...L} opacity={hi === 'chi' ? 0.5 : 1} />
     <text y={-105} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={48} fill={P.navy}>thiên can</text>
-    <rect x={-150} y={10} width={300} height={220} rx={20} fill={hi === 'chi' ? P.mint : '#fff'} {...L} />
+    <rect x={-150} y={10} width={300} height={220} rx={20} fill={hi === 'chi' ? P.mint : P.white} {...L} />
     <text y={135} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={48} fill={P.navy}>địa chi</text>
   </g>
 );
@@ -60,7 +60,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.85} note="Con giáp thực ra là" text="Địa chi" size={160} />
     <g filter="url(#wob)">
       <Pop t={t} at={5.4} x={340} y={1000}><Half hi={t > 7.4 ? 'chi' : ''} /></Pop>
-      <Lbl at={8.4} t={t} x={720} y={900} w={300} fill="#fff" r={3} size={36}>một nửa</Lbl>
+      <Lbl at={8.4} t={t} x={720} y={900} w={300} fill={P.white} r={3} size={36}>một nửa</Lbl>
       <Note t={t} at={8.7} x={720} y={990} size={30}>của can chi</Note>
       {t > 7.6 && <path d="M520 1130 Q600 1100 650 960" fill="none" stroke={P.red} strokeWidth={8} strokeLinecap="round" opacity={A(t, 7.6)} />}
     </g>
@@ -87,7 +87,7 @@ const S4: React.FC<SP> = ({t}) => (
     <Page tint={P.yellow} />
     <Head t={t} at={15.8} note="Thiên can + địa chi" text="Can chi" size={150} />
     <g filter="url(#wob)">
-      <Lbl at={16.0} t={t} x={250} y={880} w={240} fill="#fff" size={34}>thiên can</Lbl>
+      <Lbl at={16.0} t={t} x={250} y={880} w={240} fill={P.white} size={34}>thiên can</Lbl>
       <Lbl at={16.5} t={t} x={250} y={1100} w={240} fill={P.mint} size={34}>địa chi</Lbl>
       <Pop t={t} at={16.6} x={250} y={990}><TT size={70}>+</TT></Pop>
       <Pop t={t} at={17.2} x={680} y={960} s={0.95} r={2}><GZ can="Nhâm" chi="Thân" year="1992" /></Pop>
@@ -108,9 +108,9 @@ const S5: React.FC<SP> = ({t}) => (
           <g>
             <rect x={-80} y={-200} width={160} height={400} rx={18} fill={PF[i]} {...L} />
             <text y={-152} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={38} fill={P.navy}>{n}</text>
-            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 26.6 ? P.yellow : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={-120} width={116} height={124} rx={12} fill={t > 26.6 ? P.yellow : P.white} {...L} strokeWidth={5} />
             <text y={-46} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 26.6 ? 'can' : '?'}</text>
-            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 28.3 ? P.mint : '#fff'} {...L} strokeWidth={5} />
+            <rect x={-58} y={36} width={116} height={124} rx={12} fill={t > 28.3 ? P.mint : P.white} {...L} strokeWidth={5} />
             <text y={108} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>{t > 28.3 ? 'chi' : '?'}</text>
           </g>
         </Pop>
@@ -128,7 +128,7 @@ const S6: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={30.4} x={250} y={1300} s={0.95}><Person c={P.silver} mood="smile" /></Pop>
       <Pop t={t} at={30.7} x={750} y={1300} s={0.95}><Person c={P.silver} mood="flat" /></Pop>
-      <Lbl at={31.0} t={t} x={500} y={1220} w={160} fill="#fff" size={40}>≠</Lbl>
+      <Lbl at={31.0} t={t} x={500} y={1220} w={160} fill={P.white} size={40}>≠</Lbl>
       {[[31.8, 650, 'việc'], [32.4, 840, 'tiền'], [33.5, 1030, 'tình cảm']].map(([at, y, s]) => (
         <g key={s as string}>
           <Note t={t} at={at as number} x={500} y={(y as number) + 10} size={30}>{s as string}</Note>

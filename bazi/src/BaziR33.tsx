@@ -33,7 +33,7 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={0.9} x={300} y={1180}><Person c={P.yellow} mood={t > 3.4 ? 'sad' : 'flat'} /></Pop>
       <Pop t={t} at={1.3} x={170} y={1000} s={0.5}><Briefcase /></Pop>
       <Pop t={t} at={2.4} x={330} y={720} s={0.75}><Clock t={t} /></Pop>
-      <Lbl at={2.6} t={t} x={330} y={860} w={290} fill="#fff" r={-2} size={34}>càng làm lâu</Lbl>
+      <Lbl at={2.6} t={t} x={330} y={860} w={290} fill={P.white} r={-2} size={34}>càng làm lâu</Lbl>
       <Pop t={t} at={3.9} x={700} y={1020} s={0.9}><Door open={A(t, 4.0, 0.6)} /></Pop>
       <Pop t={t} at={4.1} x={520} y={1100}><TT size={80}>→</TT></Pop>
     </g>
@@ -113,7 +113,7 @@ const S6: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={24.9} x={220} y={720} s={0.75}><Calendar label="cuối năm" /></Pop>
         <Pop t={t} at={25.6} x={520} y={720} s={0.55}><Briefcase /></Pop>
-        <Lbl at={26.0} t={t} x={520} y={860} w={290} fill="#fff" r={-2} size={32}>việc tệ?</Lbl>
+        <Lbl at={26.0} t={t} x={520} y={860} w={290} fill={P.white} r={-2} size={32}>việc tệ?</Lbl>
         <Pop t={t} at={26.4} x={700} y={680}><Cross /></Pop>
         <Pop t={t} at={27.6} x={260} y={1220} s={0.62} r={-2}><GZ can="Bính" chi="Ngọ" year="2026" /></Pop>
         <Lbl at={27.8} t={t} x={260} y={1450} w={230} fill={P.coral} r={-1} size={34}>lưu niên</Lbl>

@@ -19,7 +19,7 @@ const ElMiss: React.FC<{t: number; at: number; y: number; miss?: number; r?: num
       <Pop key={el} t={t} at={at + i * 0.15} x={180 + i * 160} y={y}>
         {i === miss ? (
           <g>
-            <circle r={r} fill="#fff" stroke={P.navy} strokeWidth={5} strokeDasharray="14 10" />
+            <circle r={r} fill={P.white} stroke={P.navy} strokeWidth={5} strokeDasharray="14 10" />
             <text y={18} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={54} fill={P.navy}>?</text>
           </g>
         ) : (
@@ -72,7 +72,7 @@ const S2: React.FC<SP> = ({t}) => {
       <Head t={t} at={3.93} note="Ít người để ý" text="Một hiểu lầm" size={130} />
       <g filter="url(#wob)">
         <Note t={t} at={7.0} x={500} y={760} size={34}>trước đây ai cũng nghĩ…</Note>
-        <Pop t={t} at={8.3} x={500} y={960} r={-2}><Tag w={620} h={120} fill="#fff"><TT size={50} y={18}>thiếu hành = lá số xấu</TT></Tag></Pop>
+        <Pop t={t} at={8.3} x={500} y={960} r={-2}><Tag w={620} h={120} fill={P.white}><TT size={50} y={18}>thiếu hành = lá số xấu</TT></Tag></Pop>
         {st > 0.01 && <path d={`M200 975 L${200 + 600 * st} 945`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={9.8} x={800} y={1120}><Cross /></Pop>
       </g>
@@ -116,8 +116,8 @@ const S5: React.FC<SP> = ({t}) => (
     <Head t={t} at={20.46} note="Nhìn nhật chủ của mình" text="Nhiều hay ít" size={125} />
     <g filter="url(#wob)">
       <Bars t={t} at={23.6} />
-      <Lbl at={24.8} t={t} x={180} y={740} w={160} fill="#fff" r={-3} size={32}>nhiều</Lbl>
-      <Lbl at={25.7} t={t} x={660} y={960} w={120} fill="#fff" r={3} size={32}>ít</Lbl>
+      <Lbl at={24.8} t={t} x={180} y={740} w={160} fill={P.white} r={-3} size={32}>nhiều</Lbl>
+      <Lbl at={25.7} t={t} x={660} y={960} w={120} fill={P.white} r={3} size={32}>ít</Lbl>
       <Note t={t} at={23.8} x={500} y={1330} size={26}>số liệu minh hoạ</Note>
     </g>
   </g>

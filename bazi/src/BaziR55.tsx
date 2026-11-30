@@ -48,7 +48,7 @@ const S3: React.FC<SP> = ({t}) => (
       <Lbl at={13.4} t={t} x={415} y={1390} w={260} fill={P.yellow} r={-1} size={34}>cha mẹ</Lbl>
       <Pop t={t} at={14.6} x={420} y={760} s={1.1}><Umbrella c={P.coral} /></Pop>
       <Pop t={t} at={15.9} x={760} y={1060}><Shield /></Pop>
-      <Lbl at={16.2} t={t} x={760} y={1260} w={240} fill="#fff" r={2} size={30}>tinh thần</Lbl>
+      <Lbl at={16.2} t={t} x={760} y={1260} w={240} fill={P.white} r={2} size={30}>tinh thần</Lbl>
     </g>
   </g>
 );
@@ -64,7 +64,7 @@ const S4: React.FC<SP> = ({t}) => (
       <Pop t={t} at={20.2} x={730} y={1160} s={1.15}><Person c={P.silver} mood="flat" /></Pop>
       <Pop t={t} at={22.4} x={250} y={1200} s={1.2}><Heart /></Pop>
       <Pop t={t} at={22.7} x={330} y={1060} s={0.45}><Bolt /></Pop>
-      <Lbl at={23.0} t={t} x={300} y={1390} w={320} fill="#fff" r={-1} size={32}>Ấn bị đánh động</Lbl>
+      <Lbl at={23.0} t={t} x={300} y={1390} w={320} fill={P.white} r={-1} size={32}>Ấn bị đánh động</Lbl>
     </g>
   </g>
 );
@@ -115,9 +115,9 @@ const S7: React.FC<SP> = ({t}) => {
         {[0, 1, 2].map((i) => (
           <Pop key={i} t={t} at={35.6 + i * 0.4} x={250 + i * 230} y={820}><Tag w={200} h={84} fill={[P.yellow, P.coral, P.blue][i]}><TT size={32} y={11}>10 năm</TT></Tag></Pop>
         ))}
-        <Lbl at={36.2} t={t} x={480} y={720} w={260} fill="#fff" r={-1} size={32}>đại vận</Lbl>
+        <Lbl at={36.2} t={t} x={480} y={720} w={260} fill={P.white} r={-1} size={32}>đại vận</Lbl>
         {Array.from({length: 10}).map((_, i) => (
-          <g key={i} opacity={A(t, 37.3 + i * 0.12, 0.3)}><circle cx={160 + i * 72} cy={1020} r={20} fill={i === 4 ? P.red : '#fff'} {...L} strokeWidth={4} /></g>
+          <g key={i} opacity={A(t, 37.3 + i * 0.12, 0.3)}><circle cx={160 + i * 72} cy={1020} r={20} fill={i === 4 ? P.red : P.white} {...L} strokeWidth={4} /></g>
         ))}
         <Lbl at={37.6} t={t} x={480} y={1110} w={480} fill={P.peach} r={1} size={30}>lưu niên mỗi năm một khác</Lbl>
         <Pop t={t} at={39.6} x={480} y={1290}><Tag w={520} h={96} fill={P.yellow}><TT size={38} y={13}>giai đoạn, không cố định</TT></Tag></Pop>

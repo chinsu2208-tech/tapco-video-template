@@ -11,7 +11,7 @@ export const R21_TOTAL = totalFrames(38.13);
 // lông vũ (nhẹ)
 const Feather: React.FC = () => (
   <g transform="rotate(-30)">
-    <path d="M0 -110 C60 -60 50 40 0 110 C-50 40 -60 -60 0 -110Z" fill="#fff" {...L} />
+    <path d="M0 -110 C60 -60 50 40 0 110 C-50 40 -60 -60 0 -110Z" fill={P.white} {...L} />
     <path d="M0 -100 V130" stroke={P.navy} strokeWidth={5} strokeLinecap="round" />
     {[-60, -20, 20, 60].map((y) => <path key={y} d={`M0 ${y} l30 -22 M0 ${y} l-30 -22`} stroke="#9fb0cc" strokeWidth={4} strokeLinecap="round" />)}
   </g>
@@ -35,7 +35,7 @@ const S1: React.FC<SP> = ({t}) => (
     <Page tint={P.sky} />
     <Head t={t} at={0.05} note="Vẫn là bạn, mà…" text="Mỗi năm một khác" size={110} />
     <g filter="url(#wob)">
-      <Lbl at={2.4} t={t} x={280} y={640} w={260} fill="#fff" r={-3} size={36}>năm nay</Lbl>
+      <Lbl at={2.4} t={t} x={280} y={640} w={260} fill={P.white} r={-3} size={36}>năm nay</Lbl>
       <Pop t={t} at={2.6} x={280} y={1250} s={1.0}><Person c={P.blue} mood="sad" /></Pop>
       <Pop t={t} at={3.2} x={280} y={960} s={0.8}><Block txt="nặng" w={360} h={160} /></Pop>
       <Lbl at={4.0} t={t} x={720} y={640} w={260} fill={P.yellow} r={3} size={36}>năm sau</Lbl>
@@ -105,8 +105,8 @@ const S5: React.FC<SP> = ({t}) => {
             left={<g><g opacity={A(t, 21.8)}><Briefcase /></g></g>}
             right={<g><g opacity={A(t, 22.8)} transform="translate(-50 30)"><Coin r={42} /></g><g opacity={A(t, 23.4)} transform="translate(45 30) scale(0.8)"><Heart /></g><g opacity={A(t, 24.2)} transform="translate(0 -75) scale(0.5)"><Block txt="áp lực" w={360} h={150} /></g></g>} />
         </Pop>
-        <Lbl at={22.0} t={t} x={220} y={680} w={230} fill="#fff" r={-3} size={30}>công việc</Lbl>
-        <Lbl at={22.8} t={t} x={780} y={680} w={330} fill="#fff" r={3} size={30}>tiền · tình · áp lực</Lbl>
+        <Lbl at={22.0} t={t} x={220} y={680} w={230} fill={P.white} r={-3} size={30}>công việc</Lbl>
+        <Lbl at={22.8} t={t} x={780} y={680} w={330} fill={P.white} r={3} size={30}>tiền · tình · áp lực</Lbl>
         <Lbl at={27.6} t={t} x={500} y={1330} w={600} fill={P.yellow} r={-1} size={34}>tuỳ năm khơi lên thập thần nào</Lbl>
       </g>
     </g>

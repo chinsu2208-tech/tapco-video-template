@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {P, CAL, H, HAND, CJK, L, Page, Star, Title, SAFE, SafeCtx} from './BaziHand';
+import {P, CO, CAL, H, HAND, CJK, L, Page, Star, Title, SAFE, SafeCtx} from './BaziHand';
 
 // Bộ primitive + shell dùng chung cho các tập dựng đêm (BaziR*). Rút từ BaziThucThuong.tsx.
 export const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const A = (t: number, at: number, d = 0.4) => Easing.out(Easing.cubic)(cl((t - at) / d));
-export const POP = (t: number, at: number, d = 0.5) => Easing.out(Easing.back(1.8))(cl((t - at) / d));
+export const POP = (t: number, at: number, d = 0.5) => Easing.out(Easing.back(CO ? 1.05 : 1.8))(cl((t - at) / d));
 export const totalFrames = (sec: number) => Math.ceil((sec + 0.4) * 30);
 
 export const Pop: React.FC<{t: number; at: number; x: number; y: number; r?: number; s?: number; children: React.ReactNode}> = ({t, at, x, y, r = 0, s = 1, children}) => (
@@ -50,7 +50,7 @@ export const Wallet: React.FC<{open?: boolean}> = ({open = false}) => (
 );
 export const Jar: React.FC<{lid?: boolean; fill?: number}> = ({lid = true, fill = 0.7}) => (
   <g>
-    <path d="M-90 -110 H90 V-80 C120 -60 120 -40 120 0 V110 C120 140 100 150 70 150 H-70 C-100 150 -120 140 -120 110 V0 C-120 -40 -120 -60 -90 -80Z" fill="#fff" {...L} />
+    <path d="M-90 -110 H90 V-80 C120 -60 120 -40 120 0 V110 C120 140 100 150 70 150 H-70 C-100 150 -120 140 -120 110 V0 C-120 -40 -120 -60 -90 -80Z" fill={P.white} {...L} />
     {fill > 0 && <rect x={-108} y={150 - 230 * fill} width={216} height={230 * fill - 10} rx={18} fill={P.yellow} opacity={0.9} />}
     {[0, 1, 2].map((i) => fill > 0.3 + i * 0.2 ? <circle key={i} cx={-50 + i * 50} cy={110 - i * 40} r={20} fill={P.yellow} stroke={P.navy} strokeWidth={4} /> : null)}
     {lid && <rect x={-104} y={-140} width={208} height={40} rx={12} fill={P.coral} {...L} strokeWidth={5} />}
@@ -66,7 +66,7 @@ export const Bucket: React.FC = () => (
 );
 export const Calendar: React.FC<{label?: string}> = ({label = 'tháng'}) => (
   <g>
-    <rect x={-110} y={-100} width={220} height={210} rx={16} fill="#fff" {...L} />
+    <rect x={-110} y={-100} width={220} height={210} rx={16} fill={P.white} {...L} />
     <rect x={-110} y={-100} width={220} height={60} rx={16} fill={P.coral} {...L} strokeWidth={5} />
     {[-60, 60].map((x) => <rect key={x} x={x - 8} y={-124} width={16} height={44} rx={8} fill={P.navy} />)}
     <text y={60} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>{label}</text>
@@ -77,7 +77,7 @@ export const Clock: React.FC<{t?: number; ring?: boolean}> = ({t = 0, ring = fal
   return (
     <g transform={`rotate(${sh})`}>
       <circle cx={-62} cy={-76} r={26} fill={P.coral} {...L} strokeWidth={5} /><circle cx={62} cy={-76} r={26} fill={P.coral} {...L} strokeWidth={5} />
-      <circle r={96} fill="#fff" {...L} />
+      <circle r={96} fill={P.white} {...L} />
       <path d="M0 0 V-58 M0 0 L42 18" stroke={P.navy} strokeWidth={8} strokeLinecap="round" />
       <path d="M-56 84 L-76 112 M56 84 L76 112" stroke={P.navy} strokeWidth={7} strokeLinecap="round" />
       {ring && [-1, 1].map((d) => <path key={d} d={`M${d * 120} -60 q${d * 20} 20 0 40 M${d * 140} -80 q${d * 30} 40 0 80`} fill="none" stroke={P.navy} strokeWidth={5} strokeLinecap="round" />)}
@@ -88,18 +88,18 @@ export const Phone: React.FC<{children?: React.ReactNode}> = ({children}) => (
   <g>
     <rect x={-120} y={-200} width={240} height={400} rx={36} fill={P.navy} {...L} />
     <rect x={-100} y={-170} width={200} height={330} rx={16} fill={P.sky} />
-    <circle cy={180} r={10} fill="#fff" />
+    <circle cy={180} r={10} fill={P.white} />
     {children}
   </g>
 );
 export const Book: React.FC<{c?: string; w?: number}> = ({c = P.blue, w = 240}) => (
-  <g><rect x={-w / 2} y={-30} width={w} height={60} rx={8} fill={c} {...L} strokeWidth={5} /><rect x={-w / 2 + 14} y={-14} width={w - 28} height={28} rx={4} fill="#fff" opacity={0.85} /></g>
+  <g><rect x={-w / 2} y={-30} width={w} height={60} rx={8} fill={c} {...L} strokeWidth={5} /><rect x={-w / 2 + 14} y={-14} width={w - 28} height={28} rx={4} fill={P.white} opacity={0.85} /></g>
 );
 export const Seal: React.FC<{ch?: string}> = ({ch = '印'}) => (
   <g>
     <rect x={-110} y={-110} width={220} height={220} rx={18} fill={P.red} {...L} />
     <rect x={-88} y={-88} width={176} height={176} rx={10} fill="none" stroke="#fff" strokeWidth={6} />
-    <text y={52} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={150} fill="#fff">{ch}</text>
+    <text y={52} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={150} fill={P.white}>{ch}</text>
   </g>
 );
 export const Umbrella: React.FC<{c?: string}> = ({c = P.coral}) => (
@@ -121,7 +121,7 @@ export const Shield: React.FC = () => (
 export const Gear: React.FC<{r?: number; c?: string; rot?: number}> = ({r = 90, c = P.mint, rot = 0}) => (
   <g transform={`rotate(${rot})`}>
     {Array.from({length: 8}).map((_, i) => <rect key={i} transform={`rotate(${i * 45})`} x={-r * 0.18} y={-r * 1.18} width={r * 0.36} height={r * 0.4} rx={6} fill={c} {...L} strokeWidth={5} />)}
-    <circle r={r} fill={c} {...L} /><circle r={r * 0.36} fill="#fff" {...L} strokeWidth={5} />
+    <circle r={r} fill={c} {...L} /><circle r={r * 0.36} fill={P.white} {...L} strokeWidth={5} />
   </g>
 );
 export const Briefcase: React.FC = () => (
@@ -146,7 +146,7 @@ export const Cross: React.FC = () => <g><circle r={34} fill={P.coral} {...L} str
 export const Card: React.FC<{x: number; y: number; w: number; h: number; fill: string; label?: string; r?: number; children?: React.ReactNode}> = ({x, y, w, h, fill, label, r = 0, children}) => (
   <g transform={`translate(${x} ${y}) rotate(${r} ${w / 2} ${h / 2})`} filter="url(#sh)">
     <rect width={w} height={h} rx={16} fill={fill} {...L} />
-    <rect x={12} y={12} width={w - 24} height={h - 24} rx={10} fill="#fff" opacity={0.78} />
+    <rect x={12} y={12} width={w - 24} height={h - 24} rx={10} fill={P.white} opacity={0.78} />
     {label && <text x={w / 2} y={52} textAnchor="middle" fontFamily={H} fontWeight={700} fontSize={34} fill={P.navy}>{label}</text>}
     {children}
   </g>
@@ -165,7 +165,7 @@ export const CommentBar: React.FC<{t: number; at: number; text: string; y: numbe
   const blink = Math.floor(t * 2.2) % 2 === 0;
   return (
     <g opacity={A(t, at - 0.1, 0.4)} transform={`translate(500 ${y})`}>
-      <rect x={-430} y={-52} width={860} height={104} rx={52} fill="#fff" {...L} strokeWidth={5} />
+      <rect x={-430} y={-52} width={860} height={104} rx={52} fill={P.white} {...L} strokeWidth={5} />
       <circle cx={-370} cy={0} r={28} fill={P.peach} {...L} strokeWidth={4} />
       <text x={-320} y={14} fontFamily={HAND} fontSize={40} fill={P.navy}>{text.slice(0, n)}{blink ? '|' : ''}</text>
     </g>
@@ -180,7 +180,7 @@ export const NotDestiny: React.FC<{t: number; s: number; strikeAt: number; gearA
       <Page tint={tint} />
       <Head t={t} at={s + 0.08} note="Lá số là" text="Cách vận hành" size={120} />
       <g filter="url(#wob)">
-        <Pop t={t} at={s + 0.3} x={500} y={620} r={-2}><Tag w={640} h={110} fill="#fff"><TT size={50} y={18}>số phận cố định</TT></Tag></Pop>
+        <Pop t={t} at={s + 0.3} x={500} y={620} r={-2}><Tag w={640} h={110} fill={P.white}><TT size={50} y={18}>số phận cố định</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M190 640 L${190 + 620 * strike} 600`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={strikeAt + 0.4} x={840} y={600}><Cross /></Pop>
         <Pop t={t} at={gearAt} x={380} y={1000}><Gear r={120} c={P.mint} rot={(t - gearAt) * 40} /></Pop>
@@ -207,7 +207,7 @@ const Caption: React.FC<{t: number; ph: Ph[]}> = ({t, ph}) => {
   const w = Math.min(800, Math.max(300, cur.text.length * fs * 0.52 + 90));
   return (
     <g transform={`translate(480 1585) scale(${0.92 + 0.08 * k})`} opacity={k} filter="url(#sh)">
-      <rect x={-w / 2} y={-58} width={w} height={116} rx={28} fill="#fff" {...L} />
+      <rect x={-w / 2} y={-58} width={w} height={116} rx={CO ? 6 : 28} fill={P.white} {...L} />
       <text y={fs * 0.36} textAnchor="middle" fontFamily={H} fontWeight={600} fontSize={fs} fill={P.navy}>{cur.text}</text>
     </g>
   );
@@ -230,7 +230,7 @@ export const Shell: React.FC<{guide?: boolean; voice: string; phrases: Ph[]; sce
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <defs>
           <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed={seed} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" /></filter>
-          <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="9" stdDeviation="5" floodColor="#1f2f5c" floodOpacity="0.18" /></filter>
+          <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="9" stdDeviation="5" floodColor={P.navy} floodOpacity="0.18" /></filter>
         </defs>
         {scenes.map((sc, i) => {
           if (t < sc.s - 0.01 || t > sc.e + 0.55) return null;
@@ -245,7 +245,7 @@ export const Shell: React.FC<{guide?: boolean; voice: string; phrases: Ph[]; sce
                   <g transform={`translate(540 960) scale(${z}) translate(-540 -960)`}><sc.C t={t} /></g>
                 </g>
               </SafeCtx.Provider>
-              <rect width={1080} height={1920} fill="#1f2f5c" opacity={q * 0.25} />
+              <rect width={1080} height={1920} fill={P.navy} opacity={q * 0.25} />
             </g>
           );
         })}
@@ -256,4 +256,4 @@ export const Shell: React.FC<{guide?: boolean; voice: string; phrases: Ph[]; sce
     </AbsoluteFill>
   );
 };
-export {P, CAL, H, HAND, CJK, L, Page, Star};
+export {P, CO, CAL, H, HAND, CJK, L, Page, Star};

@@ -16,7 +16,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.6} x={300} y={1180} s={1.25}><Person c={P.blue} mood="talk" /></Pop>
       <Pop t={t} at={1.6} x={620} y={830} r={2}><Tag w={380} h={110} fill={P.silver}><TT size={46} y={16}>mệnh Kim</TT></Tag></Pop>
-      <Pop t={t} at={3.2} x={620} y={1060} r={-2}><Tag w={380} h={110} fill="#fff"><TT size={42} y={15}>nhật chủ: Kim?</TT></Tag></Pop>
+      <Pop t={t} at={3.2} x={620} y={1060} r={-2}><Tag w={380} h={110} fill={P.white}><TT size={42} y={15}>nhật chủ: Kim?</TT></Tag></Pop>
       <Pop t={t} at={4.5} x={840} y={1050}><Cross /></Pop>
     </g>
   </g>
@@ -47,8 +47,8 @@ const S3: React.FC<SP> = ({t}) => (
       {PIL.map((n, i) => (
         <Pop key={n} t={t} at={PAT3[i]} x={190 + i * 195} y={950} s={0.8}><Pillar name={n} fill={PF[i]} /></Pop>
       ))}
-      <Lbl at={16.4} t={t} x={300} y={1250} w={290} fill="#fff" r={-2} size={32}>trên: thiên can</Lbl>
-      <Lbl at={17.6} t={t} x={660} y={1250} w={290} fill="#fff" r={2} size={32}>dưới: địa chi</Lbl>
+      <Lbl at={16.4} t={t} x={300} y={1250} w={290} fill={P.white} r={-2} size={32}>trên: thiên can</Lbl>
+      <Lbl at={17.6} t={t} x={660} y={1250} w={290} fill={P.white} r={2} size={32}>dưới: địa chi</Lbl>
       <Note t={t} at={13.5} x={480} y={1400} size={26}>ô trống · chưa có lá số thật</Note>
     </g>
   </g>
@@ -62,7 +62,7 @@ const S4: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={19.0} x={260} y={980} s={0.85}><Pillar name="năm" fill={P.yellow} hi={A(t, 21.2, 0.4)} /></Pop>
       <TermCard t={t} at={20.0} x={650} y={930} vi="Nạp âm" han="納音" fill={P.silver} r={3} w={300} />
-      <Lbl at={21.4} t={t} x={480} y={1300} w={460} fill="#fff" r={-1} size={34}>chỉ lấy từ trụ năm</Lbl>
+      <Lbl at={21.4} t={t} x={480} y={1300} w={460} fill={P.white} r={-1} size={34}>chỉ lấy từ trụ năm</Lbl>
     </g>
   </g>
 );
@@ -74,7 +74,7 @@ const S5: React.FC<SP> = ({t}) => (
     <Head t={t} at={22.45} note="Nhật chủ" text="Chính là bạn" size={125} />
     <g filter="url(#wob)">
       <Pop t={t} at={22.8} x={260} y={980} s={0.85}><Pillar name="ngày" fill={P.coral} hi={A(t, 23.6, 0.4)} /></Pop>
-      <Lbl at={23.8} t={t} x={260} y={1240} w={300} fill="#fff" r={-2} size={30}>can trụ ngày</Lbl>
+      <Lbl at={23.8} t={t} x={260} y={1240} w={300} fill={P.white} r={-2} size={30}>can trụ ngày</Lbl>
       <Pop t={t} at={24.8} x={460} y={960} s={0.9}><path d="M-60 0 H60 M30 -30 L62 0 L30 30" fill="none" stroke={P.navy} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /></Pop>
       <Pop t={t} at={25.0} x={680} y={1060} s={1.35}><Person c={P.blue} mood="smile" /></Pop>
       <Pop t={t} at={25.8} x={780} y={800}><Tick /></Pop>
@@ -104,7 +104,7 @@ const S7: React.FC<SP> = ({t}) => (
     <Head t={t} at={34.2} note="Điều này có nghĩa là" text="Chưa chắc" size={145} />
     <g filter="url(#wob)">
       <Pop t={t} at={35.6} x={300} y={880} r={-2}><Tag w={360} h={110} fill={P.silver}><TT size={40} y={14}>tuổi mệnh Kim</TT></Tag></Pop>
-      <Pop t={t} at={36.8} x={640} y={1060} r={2}><Tag w={380} h={110} fill="#fff"><TT size={40} y={14}>nhật chủ Kim</TT></Tag></Pop>
+      <Pop t={t} at={36.8} x={640} y={1060} r={2}><Tag w={380} h={110} fill={P.white}><TT size={40} y={14}>nhật chủ Kim</TT></Tag></Pop>
       <Pop t={t} at={37.2} x={780} y={880} s={0.9}><Burst txt="?" size={70} /></Pop>
       <Note t={t} at={37.0} x={480} y={1260} size={28}>nhật chủ xem từ ngày sinh</Note>
     </g>

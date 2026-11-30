@@ -18,7 +18,7 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={0.5} x={250} y={820} r={-4}><Calendar label="tháng 12" /></Pop>
       <Pop t={t} at={1.0} x={620} y={1180} s={1.25}><Person c={P.blue} mood="flat" /></Pop>
       {[0, 1, 2].map((i) => (
-        <Pop key={i} t={t} at={1.8 + i * 0.3} x={250} y={1060 + i * 100}><Tag w={250} h={76} fill="#fff"><TT size={30} y={10}>việc {i + 1}</TT></Tag></Pop>
+        <Pop key={i} t={t} at={1.8 + i * 0.3} x={250} y={1060 + i * 100}><Tag w={250} h={76} fill={P.white}><TT size={30} y={10}>việc {i + 1}</TT></Tag></Pop>
       ))}
       {[0, 1, 2].map((i) => <Pop key={'k' + i} t={t} at={2.1 + i * 0.3} x={410} y={1060 + i * 100} s={0.7}><Tick /></Pop>)}
       <Pop t={t} at={3.0} x={760} y={900} s={0.9}><Heart c={P.coral} /></Pop>
@@ -54,7 +54,7 @@ const S3: React.FC<SP> = ({t}) => (
       {PIL.map((n, i) => (
         <Pop key={n} t={t} at={PAT3[i]} x={190 + i * 195} y={950} s={0.8}><Pillar name={n} fill={PF[i]} hi={i === 2 ? A(t, 17.6, 0.4) : 0} /></Pop>
       ))}
-      <Lbl at={17.8} t={t} x={480} y={1240} w={560} fill="#fff" r={-1} size={34}>can trụ ngày = nhật chủ</Lbl>
+      <Lbl at={17.8} t={t} x={480} y={1240} w={560} fill={P.white} r={-1} size={34}>can trụ ngày = nhật chủ</Lbl>
       <ArrowDown t={t} at={17.7} x={580} y={1110} />
       <Note t={t} at={12.0} x={480} y={1400} size={26}>ô trống · chưa có lá số thật</Note>
     </g>
@@ -88,7 +88,7 @@ const S5: React.FC<SP> = ({t}) => {
         <Pop t={t} at={22.5} x={250} y={830}><Clock t={t} ring /></Pop>
         <TermCard t={t} at={23.9} x={650} y={760 + 60 * press} vi="Quan Sát" han="官殺" fill={P.silver} r={3} w={300} />
         <Pop t={t} at={23.2} x={580} y={1230} s={1.2}><Person c={P.blue} mood={press > 0.5 ? 'sad' : 'talk'} /></Pop>
-        <Lbl at={24.6} t={t} x={300} y={1300} w={300} fill="#fff" r={-2} size={30}>đè lên nhật chủ</Lbl>
+        <Lbl at={24.6} t={t} x={300} y={1300} w={300} fill={P.white} r={-2} size={30}>đè lên nhật chủ</Lbl>
       </g>
     </g>
   );
@@ -105,7 +105,7 @@ const S6: React.FC<SP> = ({t}) => {
         <Pop t={t} at={25.6} x={480} y={980} s={0.95}><Scale k={k} /></Pop>
         <TermCard t={t} at={26.0} x={260} y={1240} vi="Ấn" han="印" fill={P.mint} r={-3} w={240} />
         <TermCard t={t} at={26.6} x={700} y={1240} vi="Thực Thương" han="食傷" fill={P.yellow} r={3} w={300} />
-        <Lbl at={27.6} t={t} x={480} y={720} w={300} fill="#fff" r={1} size={32}>kéo qua lại</Lbl>
+        <Lbl at={27.6} t={t} x={480} y={720} w={300} fill={P.white} r={1} size={32}>kéo qua lại</Lbl>
       </g>
     </g>
   );
@@ -123,7 +123,7 @@ const S7: React.FC<SP> = ({t}) => {
         <Pop t={t} at={28.6} x={300} y={1180} s={1.05}><Person c={P.blue} mood="flat" /></Pop>
         <Pop t={t} at={28.9} x={480 + 140 * lead} y={1180} s={1.05}><Person c={P.peach} mood="smile" /></Pop>
         <Pop t={t} at={29.1} x={560 + 160 * lead} y={1180} s={1.05}><Person c={P.silver} mood="smile" /></Pop>
-        <Lbl at={29.5} t={t} x={300} y={1380} w={200} fill="#fff" r={-2} size={30}>mình</Lbl>
+        <Lbl at={29.5} t={t} x={300} y={1380} w={200} fill={P.white} r={-2} size={30}>mình</Lbl>
         <TermCard t={t} at={30.2} x={480} y={790} vi="Tỉ Kiếp" han="比劫" fill={P.coral} r={-2} w={300} />
       </g>
     </g>

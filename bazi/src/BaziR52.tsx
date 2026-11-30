@@ -8,7 +8,7 @@ import cap from './capR52.json';
 // Can chi 1995 Ất Hợi lấy từ bảng STEM/BR. Không có lá số thật; cân Quan Sát/nhật chủ là minh hoạ. Mốc: src/capR52.json (align_dp)
 export const R52_TOTAL = totalFrames(49.97);
 
-const Bubble: React.FC<{txt: string; w?: number; fill?: string}> = ({txt, w = 340, fill = '#fff'}) => (
+const Bubble: React.FC<{txt: string; w?: number; fill?: string}> = ({txt, w = 340, fill = P.white}) => (
   <g><path d={`M${-w / 2} -70 H${w / 2} V50 H-30 L-80 110 L-70 50 H${-w / 2}Z`} fill={fill} {...L} /><TT size={40} y={0}>{txt}</TT></g>
 );
 
@@ -39,7 +39,7 @@ const S2: React.FC<SP> = ({t}) => {
       <Page tint={P.sky} />
       <Head t={t} at={5.27} note="Không phải cả nể" text="Áp lực ngoài" size={130} />
       <g filter="url(#wob)">
-        <Pop t={t} at={6.2} x={300} y={760}><Tag w={260} h={96} fill="#fff"><TT size={40} y={14}>cả nể</TT></Tag></Pop>
+        <Pop t={t} at={6.2} x={300} y={760}><Tag w={260} h={96} fill={P.white}><TT size={40} y={14}>cả nể</TT></Tag></Pop>
         <Pop t={t} at={7.0} x={510} y={750}><Cross /></Pop>
         <Pop t={t} at={8.6} x={480} y={1150} s={1.2}><Person c={P.blue} mood="flat" /></Pop>
         {ar > 0.01 && [[-1, 0], [1, 0]].map(([d], i) => (

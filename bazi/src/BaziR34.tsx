@@ -28,7 +28,7 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={2.3} x={740} y={1180}><Person c={P.blue} mood="flat" /></Pop>
       <Lbl at={2.5} t={t} x={500} y={720} w={300} fill={P.yellow} r={-2} size={38}>cùng tuổi</Lbl>
       <Pop t={t} at={3.2} x={500} y={1040}><TT size={130} fill={P.red}>≠</TT></Pop>
-      <Lbl at={3.4} t={t} x={500} y={1360} w={300} fill="#fff" r={1} size={36}>tính khác hẳn</Lbl>
+      <Lbl at={3.4} t={t} x={500} y={1360} w={300} fill={P.white} r={1} size={36}>tính khác hẳn</Lbl>
     </g>
   </g>
 );
@@ -40,7 +40,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={3.88} note="Lý do nằm ở" text="Phần còn lại" size={130} />
     <g filter="url(#wob)">
       <Pop t={t} at={5.5} x={330} y={950} s={1.1}><Calendar label="năm sinh" /></Pop>
-      <Pop t={t} at={5.9} x={650} y={950}><Tag w={200} h={120} fill="#fff"><TT size={70} y={20}>…</TT></Tag></Pop>
+      <Pop t={t} at={5.9} x={650} y={950}><Tag w={200} h={120} fill={P.white}><TT size={70} y={20}>…</TT></Tag></Pop>
       <Pop t={t} at={6.1} x={800} y={850}><TT size={100}>?</TT></Pop>
       <Lbl at={6.0} t={t} x={500} y={1240} w={420} fill={P.yellow} r={-1} size={36}>chưa nói hết</Lbl>
     </g>
@@ -76,7 +76,7 @@ const S4: React.FC<SP> = ({t}) => {
         ))}
         <Pop t={t} at={15.2} x={300} y={1340} s={0.75}><Person c={P.coral} mood="smile" /></Pop>
         <Pop t={t} at={15.4} x={700} y={1340} s={0.75}><Person c={P.blue} mood="smile" /></Pop>
-        <Lbl at={17.2} t={t} x={500} y={1160} w={300} fill="#fff" r={-1} size={40}>cùng 1992</Lbl>
+        <Lbl at={17.2} t={t} x={500} y={1160} w={300} fill={P.white} r={-1} size={40}>cùng 1992</Lbl>
       </g>
     </g>
   );
@@ -112,7 +112,7 @@ const S6: React.FC<SP> = ({t}) => (
       <Lbl at={24.0} t={t} x={660} y={760} w={260} fill={P.yellow} r={2} size={34}>thiên can</Lbl>
       <Lbl at={25.5} t={t} x={660} y={880} w={260} fill={P.mint} r={-2} size={38}>nhật chủ</Lbl>
       <Pop t={t} at={26.7} x={660} y={1270} s={0.85}><Person c={P.coral} mood="smile" /></Pop>
-      <Lbl at={27.0} t={t} x={300} y={1300} w={300} fill="#fff" r={1} size={32}>chính là bạn</Lbl>
+      <Lbl at={27.0} t={t} x={300} y={1300} w={300} fill={P.white} r={1} size={32}>chính là bạn</Lbl>
     </g>
   </g>
 );

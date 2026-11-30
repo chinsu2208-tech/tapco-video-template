@@ -30,7 +30,7 @@ const S1: React.FC<SP> = ({t}) => (
     <Head t={t} at={0.05} note="Cuối một giai đoạn" text="Đổi nhiều lắm" size={125} />
     <g filter="url(#wob)">
       <Pop t={t} at={1.2} x={250} y={1150} s={1.5}><Person c={P.silver} mood="flat" /></Pop>
-      <Lbl at={3.1} t={t} x={250} y={1260} w={300} fill="#fff" r={-2} size={34}>chẳng đổi gì?</Lbl>
+      <Lbl at={3.1} t={t} x={250} y={1260} w={300} fill={P.white} r={-2} size={34}>chẳng đổi gì?</Lbl>
       <Arrow t={t} at={3.9} x1={400} x2={560} y={980} />
       <Pop t={t} at={4.6} x={700} y={1150} s={1.5}><Person c={P.mint} mood="smile" /></Pop>
       <Lbl at={5.2} t={t} x={700} y={1260} w={300} fill={P.yellow} r={2} size={34}>đổi rất nhiều</Lbl>
@@ -46,7 +46,7 @@ const S2: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={6.6} x={380} y={950} r={-3}><LaSo /></Pop>
       <Pop t={t} at={7.3} x={680} y={820} r={4}><Tag w={260} h={100} fill={P.yellow}><TT size={44} y={16}>đại vận</TT></Tag></Pop>
-      <Lbl at={8.9} t={t} x={480} y={1250} w={420} fill="#fff" r={-1} size={36}>ít người để ý</Lbl>
+      <Lbl at={8.9} t={t} x={480} y={1250} w={420} fill={P.white} r={-1} size={36}>ít người để ý</Lbl>
       <Note t={t} at={9.7} x={480} y={1360} size={30}>trong lá số</Note>
     </g>
   </g>
@@ -63,7 +63,7 @@ const S3: React.FC<SP> = ({t}) => (
           <g><rect x={-72} y={-80} width={144} height={160} rx={16} fill={c} {...L} /><TT size={32} y={12}>10 năm</TT></g>
         </Pop>
       ))}
-      <Lbl at={12.2} t={t} x={480} y={1090} w={360} fill="#fff" r={-1} size={36}>mỗi chu kỳ</Lbl>
+      <Lbl at={12.2} t={t} x={480} y={1090} w={360} fill={P.white} r={-1} size={36}>mỗi chu kỳ</Lbl>
       <Lbl at={13.9} t={t} x={480} y={1220} w={440} fill={P.yellow} r={1} size={36}>một năng lượng riêng</Lbl>
       <Note t={t} at={12.5} x={480} y={1340} size={28}>màu chỉ minh hoạ · không phải lá số thật</Note>
     </g>
@@ -80,7 +80,7 @@ const S4: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={14.9} x={250} y={900} s={0.8}><g><rect x={-72} y={-80} width={144} height={160} rx={16} fill={P.coral} {...L} /><TT size={32} y={12}>10 năm</TT></g></Pop>
         <Arrow t={t} at={15.3} x1={340} x2={500} y={900} />
-        <Pop t={t} at={15.8} x={660} y={900}><g transform={`scale(${pulse})`}><circle r={120} fill="#fff" {...L} /><TT size={40} y={14}>nhật chủ</TT></g></Pop>
+        <Pop t={t} at={15.8} x={660} y={900}><g transform={`scale(${pulse})`}><circle r={120} fill={P.white} {...L} /><TT size={40} y={14}>nhật chủ</TT></g></Pop>
         <Lbl at={16.4} t={t} x={480} y={1180} w={500} fill={P.blue} r={-1} size={36}>thiên can của trụ ngày</Lbl>
       </g>
     </g>
@@ -102,7 +102,7 @@ const S5: React.FC<SP> = ({t}) => {
           </Pop>
         ))}
         <Pop t={t} at={25.0} x={300} y={1240} s={0.75}><Clock t={t} /></Pop>
-        <Lbl at={25.2} t={t} x={600} y={1200} w={240} fill="#fff" r={2} size={36}>chậm lắm</Lbl>
+        <Lbl at={25.2} t={t} x={600} y={1200} w={240} fill={P.white} r={2} size={36}>chậm lắm</Lbl>
         <Lbl at={26.4} t={t} x={600} y={1320} w={330} fill={P.yellow} r={-2} size={36}>không nhận ra</Lbl>
       </g>
     </g>
@@ -117,7 +117,7 @@ const S6: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={29.0} x={250} y={700} s={0.7}><Calendar label="hồi đầu" /></Pop>
       <Pop t={t} at={29.6} x={250} y={1160} s={1.2}><Person c={P.silver} mood="sad" /></Pop>
-      <Lbl at={30.5} t={t} x={250} y={1250} w={220} fill="#fff" r={-3} size={34}>lạ lẫm</Lbl>
+      <Lbl at={30.5} t={t} x={250} y={1250} w={220} fill={P.white} r={-3} size={34}>lạ lẫm</Lbl>
       <Lbl at={31.5} t={t} x={250} y={1350} w={220} fill={P.sky} r={2} size={34}>vụng về</Lbl>
       <Arrow t={t} at={32.1} x1={400} x2={540} y={1020} />
       <Pop t={t} at={33.6} x={690} y={700} s={0.7}><Calendar label="2027" /></Pop>

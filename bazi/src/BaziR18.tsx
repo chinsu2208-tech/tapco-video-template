@@ -19,7 +19,7 @@ const Rope: React.FC<{tilt: number}> = ({tilt}) => (
 );
 // kính lúp (soi xét)
 const Lens: React.FC = () => (
-  <g><circle r={70} fill={P.sky} {...L} /><circle r={70} fill="#fff" opacity={0.35} /><path d="M50 50 L120 120" stroke={P.navy} strokeWidth={22} strokeLinecap="round" /><path d="M-30 -30 Q-10 -48 14 -44" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" /></g>
+  <g><circle r={70} fill={P.sky} {...L} /><circle r={70} fill={P.white} opacity={0.35} /><path d="M50 50 L120 120" stroke={P.navy} strokeWidth={22} strokeLinecap="round" /><path d="M-30 -30 Q-10 -48 14 -44" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" /></g>
 );
 // cân đĩa: k = độ nghiêng (-1..1)
 const Scale: React.FC<{k: number; left?: React.ReactNode; right?: React.ReactNode}> = ({k, left, right}) => (
@@ -50,7 +50,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.5} x={730} y={760} s={0.75} r={3}><GZ can="Tân" chi="Mùi" year="1991" /></Pop>
       <Pop t={t} at={2.9} x={200} y={720}><Tick /></Pop>
-      <Lbl at={3.0} t={t} x={340} y={810} w={260} fill="#fff" r={-2} size={34}>đúng đường</Lbl>
+      <Lbl at={3.0} t={t} x={340} y={810} w={260} fill={P.white} r={-2} size={34}>đúng đường</Lbl>
       <Pop t={t} at={3.6} x={500} y={1180}><Rope tilt={t > 4.0 ? 12 * Math.sin((t - 4.0) * 4.5) : 0} /></Pop>
       <Note t={t} at={4.2} x={500} y={1400} size={28}>năm bát tự đổi ở Lập xuân (đầu tháng 2)</Note>
     </g>
@@ -71,7 +71,7 @@ const S2: React.FC<SP> = ({t}) => (
 );
 const Card4: React.FC = () => (
   <g>
-    <rect x={-150} y={-190} width={300} height={380} rx={18} fill="#fff" {...L} />
+    <rect x={-150} y={-190} width={300} height={380} rx={18} fill={P.white} {...L} />
     {[0, 1, 2, 3].map((i) => <rect key={i} x={-125 + i * 62} y={-140} width={50} height={240} rx={10} fill={PF[i]} {...L} strokeWidth={4} />)}
     <text y={160} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={36} fill={P.navy}>lá số</text>
   </g>
@@ -95,7 +95,7 @@ const S3: React.FC<SP> = ({t}) => {
             </g>
           ))}
         </g>
-        <Lbl at={16.6} t={t} x={500} y={1260} w={380} fill="#fff" r={-1} size={38}>đổi nhịp năng lượng</Lbl>
+        <Lbl at={16.6} t={t} x={500} y={1260} w={380} fill={P.white} r={-1} size={38}>đổi nhịp năng lượng</Lbl>
         <Note t={t} at={15.0} x={500} y={1350} size={28}>hình minh hoạ, không phải lá số thật</Note>
       </g>
     </g>
@@ -110,7 +110,7 @@ const S4: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={18.3} x={250} y={900} s={0.85} r={-3}><GZ can="Tân" chi="Mùi" year="1991" /></Pop>
       <Pop t={t} at={20.6} x={690} y={760}><Lens /></Pop>
-      <Lbl at={21.0} t={t} x={690} y={900} w={220} fill="#fff" r={2} size={34}>soi xét</Lbl>
+      <Lbl at={21.0} t={t} x={690} y={900} w={220} fill={P.white} r={2} size={34}>soi xét</Lbl>
       <Pop t={t} at={21.8} x={690} y={1200} s={0.55}><Scale k={Math.sin(t * 2) * 0.3} /></Pop>
       <Lbl at={22.2} t={t} x={430} y={1370} w={300} fill={P.silver} r={-1} size={34}>cân nhắc kỹ</Lbl>
     </g>
@@ -128,7 +128,7 @@ const S5: React.FC<SP> = ({t}) => {
         <Pop t={t} at={23.9} x={240} y={780} s={0.8}><Briefcase /></Pop>
         <Lbl at={24.4} t={t} x={240} y={900} w={220} fill={P.yellow} r={-2} size={34}>10+ năm</Lbl>
         <Pop t={t} at={24.8} x={650} y={1000} s={1.0}><g transform="scale(-1 1)"><Person c={P.silver} mood="flat" /></g></Pop>
-        <Pop t={t} at={26.3} x={430} y={1220} r={-2}><Tag w={540} h={100} fill="#fff"><TT size={42} y={15}>dấu hiệu sai đường</TT></Tag></Pop>
+        <Pop t={t} at={26.3} x={430} y={1220} r={-2}><Tag w={540} h={100} fill={P.white}><TT size={42} y={15}>dấu hiệu sai đường</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M175 1240 L${175 + 510 * strike} 1200`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={27.9} x={780} y={1110}><Tick /></Pop>
       </g>
@@ -147,7 +147,7 @@ const S6: React.FC<SP> = ({t}) => {
         <Pop t={t} at={31.0} x={720} y={720} s={0.75}><Calendar label="2027" /></Pop>
         <Pop t={t} at={33.3} x={200} y={760}><Flag /></Pop>
         {A(t, 33.6) > 0.02 && <path d="M260 710 Q450 640 620 700" fill="none" stroke={P.red} strokeWidth={8} strokeDasharray="18 16" strokeLinecap="round" opacity={A(t, 33.6)} />}
-        <Lbl at={33.6} t={t} x={260} y={830} w={300} fill="#fff" r={-2} size={32}>điểm xuất phát</Lbl>
+        <Lbl at={33.6} t={t} x={260} y={830} w={300} fill={P.white} r={-2} size={32}>điểm xuất phát</Lbl>
         <Pop t={t} at={35.0} x={500} y={1180} s={0.95}>
           <Scale k={tilt * 0.6}
             left={<g><g opacity={A(t, 35.3)} transform="translate(-30 -10) scale(0.32)"><Briefcase /></g><g opacity={A(t, 36.0)} transform="translate(40 -10)"><Coin r={30} /></g></g>}

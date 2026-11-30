@@ -20,7 +20,7 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={0.4} x={240} y={900} s={0.6}><GZ can="Kỷ" chi="Mão" year="1999" /></Pop>
       <Pop t={t} at={2.4} x={670} y={980} s={0.95}><Sign a="việc A" b="việc B" /></Pop>
       <Pop t={t} at={3.6} x={830} y={760}><TT size={110} fill={P.red}>?</TT></Pop>
-      <Lbl at={2.9} t={t} x={500} y={1310} w={360} fill="#fff" r={-1} size={38}>làm nhiều việc</Lbl>
+      <Lbl at={2.9} t={t} x={500} y={1310} w={360} fill={P.white} r={-1} size={38}>làm nhiều việc</Lbl>
     </g>
   </g>
 );
@@ -32,7 +32,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.88} note="Ít người để ý trong lá số" text="Nhật chủ" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={5.4} x={330} y={1000}><Pillar name="ngày" fill={P.coral} hi={A(t, 8.9, 0.4)} /></Pop>
-      <Lbl at={6.8} t={t} x={690} y={850} w={270} fill="#fff" r={2} size={32}>ít người để ý</Lbl>
+      <Lbl at={6.8} t={t} x={690} y={850} w={270} fill={P.white} r={2} size={32}>ít người để ý</Lbl>
       <Pop t={t} at={8.9} x={690} y={1010}><Tag w={260} h={100} fill={P.yellow} r={-2}><TT size={44} y={16}>nhật chủ</TT></Tag></Pop>
       <Pop t={t} at={9.3} x={690} y={1150}><TT size={90} fill={P.red}>!</TT></Pop>
     </g>
@@ -60,7 +60,7 @@ const S4: React.FC<SP> = ({t}) => (
     <Head t={t} at={21.58} note="Nhật chủ" text="Tức chính bạn" size={130} />
     <g filter="url(#wob)">
       <Pop t={t} at={21.7} x={300} y={980} s={1.05}><Pillar name="ngày" fill={P.coral} hi={A(t, 22.5, 0.4)} top={t > 23.6 ? 'bạn' : '?'} /></Pop>
-      <Lbl at={22.5} t={t} x={660} y={800} w={300} fill="#fff" r={2} size={34}>can trụ ngày</Lbl>
+      <Lbl at={22.5} t={t} x={660} y={800} w={300} fill={P.white} r={2} size={34}>can trụ ngày</Lbl>
       <Pop t={t} at={23.7} x={660} y={1200} s={0.85}><Person c={P.coral} mood="smile" /></Pop>
     </g>
   </g>
@@ -90,7 +90,7 @@ const S6: React.FC<SP> = ({t}) => {
       <Head t={t} at={31.23} note="Thử nhiều việc" text="Chưa chắc lạc" size={130} />
       <g filter="url(#wob)">
         {[0, 1, 2].map((i) => <Pop key={i} t={t} at={32.3 + i * 0.2} x={260 + i * 240} y={770} s={0.5} r={(i - 1) * 6}><Briefcase /></Pop>)}
-        <Pop t={t} at={33.3} x={500} y={990} r={-2}><Tag w={360} h={110} fill="#fff"><TT size={50} y={18}>lạc hướng</TT></Tag></Pop>
+        <Pop t={t} at={33.3} x={500} y={990} r={-2}><Tag w={360} h={110} fill={P.white}><TT size={50} y={18}>lạc hướng</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M330 1010 L${330 + 340 * strike} 970`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Lbl at={34.9} t={t} x={470} y={1220} w={560} fill={P.yellow} r={1} size={36}>chưa gặp đúng cách làm</Lbl>
         <Pop t={t} at={35.5} x={800} y={1220}><Tick /></Pop>

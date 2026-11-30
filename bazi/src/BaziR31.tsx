@@ -15,9 +15,9 @@ export const R31_TOTAL = totalFrames(38.28);
 // thái cực âm dương
 const YinYang: React.FC<{r?: number; rot?: number}> = ({r = 170, rot = 0}) => (
   <g transform={`rotate(${rot})`}>
-    <circle r={r} fill="#fff" {...L} />
+    <circle r={r} fill={P.white} {...L} />
     <path d={`M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${r / 2} ${r / 2} 0 0 1 0 0 A${r / 2} ${r / 2} 0 0 0 0 ${-r}Z`} fill={P.navy} />
-    <circle cy={-r / 2} r={r / 7} fill="#fff" />
+    <circle cy={-r / 2} r={r / 7} fill={P.white} />
     <circle cy={r / 2} r={r / 7} fill={P.navy} />
     <circle r={r} fill="none" {...L} />
   </g>
@@ -80,10 +80,10 @@ const S3: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={11.3} x={420} y={760} s={0.95}><Digits ds={[0, 2, 4, 6, 8]} fill={P.yellow} /></Pop>
       <Pop t={t} at={12.0} x={830} y={760} s={0.7}><Sun /></Pop>
-      <Lbl at={12.2} t={t} x={420} y={880} w={300} fill="#fff" r={-1} size={34}>chẵn → dương</Lbl>
+      <Lbl at={12.2} t={t} x={420} y={880} w={300} fill={P.white} r={-1} size={34}>chẵn → dương</Lbl>
       <Pop t={t} at={13.0} x={420} y={1150} s={0.95}><Digits ds={[1, 3, 5, 7, 9]} fill={P.silver} /></Pop>
       <Pop t={t} at={13.6} x={830} y={1150} s={0.7}><Moon /></Pop>
-      <Lbl at={13.7} t={t} x={420} y={1270} w={260} fill="#fff" r={1} size={34}>lẻ → âm</Lbl>
+      <Lbl at={13.7} t={t} x={420} y={1270} w={260} fill={P.white} r={1} size={34}>lẻ → âm</Lbl>
       <Note t={t} at={13.9} x={480} y={1430} size={26}>năm tính từ Lập xuân</Note>
     </g>
   </g>
@@ -116,7 +116,7 @@ const S5: React.FC<SP> = ({t}) => (
       <Note t={t} at={20.3} x={260} y={1090} size={42}>dương</Note>
       <Note t={t} at={20.4} x={740} y={1090} size={42}>âm</Note>
       <Pop t={t} at={21.9} x={500} y={1290}><Scale k={0} /></Pop>
-      <Lbl at={22.4} t={t} x={500} y={1500} w={420} fill="#fff" r={-1} size={34}>không ai hơn ai</Lbl>
+      <Lbl at={22.4} t={t} x={500} y={1500} w={420} fill={P.white} r={-1} size={34}>không ai hơn ai</Lbl>
     </g>
   </g>
 );

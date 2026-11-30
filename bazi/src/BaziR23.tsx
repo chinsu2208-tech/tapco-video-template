@@ -64,7 +64,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={3.95} note="Điều ít người để ý" text="Đại vận" size={160} />
     <g filter="url(#wob)">
       {[0, 1, 2].map((i) => <Pop key={i} t={t} at={4.6 + i * 0.4} x={300 + i * 200} y={1000 - i * 30} r={-6 + i * 6}><Calendar label={`${10 * (i + 1)} năm`} /></Pop>)}
-      <Lbl at={7.6} t={t} x={500} y={1300} w={360} fill="#fff" r={-2} size={36}>đại vận · 大運</Lbl>
+      <Lbl at={7.6} t={t} x={500} y={1300} w={360} fill={P.white} r={-2} size={36}>đại vận · 大運</Lbl>
     </g>
   </g>
 );
@@ -84,7 +84,7 @@ const S3: React.FC<SP> = ({t}) => {
             <text x={145 + i * 176} y={808} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={30} fill={P.navy}>10 năm</text>
           </g>
         ))}
-        <Lbl at={11.6} t={t} x={500} y={900} w={560} fill="#fff" r={1} size={32}>mỗi chặng một kiểu năng lượng</Lbl>
+        <Lbl at={11.6} t={t} x={500} y={900} w={560} fill={P.white} r={1} size={32}>mỗi chặng một kiểu năng lượng</Lbl>
         <Pop t={t} at={13.4} x={200 + 420 * run} y={1290} s={0.85}><Person c={P.coral} mood="smile" /></Pop>
         <Pop t={t} at={13.6} x={200 + 200 * run} y={1290} s={0.85}><Person c={P.silver} mood="flat" /></Pop>
         <Pop t={t} at={14.5} x={820} y={1080}><Clock t={t} /></Pop>

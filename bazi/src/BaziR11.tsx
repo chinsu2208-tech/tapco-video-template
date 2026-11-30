@@ -16,9 +16,9 @@ const Pillar: React.FC<{name: string; fill: string; can?: number; chi?: number; 
     <rect x={-85} y={-230} width={170} height={460} rx={18} fill={fill} {...L} />
     <text y={-178} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={42} fill={P.navy}>{name}</text>
     {hi > 0.01 && <rect x={-78} y={-150} width={156} height={170} rx={14} fill="none" stroke={P.red} strokeWidth={10} opacity={hi} />}
-    <rect x={-62} y={-135} width={124} height={140} rx={12} fill="#fff" {...L} strokeWidth={5} opacity={0.4 + 0.6 * can} />
+    <rect x={-62} y={-135} width={124} height={140} rx={12} fill={P.white} {...L} strokeWidth={5} opacity={0.4 + 0.6 * can} />
     <text y={-45} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={70} fill={P.navy} opacity={can}>?</text>
-    <rect x={-62} y={30} width={124} height={140} rx={12} fill="#fff" {...L} strokeWidth={5} opacity={0.4 + 0.6 * chi} />
+    <rect x={-62} y={30} width={124} height={140} rx={12} fill={P.white} {...L} strokeWidth={5} opacity={0.4 + 0.6 * chi} />
     <text y={120} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={70} fill={P.navy} opacity={chi}>?</text>
   </g>
 );
@@ -32,7 +32,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.9} x={300} y={1280} s={1.3}><Person c={P.coral} mood="talk" /></Pop>
       <Pop t={t} at={2.6} x={680} y={1280} s={1.3}><Person c={P.blue} mood="flat" /></Pop>
-      <Pop t={t} at={1.4} x={330} y={830} r={-3}><Card x={-170} y={-60} w={340} h={120} fill="#fff"><TT x={170} y={76} size={40}>xem bát tự đi!</TT></Card></Pop>
+      <Pop t={t} at={1.4} x={330} y={830} r={-3}><Card x={-170} y={-60} w={340} h={120} fill={P.white}><TT x={170} y={76} size={40}>xem bát tự đi!</TT></Card></Pop>
       <Pop t={t} at={4.2} x={720} y={840} s={1}><Burst txt="?" size={110} /></Pop>
       <Lbl at={4.4} t={t} x={720} y={1030} w={300} fill={P.yellow} r={2} size={38}>xem gì ta?</Lbl>
       <Lbl at={7.4} t={t} x={500} y={1450} w={460} fill={P.mint} r={-1} size={42}>khá đơn giản</Lbl>
@@ -49,7 +49,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={8.15} note="Bát tự là" text="Bốn trụ" size={150} />
     <g filter="url(#wob)">
       {PIL.map((n, i) => <Pop key={n} t={t} at={AT2[i]} x={PX[i]} y={1000} r={(i % 2 ? 2 : -2)}><Pillar name={n} fill={PF[i]} /></Pop>)}
-      <Lbl at={12.9} t={t} x={510} y={1360} w={520} fill="#fff" r={-1} size={40}>năm · tháng · ngày · giờ sinh</Lbl>
+      <Lbl at={12.9} t={t} x={510} y={1360} w={520} fill={P.white} r={-1} size={40}>năm · tháng · ngày · giờ sinh</Lbl>
     </g>
   </g>
 );
@@ -65,7 +65,7 @@ const S3: React.FC<SP> = ({t}) => {
         {PIL.map((n, i) => <g key={n} transform={`translate(${PX[i]} 960)`}><Pillar name={n} fill={PF[i]} can={can} chi={chi} /></g>)}
         <text x={510} y={640} textAnchor="middle" fontFamily={HAND} fontSize={44} fill={P.navy} opacity={can}>trên: thiên can<tspan opacity={chi}> · dưới: địa chi</tspan></text>
         <Pop t={t} at={18.3} x={830} y={600} s={0.75}><Burst txt="8" size={120} /></Pop>
-        <Lbl at={15.4} t={t} x={510} y={1330} w={600} fill="#fff" r={-1} size={34}>khung minh hoạ · chưa phải lá số thật</Lbl>
+        <Lbl at={15.4} t={t} x={510} y={1330} w={600} fill={P.white} r={-1} size={34}>khung minh hoạ · chưa phải lá số thật</Lbl>
       </g>
     </g>
   );
@@ -129,7 +129,7 @@ const S6: React.FC<SP> = ({t}) => {
           );
         })}
         <Pop t={t} at={30.6} x={cx} y={cy + 90} s={0.85}><Person c={P.yellow} mood="smile" /></Pop>
-        <Lbl at={31.4} t={t} x={cx} y={cy + 160} w={260} fill="#fff" size={36}>nhật chủ</Lbl>
+        <Lbl at={31.4} t={t} x={cx} y={cy + 160} w={260} fill={P.white} size={36}>nhật chủ</Lbl>
       </g>
     </g>
   );

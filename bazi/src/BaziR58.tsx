@@ -40,7 +40,7 @@ const S2: React.FC<SP> = ({t}) => {
         })}
         <Lbl at={6.0} t={t} x={300} y={1060} w={280} fill={P.yellow} r={-2} size={34}>dòng tiền</Lbl>
         <Pop t={t} at={8.6} x={660} y={1200} s={0.9}><Briefcase /></Pop>
-        <Lbl at={9.2} t={t} x={660} y={1390} w={300} fill="#fff" r={2} size={34}>trách nhiệm</Lbl>
+        <Lbl at={9.2} t={t} x={660} y={1390} w={300} fill={P.white} r={2} size={34}>trách nhiệm</Lbl>
       </g>
     </g>
   );
@@ -56,8 +56,8 @@ const S3: React.FC<SP> = ({t}) => (
       {PIL.map((n, i) => (
         <Pop key={n} t={t} at={PAT3[i]} x={190 + i * 195} y={950} s={0.8}><Pillar name={n} fill={PF[i]} /></Pop>
       ))}
-      <Lbl at={13.6} t={t} x={300} y={1250} w={290} fill="#fff" r={-2} size={32}>trên: thiên can</Lbl>
-      <Lbl at={14.6} t={t} x={660} y={1250} w={290} fill="#fff" r={2} size={32}>dưới: địa chi</Lbl>
+      <Lbl at={13.6} t={t} x={300} y={1250} w={290} fill={P.white} r={-2} size={32}>trên: thiên can</Lbl>
+      <Lbl at={14.6} t={t} x={660} y={1250} w={290} fill={P.white} r={2} size={32}>dưới: địa chi</Lbl>
       <Note t={t} at={11.0} x={480} y={1400} size={26}>ô trống · chưa có lá số thật</Note>
     </g>
   </g>
@@ -73,7 +73,7 @@ const S4: React.FC<SP> = ({t}) => (
       <Pop t={t} at={18.0} x={600} y={1200} s={1.3}><Person c={P.blue} mood="talk" /></Pop>
       <Pop t={t} at={19.3} x={480} y={860} s={0.75}><Briefcase /></Pop>
       <Pop t={t} at={20.2} x={740} y={860} s={0.9}><Coin r={50} /></Pop>
-      <Lbl at={19.6} t={t} x={600} y={1420} w={400} fill="#fff" r={-1} size={32}>gánh việc · gánh tiền</Lbl>
+      <Lbl at={19.6} t={t} x={600} y={1420} w={400} fill={P.white} r={-1} size={32}>gánh việc · gánh tiền</Lbl>
     </g>
   </g>
 );
@@ -123,7 +123,7 @@ const S8: React.FC<SP> = ({t}) => {
       <Head t={t} at={36.05} note="Lưu niên 2027" text="Năm mới" size={145} />
       <g filter="url(#wob)">
         <Pop t={t} at={38.5} x={260} y={900} s={0.8} r={-3}><GZ can="Đinh" chi="Mùi" year="2027" /></Pop>
-        <Lbl at={40.0} t={t} x={260} y={1150} w={300} fill="#fff" r={-2} size={30}>năng lượng năm mới</Lbl>
+        <Lbl at={40.0} t={t} x={260} y={1150} w={300} fill={P.white} r={-2} size={30}>năng lượng năm mới</Lbl>
         <Pop t={t} at={41.2} x={660} y={1000} s={0.85}><Tree sprout={1} leaves={grow} /></Pop>
         <Pop t={t} at={42.4} x={600} y={1300}><Battery k={0.35 + 0.4 * grow} /></Pop>
         <Pop t={t} at={43.3} x={780} y={1300} s={0.8}><Tick /></Pop>

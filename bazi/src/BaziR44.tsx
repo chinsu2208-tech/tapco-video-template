@@ -11,7 +11,7 @@ export const R44_TOTAL = totalFrames(42.408);
 // bảng tên trống (ẩn dụ "ít được nhắc tên")
 const NamePlate: React.FC<{k: number}> = ({k}) => (
   <g>
-    <rect x={-220} y={-60} width={440} height={120} rx={16} fill="#fff" {...L} />
+    <rect x={-220} y={-60} width={440} height={120} rx={16} fill={P.white} {...L} />
     <text x={-190} y={14} fontFamily={H} fontWeight={800} fontSize={40} fill={P.navy}>cảm ơn:</text>
     <path d={`M-20 22 H${-20 + 200 * k}`} stroke={P.navy} strokeWidth={5} strokeDasharray="12 10" strokeLinecap="round" opacity={k > 0.01 ? 1 : 0} />
   </g>
@@ -19,9 +19,9 @@ const NamePlate: React.FC<{k: number}> = ({k}) => (
 // bóng nghĩ
 const Bubble: React.FC<{w: number; children: React.ReactNode}> = ({w, children}) => (
   <g>
-    <ellipse rx={w / 2} ry={86} fill="#fff" {...L} strokeWidth={5} />
-    <circle cx={-w / 2 + 70} cy={110} r={18} fill="#fff" {...L} strokeWidth={4} />
-    <circle cx={-w / 2 + 40} cy={150} r={10} fill="#fff" {...L} strokeWidth={4} />
+    <ellipse rx={w / 2} ry={86} fill={P.white} {...L} strokeWidth={5} />
+    <circle cx={-w / 2 + 70} cy={110} r={18} fill={P.white} {...L} strokeWidth={4} />
+    <circle cx={-w / 2 + 40} cy={150} r={10} fill={P.white} {...L} strokeWidth={4} />
     {children}
   </g>
 );
@@ -51,7 +51,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.01} note="Ít người để ý" text="Thập thần" size={140} />
     <g filter="url(#wob)">
       <Pop t={t} at={7.6} x={480} y={960}><Gear r={110} c={P.coral} rot={(t - 7.6) * 30} /></Pop>
-      <Pop t={t} at={7.9} x={480} y={960}><g><circle r={56} fill="#fff" {...L} strokeWidth={5} /><TT size={30} y={10}>nhật chủ</TT></g></Pop>
+      <Pop t={t} at={7.9} x={480} y={960}><g><circle r={56} fill={P.white} {...L} strokeWidth={5} /><TT size={30} y={10}>nhật chủ</TT></g></Pop>
       {TEN.map((n, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5 + (t - 6) * 0.15;
         return (
@@ -120,7 +120,7 @@ const S6: React.FC<SP> = ({t}) => {
       <Page tint={P.sky} />
       <Head t={t} at={19.63} note="Sự lặng lẽ" text="Là thói quen" size={130} />
       <g filter="url(#wob)">
-        <Pop t={t} at={20.6} x={480} y={680} r={-2}><Tag w={600} h={110} fill="#fff"><TT size={48} y={17}>tính cách cố định</TT></Tag></Pop>
+        <Pop t={t} at={20.6} x={480} y={680} r={-2}><Tag w={600} h={110} fill={P.white}><TT size={48} y={17}>tính cách cố định</TT></Tag></Pop>
         {st > 0.01 && <path d={`M190 700 L${190 + 580 * st} 660`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={22.5} x={820} y={660}><Cross /></Pop>
         <Pop t={t} at={23.2} x={360} y={1000}><Gear r={110} c={P.mint} rot={(t - 23.2) * 40} /></Pop>

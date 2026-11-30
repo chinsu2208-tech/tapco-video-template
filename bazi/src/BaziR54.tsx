@@ -94,7 +94,7 @@ const S4: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <g transform="translate(480 1000)"><Layers k={A(t, 16.8, 1.4)} /></g>
       <Pop t={t} at={15.2} x={480} y={1060} s={1.2}><Person c={P.coral} mood="smile" /></Pop>
-      <Pop t={t} at={15.6} x={230} y={720} r={-3}><Tag w={220} h={84} fill="#fff"><TT size={34} y={12}>bên ngoài</TT></Tag></Pop>
+      <Pop t={t} at={15.6} x={230} y={720} r={-3}><Tag w={220} h={84} fill={P.white}><TT size={34} y={12}>bên ngoài</TT></Tag></Pop>
       <Pop t={t} at={17.2} x={730} y={1330} r={3}><Tag w={220} h={84} fill={P.mint}><TT size={34} y={12}>bên trong</TT></Tag></Pop>
     </g>
   </g>
@@ -116,7 +116,7 @@ const S5: React.FC<SP> = ({t}) => {
         </Pop>
         <Pop t={t} at={19.2} x={480 - 40 * lift} y={1060 - 320 * lift} s={0.9} r={-5 * lift}>
           <g>
-            <rect x={-260} y={-160} width={520} height={320} rx={22} fill="#fff" {...L} />
+            <rect x={-260} y={-160} width={520} height={320} rx={22} fill={P.white} {...L} />
             <TT size={42} y={-40}>phần nhìn thấy</TT>
             {[0, 1, 2, 3].map((i) => <rect key={i} x={-190 + i * 100} y={10} width={80} height={110} rx={10} fill={[P.yellow, P.mint, P.coral, P.blue][i]} {...L} strokeWidth={4} />)}
           </g>
@@ -136,7 +136,7 @@ const S6: React.FC<SP> = ({t}) => (
       <Pop t={t} at={23.6} x={250} y={1220} s={0.65}><Briefcase /></Pop>
       <Pop t={t} at={24.8} x={560} y={1200} s={1.3}><Person c={P.blue} mood="flat" /></Pop>
       <Pop t={t} at={25.6} x={560} y={740}>
-        <g><ellipse rx={230} ry={130} fill="#fff" {...L} /><circle cx={-70} cy={170} r={22} fill="#fff" {...L} strokeWidth={4} /><circle cx={-40} cy={215} r={12} fill="#fff" {...L} strokeWidth={4} /></g>
+        <g><ellipse rx={230} ry={130} fill={P.white} {...L} /><circle cx={-70} cy={170} r={22} fill={P.white} {...L} strokeWidth={4} /><circle cx={-40} cy={215} r={12} fill={P.white} {...L} strokeWidth={4} /></g>
       </Pop>
       <Pop t={t} at={26.4} x={490} y={740} s={0.5}><Gear r={90} c={P.mint} rot={(t - 26.4) * 50} /></Pop>
       <Pop t={t} at={26.7} x={630} y={740} s={0.5}><Gear r={70} c={P.yellow} rot={-(t - 26.7) * 70} /></Pop>

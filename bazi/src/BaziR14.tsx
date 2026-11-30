@@ -59,7 +59,7 @@ const S1: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={0.6} x={720} y={760} s={0.85} r={3}><GZ can="Mậu" chi="Thìn" year="1988" /></Pop>
         <Pop t={t} at={4.6} x={270} y={720} r={-4}><Calendar label="10 năm" /></Pop>
-        <Lbl at={5.4} t={t} x={270} y={880} w={300} fill="#fff" r={-2} size={34}>nhìn lại</Lbl>
+        <Lbl at={5.4} t={t} x={270} y={880} w={300} fill={P.white} r={-2} size={34}>nhìn lại</Lbl>
         <g opacity={A(t, 2.9)} transform={`translate(500 ${1150 + 6 * load})`}>
           <g transform="translate(0 -130)"><Pole k={load} /></g>
           <g transform="translate(0 150)"><Person c={P.coral} mood={t > 8.2 ? 'sad' : 'flat'} /></g>
@@ -80,7 +80,7 @@ const S2: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={10.1} note="Trong bát tự, đó là" text="Đại vận" size={150} />
       <g filter="url(#wob)">
-        <Pop t={t} at={11.9} x={720} y={560} r={3}><Tag w={300} h={110} fill="#fff"><TT size={64} y={22} font={CJK}>大運</TT></Tag></Pop>
+        <Pop t={t} at={11.9} x={720} y={560} r={3}><Tag w={300} h={110} fill={P.white}><TT size={64} y={22} font={CJK}>大運</TT></Tag></Pop>
         {SEG.map((c, i) => (
           <g key={i} opacity={A(t, 15.6 + i * 0.45)}>
             <rect x={120 + i * 195} y={900} width={195} height={90} fill={c} {...L} />
@@ -101,7 +101,7 @@ const S2: React.FC<SP> = ({t}) => {
           <path d="M380 1120 Q260 1080 200 1130" stroke={P.navy} strokeWidth={7} fill="none" strokeLinecap="round" />
           <path d="M210 1105 L196 1132 L226 1140" stroke={P.navy} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
-        <Lbl at={21.2} t={t} x={500} y={1420} w={460} fill="#fff" r={1} size={38}>nhìn lại rất rõ</Lbl>
+        <Lbl at={21.2} t={t} x={500} y={1420} w={460} fill={P.white} r={1} size={38}>nhìn lại rất rõ</Lbl>
         <Note t={t} at={16.0} x={500} y={1510} size={28}>hình minh hoạ, không phải lá số thật</Note>
       </g>
     </g>
@@ -115,7 +115,7 @@ const S3: React.FC<SP> = ({t}) => (
     <Head t={t} at={23.15} note="Những năm trách nhiệm" text="Đổ về" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={26.4} x={220} y={700} s={0.7}><Briefcase /></Pop>
-      <Lbl at={26.5} t={t} x={220} y={820} w={250} fill="#fff" r={-2} size={34}>công việc</Lbl>
+      <Lbl at={26.5} t={t} x={220} y={820} w={250} fill={P.white} r={-2} size={34}>công việc</Lbl>
       <Pop t={t} at={27.6} x={500} y={700}><Coin r={70} /></Pop>
       <Lbl at={27.7} t={t} x={500} y={820} w={230} fill={P.yellow} r={2} size={34}>tiền bạc</Lbl>
       <Pop t={t} at={28.5} x={780} y={700} s={0.75}><House /></Pop>
@@ -135,7 +135,7 @@ const S4: React.FC<SP> = ({t}) => {
       <Page tint={P.sky} />
       <Head t={t} at={36.15} note="Năng lượng từng năm" text="Lưu niên" size={150} />
       <g filter="url(#wob)">
-        <Pop t={t} at={36.6} x={720} y={560} r={3}><Tag w={300} h={110} fill="#fff"><TT size={64} y={22} font={CJK}>流年</TT></Tag></Pop>
+        <Pop t={t} at={36.6} x={720} y={560} r={3}><Tag w={300} h={110} fill={P.white}><TT size={64} y={22} font={CJK}>流年</TT></Tag></Pop>
         <Pop t={t} at={38.0} x={290} y={1010} s={0.8} r={-3}><g opacity={1 - 0.45 * flip}><GZ can="Bính" chi="Ngọ" year="2026" /></g></Pop>
         <g opacity={A(t, 40.2)}>
           <path d="M440 1010 H560" stroke={P.navy} strokeWidth={9} strokeLinecap="round" />

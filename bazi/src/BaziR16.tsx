@@ -19,7 +19,7 @@ const TGear: React.FC<{r: number; n: number; c: string; rot: number; label: stri
       {Array.from({length: n}).map((_, i) => <rect key={i} transform={`rotate(${(i * 360) / n})`} x={-r * 0.11} y={-r * 1.16} width={r * 0.22} height={r * 0.3} rx={5} fill={c} {...L} strokeWidth={5} />)}
       <circle r={r} fill={c} {...L} />
     </g>
-    <circle r={r * 0.55} fill="#fff" {...L} strokeWidth={5} />
+    <circle r={r * 0.55} fill={P.white} {...L} strokeWidth={5} />
     <text y={r * 0.2} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={r * 0.5} fill={P.navy}>{label}</text>
   </g>
 );
@@ -34,7 +34,7 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={3.9} x={280} y={1200} s={1.1}><Person c={P.coral} mood="talk" /></Pop>
       <Pop t={t} at={4.3} x={720} y={1200} s={1.1}><Person c={P.blue} mood="flat" /></Pop>
       <Pop t={t} at={6.4} x={500} y={1000} s={0.8}><Burst txt="≠" size={110} /></Pop>
-      <Lbl at={6.0} t={t} x={280} y={1340} w={280} fill="#fff" r={-3} size={34}>làm nhanh</Lbl>
+      <Lbl at={6.0} t={t} x={280} y={1340} w={280} fill={P.white} r={-3} size={34}>làm nhanh</Lbl>
       <Lbl at={6.6} t={t} x={720} y={1340} w={280} fill={P.mint} r={3} size={34}>làm kỹ</Lbl>
       <Lbl at={7.4} t={t} x={500} y={1460} w={460} fill={P.yellow} r={-1} size={38}>khác nhau rõ rệt</Lbl>
       <Note t={t} at={7.0} x={500} y={860} size={28}>ví dụ minh hoạ</Note>
@@ -61,8 +61,8 @@ const S2: React.FC<SP> = ({t}) => {
             <text x={120} y={20} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>{t < 14.6 ? '?' : 'thiên can'}</text>
           </g>
         </g>
-        <Lbl at={14.0} t={t} x={300} y={1330} w={280} fill="#fff" r={-3} size={38}>một nửa</Lbl>
-        <Pop t={t} at={11.6} x={800} y={700} r={4}><Tag w={200} h={90} fill="#fff"><TT size={50} y={18} font={CJK}>地支</TT></Tag></Pop>
+        <Lbl at={14.0} t={t} x={300} y={1330} w={280} fill={P.white} r={-3} size={38}>một nửa</Lbl>
+        <Pop t={t} at={11.6} x={800} y={700} r={4}><Tag w={200} h={90} fill={P.white}><TT size={50} y={18} font={CJK}>地支</TT></Tag></Pop>
       </g>
     </g>
   );
@@ -78,8 +78,8 @@ const S3: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={18.3} x={320} y={880}><TGear r={150} n={10} c={P.coral} rot={spin * 36} label="10" /></Pop>
         <Pop t={t} at={19.6} x={660} y={1060}><TGear r={175} n={12} c={P.yellow} rot={-spin * 30 + 15} label="12" /></Pop>
-        <Lbl at={18.6} t={t} x={300} y={1120} w={280} fill="#fff" r={-3} size={34}>thiên can</Lbl>
-        <Lbl at={19.9} t={t} x={680} y={790} w={260} fill="#fff" r={3} size={34}>địa chi</Lbl>
+        <Lbl at={18.6} t={t} x={300} y={1120} w={280} fill={P.white} r={-3} size={34}>thiên can</Lbl>
+        <Lbl at={19.9} t={t} x={680} y={790} w={260} fill={P.white} r={3} size={34}>địa chi</Lbl>
         <Pop t={t} at={21.6} x={330} y={1360} r={-3}><Tag w={380} h={120} fill={P.mint}><TT size={52} y={18}>60 năm lặp lại</TT></Tag></Pop>
         <g opacity={A(t, 16.2) * 0.85}>
           {STEMS.map((s, i) => <text key={s} x={130 + i * 74} y={590} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={44} fill={P.navy}>{STEM[s][0]}</text>)}
@@ -115,8 +115,8 @@ const S5: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={32.8} x={230} y={900} s={0.8}><Person c={P.silver} mood="smile" /></Pop>
       <Pop t={t} at={33.1} x={230} y={1250} s={0.8}><Person c={P.blue} mood="flat" /></Pop>
-      <Lbl at={33.4} t={t} x={230} y={950} w={200} fill="#fff" r={-2} size={30}>can A</Lbl>
-      <Lbl at={33.6} t={t} x={230} y={1300} w={200} fill="#fff" r={2} size={30}>can B</Lbl>
+      <Lbl at={33.4} t={t} x={230} y={950} w={200} fill={P.white} r={-2} size={30}>can A</Lbl>
+      <Lbl at={33.6} t={t} x={230} y={1300} w={200} fill={P.white} r={2} size={30}>can B</Lbl>
       <Pop t={t} at={36.8} x={460} y={1080}><Coin r={60} /></Pop>
       <Lbl at={37.0} t={t} x={460} y={1190} w={240} fill={P.yellow} r={-2} size={32}>tiền bạc</Lbl>
       <Pop t={t} at={39.0} x={660} y={860} s={0.55} r={3}><Block txt="áp lực" w={420} /></Pop>

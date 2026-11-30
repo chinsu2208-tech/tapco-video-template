@@ -19,7 +19,7 @@ const Clover: React.FC = () => (
 // bong bóng nói
 const Bubble: React.FC<{text: string; w?: number}> = ({text, w = 360}) => (
   <g>
-    <path d={`M${-w / 2} -60 H${w / 2} Q${w / 2 + 20} -60 ${w / 2 + 20} -40 V30 Q${w / 2 + 20} 50 ${w / 2} 50 H-40 L-80 100 L-70 50 H${-w / 2} Q${-w / 2 - 20} 50 ${-w / 2 - 20} 30 V-40 Q${-w / 2 - 20} -60 ${-w / 2} -60Z`} fill="#fff" {...L} strokeWidth={5} />
+    <path d={`M${-w / 2} -60 H${w / 2} Q${w / 2 + 20} -60 ${w / 2 + 20} -40 V30 Q${w / 2 + 20} 50 ${w / 2} 50 H-40 L-80 100 L-70 50 H${-w / 2} Q${-w / 2 - 20} 50 ${-w / 2 - 20} 30 V-40 Q${-w / 2 - 20} -60 ${-w / 2} -60Z`} fill={P.white} {...L} strokeWidth={5} />
     <text y={12} textAnchor="middle" fontFamily={HAND} fontSize={40} fill={P.navy}>{text}</text>
   </g>
 );
@@ -27,7 +27,7 @@ const Bubble: React.FC<{text: string; w?: number}> = ({text, w = 360}) => (
 const LIST = ['bố mẹ', 'anh chị em', 'công việc', 'tiền nhà', '…', 'mình'];
 const List: React.FC<{t: number; at: number}> = ({t, at}) => (
   <g>
-    <rect x={-210} y={-300} width={420} height={600} rx={20} fill="#fff" {...L} />
+    <rect x={-210} y={-300} width={420} height={600} rx={20} fill={P.white} {...L} />
     {LIST.map((s, i) => (
       <g key={s} opacity={A(t, at + i * 0.35)}>
         <text x={-170} y={-220 + i * 92} fontFamily={H} fontWeight={800} fontSize={40} fill={i === 5 ? P.red : P.navy}>{i === 4 ? '' : `${i < 4 ? i + 1 : 9}.`} {s}</text>
@@ -58,7 +58,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Page tint={P.mint} />
     <Head t={t} at={5.25} note="Nguyên nhân thường nằm ở" text="Thập thần" size={150} />
     <g filter="url(#wob)">
-      <Lbl at={7.0} t={t} x={500} y={860} w={420} fill="#fff" r={-2} size={44}>十神 · 10 vai trò</Lbl>
+      <Lbl at={7.0} t={t} x={500} y={860} w={420} fill={P.white} r={-2} size={44}>十神 · 10 vai trò</Lbl>
       <Pop t={t} at={8.3} x={320} y={1170} s={1.1}><Clover /></Pop>
       <Pop t={t} at={9.0} x={470} y={1080}><Cross /></Pop>
       <Lbl at={9.2} t={t} x={680} y={1200} w={340} fill={P.yellow} r={2} size={32}>không phải xui</Lbl>
@@ -82,7 +82,7 @@ const S3: React.FC<SP> = ({t}) => {
           <Pop t={t} at={14.2} x={500} y={1250} s={1.0}><Person c={P.yellow} mood="smile" /></Pop>
           {[0, 1, 2].map((i) => <Pop key={i} t={t} at={14.8 + i * 0.3} x={200 + i * 300} y={820} s={0.65}><Person c={[P.mint, P.blue, P.coral][i]} mood="smile" /></Pop>)}
           {[0, 1, 2].map((i) => <path key={i} d={`M500 1080 Q${350 + i * 150} 960 ${200 + i * 300} 860`} fill="none" stroke={P.coral} strokeWidth={8} strokeLinecap="round" strokeDasharray="4 18" opacity={A(t, 15.3 + i * 0.2)} />)}
-          <Lbl at={15.6} t={t} x={500} y={1400} w={520} fill="#fff" r={1} size={32}>cách mình đối đãi người khác</Lbl>
+          <Lbl at={15.6} t={t} x={500} y={1400} w={520} fill={P.white} r={1} size={32}>cách mình đối đãi người khác</Lbl>
         </g>
       </g>
     </g>
@@ -113,9 +113,9 @@ const S5: React.FC<SP> = ({t}) => (
       <Pop t={t} at={21.2} x={500} y={1080} s={0.7}><Briefcase /></Pop>
       <Pop t={t} at={22.2} x={500} y={930} s={1.3}><Coin /></Pop>
       <Pop t={t} at={23.1} x={500} y={760} s={0.75}><House /></Pop>
-      <Lbl at={21.4} t={t} x={210} y={1000} w={240} fill="#fff" r={-3} size={32}>gánh việc</Lbl>
-      <Lbl at={22.3} t={t} x={790} y={930} w={200} fill="#fff" r={3} size={32}>lo tiền</Lbl>
-      <Lbl at={23.4} t={t} x={210} y={740} w={260} fill="#fff" r={-2} size={30}>người thân</Lbl>
+      <Lbl at={21.4} t={t} x={210} y={1000} w={240} fill={P.white} r={-3} size={32}>gánh việc</Lbl>
+      <Lbl at={22.3} t={t} x={790} y={930} w={200} fill={P.white} r={3} size={32}>lo tiền</Lbl>
+      <Lbl at={23.4} t={t} x={210} y={740} w={260} fill={P.white} r={-2} size={30}>người thân</Lbl>
     </g>
   </g>
 );
@@ -145,7 +145,7 @@ const S7: React.FC<SP> = ({t}) => (
       <Pop t={t} at={33.6} x={500} y={1350} s={1.0}><Person c={P.yellow} mood="flat" /></Pop>
       <Pop t={t} at={34.4} x={500} y={1080} s={0.6}><Block txt="áp lực" /></Pop>
       {t > 35.0 && <path d="M478 1222 H522" stroke={P.red} strokeWidth={8} strokeLinecap="round" opacity={A(t, 35.0)} />}
-      <Lbl at={35.1} t={t} x={780} y={1230} w={240} fill="#fff" r={3} size={32}>không nói</Lbl>
+      <Lbl at={35.1} t={t} x={780} y={1230} w={240} fill={P.white} r={3} size={32}>không nói</Lbl>
     </g>
   </g>
 );

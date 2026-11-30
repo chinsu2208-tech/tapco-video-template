@@ -34,7 +34,7 @@ const S1: React.FC<SP> = ({t}) => (
         <Pop t={t} at={0.3} x={0} y={0} s={1.3}><Person c={P.blue} mood={t > 3.6 ? 'sad' : 'flat'} /></Pop>
         <g transform="scale(1.1)"><Stack t={t} ats={[0.8, 1.1, 1.4]} sway={Math.sin(t * 3) * 3} /></g>
       </g>
-      <Lbl at={1.4} t={t} x={720} y={760} w={300} fill="#fff" r={2} size={36}>ít nhờ ai</Lbl>
+      <Lbl at={1.4} t={t} x={720} y={760} w={300} fill={P.white} r={2} size={36}>ít nhờ ai</Lbl>
       <Lbl at={2.6} t={t} x={720} y={900} w={340} fill={P.mint} r={-2} size={34}>tưởng mình mạnh</Lbl>
       <Pop t={t} at={3.7} x={720} y={1080}><Battery k={0.15} /></Pop>
       <Note t={t} at={3.8} x={720} y={1180} size={34}>mà vẫn mệt</Note>
@@ -78,10 +78,10 @@ const S4: React.FC<SP> = ({t}) => {
       <Page tint={P.yellow} />
       <Head t={t} at={12.57} note="Vượng hay nhược" text="Không phải…" size={130} />
       <g filter="url(#wob)">
-        <Pop t={t} at={13.4} x={500} y={820} r={-2}><Tag w={560} h={130} fill="#fff"><TT size={60} y={20}>mạnh hay yếu</TT></Tag></Pop>
+        <Pop t={t} at={13.4} x={500} y={820} r={-2}><Tag w={560} h={130} fill={P.white}><TT size={60} y={20}>mạnh hay yếu</TT></Tag></Pop>
         {s1 > 0.01 && <path d={`M230 840 L${230 + 540 * s1} 800`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={14.7} x={820} y={720}><Cross /></Pop>
-        <Pop t={t} at={15.2} x={500} y={1120} r={2}><Tag w={520} h={130} fill="#fff"><TT size={60} y={20}>tốt hay xấu</TT></Tag></Pop>
+        <Pop t={t} at={15.2} x={500} y={1120} r={2}><Tag w={520} h={130} fill={P.white}><TT size={60} y={20}>tốt hay xấu</TT></Tag></Pop>
         {s2 > 0.01 && <path d={`M250 1140 L${250 + 500 * s2} 1100`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={16.3} x={820} y={1020}><Cross /></Pop>
       </g>
@@ -104,7 +104,7 @@ const S5: React.FC<SP> = ({t}) => {
         <Pop t={t} at={21.8} x={760} y={960} s={0.45}><Seal ch="印" /></Pop>
         <Lbl at={21.9} t={t} x={760} y={1080} w={140} fill={P.yellow} r={2} size={32}>Ấn</Lbl>
         <Pop t={t} at={22.6} x={500} y={720}><Battery k={k} /></Pop>
-        <Lbl at={22.7} t={t} x={500} y={1380} w={300} fill="#fff" r={1} size={34}>nhiều hay ít</Lbl>
+        <Lbl at={22.7} t={t} x={500} y={1380} w={300} fill={P.white} r={1} size={34}>nhiều hay ít</Lbl>
       </g>
     </g>
   );
@@ -136,7 +136,7 @@ const S7: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={30.23} note="Thói quen ôm hết" text="Không hẳn" size={150} />
       <g filter="url(#wob)">
-        <Pop t={t} at={32.4} x={500} y={760} r={-2}><Tag w={620} h={120} fill="#fff"><TT size={54} y={18}>tính cách cố định</TT></Tag></Pop>
+        <Pop t={t} at={32.4} x={500} y={760} r={-2}><Tag w={620} h={120} fill={P.white}><TT size={54} y={18}>tính cách cố định</TT></Tag></Pop>
         {s > 0.01 && <path d={`M200 780 L${200 + 600 * s} 740`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={34.3} x={400} y={1060}><Gear r={110} c={P.mint} rot={(t - 34.3) * 40} /></Pop>
         <Pop t={t} at={34.6} x={620} y={1190}><Gear r={72} c={P.yellow} rot={-(t - 34.3) * 60 + 22} /></Pop>

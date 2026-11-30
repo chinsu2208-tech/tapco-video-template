@@ -98,7 +98,7 @@ const S4: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         <Pop t={t} at={18.0} x={250} y={760}><Coin r={60} /></Pop>
         <Pop t={t} at={18.3} x={360} y={700}><Coin r={44} /></Pop>
-        <Pop t={t} at={18.9} x={300} y={900} s={0.8}><Tag w={300} h={110} fill="#fff"><TT size={44} y={-2}>Tài</TT><TT size={34} y={40} font={CJK} w={700}>財</TT></Tag></Pop>
+        <Pop t={t} at={18.9} x={300} y={900} s={0.8}><Tag w={300} h={110} fill={P.white}><TT size={44} y={-2}>Tài</TT><TT size={34} y={40} font={CJK} w={700}>財</TT></Tag></Pop>
         <Pop t={t} at={20.4} x={640} y={1260} s={1.05}><Person c={P.blue} mood={lift > 0.5 ? 'smile' : 'flat'} /></Pop>
         <g transform={`translate(640 ${1050 - 40 * lift})`} opacity={A(t, 20.6, 0.3)}><g transform="scale(0.6)"><Jar fill={0.75} /></g></g>
         {lift > 0.01 && <path d="M590 1180 L585 1110 M690 1180 L695 1110" stroke={P.peach} strokeWidth={22} strokeLinecap="round" />}
@@ -138,7 +138,7 @@ const S6: React.FC<SP> = ({t}) => {
       <Page tint={P.sky} />
       <Head t={t} at={29.18} note="Điều này có nghĩa là" text="Dòng tiền" size={150} />
       <g filter="url(#wob)">
-        <Pop t={t} at={30.4} x={460} y={650}><Tag w={520} h={110} fill="#fff"><TT size={46} y={16}>làm chưa đủ?</TT></Tag></Pop>
+        <Pop t={t} at={30.4} x={460} y={650}><Tag w={520} h={110} fill={P.white}><TT size={46} y={16}>làm chưa đủ?</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M210 670 L${210 + 500 * strike} 630`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={32.5} x={800} y={630}><Cross /></Pop>
         <g transform="translate(0 950)"><Pipe t={t} o={A(t, 33.2, 0.5)} /></g>
@@ -157,7 +157,7 @@ const S7: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={35.0} note="Lá số là" text="Cách dùng sức" size={120} />
       <g filter="url(#wob)">
-        <Pop t={t} at={35.2} x={500} y={620} r={-2}><Tag w={640} h={110} fill="#fff"><TT size={50} y={18}>số phận cố định</TT></Tag></Pop>
+        <Pop t={t} at={35.2} x={500} y={620} r={-2}><Tag w={640} h={110} fill={P.white}><TT size={50} y={18}>số phận cố định</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M190 640 L${190 + 620 * strike} 600`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={36.4} x={840} y={600}><Cross /></Pop>
         <Pop t={t} at={37.4} x={330} y={1010}><Gear r={110} c={P.mint} rot={(t - 37.4) * 40} /></Pop>

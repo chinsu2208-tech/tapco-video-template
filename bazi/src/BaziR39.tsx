@@ -27,7 +27,7 @@ const S1: React.FC<SP> = ({t}) => {
         <Lbl at={3.4} t={t} x={280} y={1080} w={280} fill={P.mint} r={-2} size={34}>hứa để dành</Lbl>
         <Pop t={t} at={4.6} x={300} y={1300} s={0.8}><Calendar label="25" /></Pop>
         <Pop t={t} at={5.8} x={700} y={1300} s={0.85}><Wallet open /></Pop>
-        <Lbl at={6.1} t={t} x={700} y={1450} w={240} fill="#fff" r={2} size={34}>ví sạch</Lbl>
+        <Lbl at={6.1} t={t} x={700} y={1450} w={240} fill={P.white} r={2} size={34}>ví sạch</Lbl>
       </g>
     </g>
   );
@@ -39,7 +39,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Page tint={P.sky} />
     <Head t={t} at={6.66} note="Ít người để ý trong lá số" text="Gặp Tài" size={150} />
     <g filter="url(#wob)">
-      <Lbl at={7.0} t={t} x={500} y={700} w={340} fill="#fff" r={-2} size={36}>nguyên nhân?</Lbl>
+      <Lbl at={7.0} t={t} x={500} y={700} w={340} fill={P.white} r={-2} size={36}>nguyên nhân?</Lbl>
       <Pop t={t} at={10.6} x={330} y={1080}><Person c={P.coral} mood="smile" /></Pop>
       <Note t={t} at={10.9} x={330} y={1140} size={28}>nhật chủ</Note>
       <Pop t={t} at={11.5} x={690} y={960}><Coin r={70} /></Pop>
@@ -60,7 +60,7 @@ const S3: React.FC<SP> = ({t}) => (
         <Pop key={n} t={t} at={PAT[i]} x={170 + i * 220} y={1000} s={0.85}><Pillar name={n} fill={PF[i]} hi={i === 2 ? A(t, 18.3, 0.4) : 0} /></Pop>
       ))}
       <Lbl at={17.7} t={t} x={610} y={1260} w={300} fill={P.yellow} r={-1} size={34}>can trụ ngày</Lbl>
-      <Lbl at={19.2} t={t} x={610} y={1370} w={300} fill="#fff" r={1} size={34}>chính là mình</Lbl>
+      <Lbl at={19.2} t={t} x={610} y={1370} w={300} fill={P.white} r={1} size={34}>chính là mình</Lbl>
       <Note t={t} at={13} x={500} y={1480} size={24}>khung trụ minh hoạ</Note>
     </g>
   </g>
@@ -98,7 +98,7 @@ const S5: React.FC<SP> = ({t}) => (
       <Pop t={t} at={27.0} x={770} y={1350} r={3}><Tag w={210} h={80} fill={P.mint}><TT size={38} y={13}>Tỉ Kiếp</TT></Tag></Pop>
       <Pop t={t} at={27.9} x={330} y={1300}><Cross /></Pop>
       <Pop t={t} at={28.0} x={900} y={1300}><Cross /></Pop>
-      <Lbl at={29.0} t={t} x={500} y={1480} w={520} fill="#fff" r={-1} size={34}>đến nhanh · đi cũng nhanh</Lbl>
+      <Lbl at={29.0} t={t} x={500} y={1480} w={520} fill={P.white} r={-1} size={34}>đến nhanh · đi cũng nhanh</Lbl>
     </g>
   </g>
 );

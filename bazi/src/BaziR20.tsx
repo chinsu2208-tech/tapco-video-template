@@ -14,7 +14,7 @@ const Lens: React.FC = () => (
   <g>
     <path d="M70 70 L170 170" stroke={P.navy} strokeWidth={26} strokeLinecap="round" />
     <path d="M70 70 L170 170" stroke={P.orange} strokeWidth={14} strokeLinecap="round" />
-    <circle r={110} fill="#fff" fillOpacity={0.55} {...L} strokeWidth={10} />
+    <circle r={110} fill={P.white} fillOpacity={0.55} {...L} strokeWidth={10} />
     <path d="M-60 -40 Q-50 -70 -20 -80" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" />
   </g>
 );
@@ -67,7 +67,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.4} x={330} y={1250} s={1.1}><Person c={P.blue} mood={t > 2.2 ? 'flat' : 'smile'} /></Pop>
       <Pop t={t} at={0.9} x={330} y={1060} s={1}>
-        <g><path d="M-150 -20 L0 0 L150 -20 L150 80 L0 100 L-150 80Z" fill="#fff" {...L} /><path d="M0 0 V100" stroke={P.navy} strokeWidth={5} />
+        <g><path d="M-150 -20 L0 0 L150 -20 L150 80 L0 100 L-150 80Z" fill={P.white} {...L} /><path d="M0 0 V100" stroke={P.navy} strokeWidth={5} />
           {[0, 1, 2].map((i) => <path key={i} d={`M-125 ${12 + i * 22} H-25 M25 ${12 + i * 22} H125`} stroke="#9fb0cc" strokeWidth={5} strokeLinecap="round" />)}</g>
       </Pop>
       {['?', '?', '?'].map((q, i) => <Pop key={i} t={t} at={2.3 + i * 0.3} x={560 + i * 110} y={760 + (i % 2) * 70} r={-8 + i * 8}><TT size={110}>{q}</TT></Pop>)}
@@ -83,7 +83,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.55} note="Một thứ rất nhỏ" text="Nhật chủ" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={4.8} x={500} y={950}>
-        <g><rect x={-300} y={-200} width={600} height={400} rx={20} fill="#fff" {...L} />
+        <g><rect x={-300} y={-200} width={600} height={400} rx={20} fill={P.white} {...L} />
           {[0, 1, 2, 3].map((i) => <rect key={i} x={-250 + i * 130} y={-150} width={110} height={300} rx={12} fill={PF[i]} opacity={0.5} stroke={P.navy} strokeWidth={4} />)}
           <circle cx={-120 + 130} cy={-80} r={10} fill={P.red} /></g>
       </Pop>
@@ -101,8 +101,8 @@ const S3: React.FC<SP> = ({t}) => (
     <Head t={t} at={8.95} note="Bát tự có" text="Bốn trụ" size={150} />
     <g filter="url(#wob)">
       {PIL.map((n, i) => <Pop key={n} t={t} at={POP3[i]} x={200 + i * 200} y={930}><Pillar name={n} fill={PF[i]} hi={i === 2 ? A(t, 15.4) : 0} top={i === 2 && t > 15.6 ? '★' : '?'} /></Pop>)}
-      <Lbl at={12.9} t={t} x={300} y={640} w={330} fill="#fff" r={-2} size={34}>trên: thiên can</Lbl>
-      <Lbl at={13.8} t={t} x={640} y={1210} w={330} fill="#fff" r={2} size={34}>dưới: địa chi</Lbl>
+      <Lbl at={12.9} t={t} x={300} y={640} w={330} fill={P.white} r={-2} size={34}>trên: thiên can</Lbl>
+      <Lbl at={13.8} t={t} x={640} y={1210} w={330} fill={P.white} r={2} size={34}>dưới: địa chi</Lbl>
       <Lbl at={16.0} t={t} x={500} y={1330} w={560} fill={P.yellow} r={-1} size={36}>can trụ ngày = nhật chủ</Lbl>
       <Note t={t} at={11.5} x={500} y={1420} size={28}>khung trống minh hoạ, chưa phải lá số thật</Note>
     </g>
@@ -131,10 +131,10 @@ const S5: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={22.1} x={190} y={940}><BigTree g={A(t, 23.3, 1.0)} /></Pop>
       <Pop t={t} at={22.3} x={190} y={610} s={0.8}><StemChip can="Giáp" /></Pop>
-      <Lbl at={23.3} t={t} x={190} y={1170} w={260} fill="#fff" r={-3} size={30}>thẳng, vươn lên</Lbl>
+      <Lbl at={23.3} t={t} x={190} y={1170} w={260} fill={P.white} r={-3} size={30}>thẳng, vươn lên</Lbl>
       <Pop t={t} at={24.9} x={500} y={960}><Vine k={A(t, 26.0, 1.8)} /></Pop>
       <Pop t={t} at={25.0} x={500} y={610} s={0.8}><StemChip can="Ất" /></Pop>
-      <Lbl at={26.1} t={t} x={500} y={1200} w={260} fill="#fff" r={2} size={30}>mềm, biết uốn</Lbl>
+      <Lbl at={26.1} t={t} x={500} y={1200} w={260} fill={P.white} r={2} size={30}>mềm, biết uốn</Lbl>
       <Pop t={t} at={28.5} x={810} y={950} s={0.85}><Sun t={t} /></Pop>
       <Pop t={t} at={28.6} x={810} y={610} s={0.8}><StemChip can="Bính" /></Pop>
       <Lbl at={29.9} t={t} x={790} y={1170} w={260} fill={P.yellow} r={-2} size={30}>tỏa sáng, nhiệt</Lbl>
@@ -151,13 +151,13 @@ const S6: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={31.8} x={500} y={1300} s={1.0}><Person c={P.mint} mood="smile" /></Pop>
       <Pop t={t} at={32.6} x={250} y={760} s={0.8}><Briefcase /></Pop>
-      <Lbl at={32.8} t={t} x={250} y={900} w={220} fill="#fff" r={-2} size={30}>làm việc</Lbl>
+      <Lbl at={32.8} t={t} x={250} y={900} w={220} fill={P.white} r={-2} size={30}>làm việc</Lbl>
       <Pop t={t} at={34.1} x={750} y={760}><Coin r={60} /></Pop>
-      <Lbl at={34.2} t={t} x={750} y={900} w={220} fill="#fff" r={2} size={30}>tiền bạc</Lbl>
+      <Lbl at={34.2} t={t} x={750} y={900} w={220} fill={P.white} r={2} size={30}>tiền bạc</Lbl>
       <Pop t={t} at={35.4} x={250} y={1080} s={1.1}><Heart /></Pop>
-      <Lbl at={35.5} t={t} x={250} y={1190} w={160} fill="#fff" r={-2} size={30}>yêu</Lbl>
+      <Lbl at={35.5} t={t} x={250} y={1190} w={160} fill={P.white} r={-2} size={30}>yêu</Lbl>
       <Pop t={t} at={36.3} x={750} y={1080} s={0.5}><Block txt="áp lực" w={360} h={150} /></Pop>
-      <Lbl at={36.4} t={t} x={750} y={1190} w={220} fill="#fff" r={2} size={30}>chịu áp lực</Lbl>
+      <Lbl at={36.4} t={t} x={750} y={1190} w={220} fill={P.white} r={2} size={30}>chịu áp lực</Lbl>
     </g>
   </g>
 );

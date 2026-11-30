@@ -14,7 +14,7 @@ const Daisy: React.FC<{k: number}> = ({k}) => (
   <g>
     <path d="M0 40 Q-10 140 10 220" fill="none" stroke="#5fb88a" strokeWidth={10} strokeLinecap="round" />
     {Array.from({length: 8}).map((_, i) => (
-      <ellipse key={i} transform={`rotate(${i * 45}) translate(0 -62)`} rx={24} ry={44} fill="#fff" {...L} strokeWidth={5} opacity={i < 8 - Math.floor(k * 5) ? 1 : 0} />
+      <ellipse key={i} transform={`rotate(${i * 45}) translate(0 -62)`} rx={24} ry={44} fill={P.white} {...L} strokeWidth={5} opacity={i < 8 - Math.floor(k * 5) ? 1 : 0} />
     ))}
     <circle r={34} fill={P.yellow} {...L} strokeWidth={5} />
   </g>
@@ -24,7 +24,7 @@ const Lens: React.FC = () => (
   <g>
     <path d="M70 70 L170 170" stroke={P.navy} strokeWidth={26} strokeLinecap="round" />
     <path d="M70 70 L170 170" stroke={P.orange} strokeWidth={14} strokeLinecap="round" />
-    <circle r={110} fill="#fff" fillOpacity={0.55} {...L} strokeWidth={10} />
+    <circle r={110} fill={P.white} fillOpacity={0.55} {...L} strokeWidth={10} />
   </g>
 );
 
@@ -50,12 +50,12 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={3.75} note="Thứ ít người để ý" text="Nhật chủ" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={4.2} x={500} y={950}>
-        <g><rect x={-300} y={-200} width={600} height={400} rx={20} fill="#fff" {...L} />
+        <g><rect x={-300} y={-200} width={600} height={400} rx={20} fill={P.white} {...L} />
           {[0, 1, 2, 3].map((i) => <rect key={i} x={-250 + i * 130} y={-150} width={110} height={300} rx={12} fill={PF[i]} opacity={0.5} stroke={P.navy} strokeWidth={4} />)}
           <circle cx={10} cy={-80} r={10} fill={P.red} /></g>
       </Pop>
       <Pop t={t} at={6.9} x={520} y={870} s={0.9}><Lens /></Pop>
-      <Lbl at={5.0} t={t} x={500} y={1250} w={300} fill="#fff" r={-2} size={34}>trong lá số</Lbl>
+      <Lbl at={5.0} t={t} x={500} y={1250} w={300} fill={P.white} r={-2} size={34}>trong lá số</Lbl>
     </g>
   </g>
 );
@@ -76,7 +76,7 @@ const S3: React.FC<SP> = ({t}) => {
           <Pop t={t} at={12.4} x={290} y={1250} s={1.0}><Person c={P.coral} mood="flat" /></Pop>
           <Pop t={t} at={12.7} x={710} y={1250} s={1.0}><Person c={P.blue} mood="smile" /></Pop>
           <Pop t={t} at={13.4} x={500} y={900} s={1.3}><Heart /></Pop>
-          <Lbl at={13.9} t={t} x={500} y={700} w={420} fill="#fff" r={2} size={34}>trước một mối quan hệ</Lbl>
+          <Lbl at={13.9} t={t} x={500} y={700} w={420} fill={P.white} r={2} size={34}>trước một mối quan hệ</Lbl>
         </g>
       </g>
     </g>
@@ -121,7 +121,7 @@ const S6: React.FC<SP> = ({t}) => (
     <Head t={t} at={26.35} note="Nói đơn giản hơn" text="Do dự ≠ hết yêu" size={110} />
     <g filter="url(#wob)">
       <Pop t={t} at={27.6} x={300} y={850} s={1.6}><Heart /></Pop>
-      <Lbl at={28.4} t={t} x={300} y={1020} w={330} fill="#fff" r={-2} size={30}>thiếu tình cảm?</Lbl>
+      <Lbl at={28.4} t={t} x={300} y={1020} w={330} fill={P.white} r={-2} size={30}>thiếu tình cảm?</Lbl>
       <Pop t={t} at={28.9} x={470} y={780}><Cross /></Pop>
       <Pop t={t} at={30.0} x={700} y={900}><Gear r={110} c={P.mint} rot={(t - 30) * 40} /></Pop>
       <Pop t={t} at={30.4} x={700} y={900} s={0.6}><Tick /></Pop>
@@ -140,7 +140,7 @@ const S7: React.FC<SP> = ({t}) => (
       <Pop t={t} at={34.0} x={420} y={1310} s={1.0}><Person c={P.coral} mood={t > 34.8 ? 'sad' : 'flat'} /></Pop>
       <Pop t={t} at={35.2} x={420} y={1050} s={0.7}><Block txt="công việc" w={460} h={150} /></Pop>
       <Pop t={t} at={36.3} x={430} y={900} s={1.0}><Heart /></Pop>
-      <Lbl at={36.6} t={t} x={720} y={1100} w={320} fill="#fff" r={3} size={30}>chọn đúng người</Lbl>
+      <Lbl at={36.6} t={t} x={720} y={1100} w={320} fill={P.white} r={3} size={30}>chọn đúng người</Lbl>
     </g>
   </g>
 );

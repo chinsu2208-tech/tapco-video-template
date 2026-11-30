@@ -51,8 +51,8 @@ const S3: React.FC<SP> = ({t}) => {
         {[0, 1, 2].map((i) => <Pop key={i} t={t} at={9.9 + i * 0.25} x={230 + i * 270} y={700} s={0.85} r={(i - 1) * 3}><Calendar label={`tháng ${i + 1}`} /></Pop>)}
         {[0, 1, 2].map((i) => i < drops ? <g key={i} transform={`translate(${230 + i * 270} ${880 + 30 * (1 - A(t, 11.4 + i * 0.65, 0.35))})`}><Coin r={42} /></g> : null)}
         <Pop t={t} at={11.4} x={500} y={1200} s={0.9}><Jar lid fill={0.2 + 0.15 * drops} /></Pop>
-        <Lbl at={11.5} t={t} x={230} y={1040} w={300} fill="#fff" r={-3} size={40}>đều đặn</Lbl>
-        <Lbl at={12.2} t={t} x={780} y={1040} w={300} fill="#fff" r={3} size={40}>ổn định</Lbl>
+        <Lbl at={11.5} t={t} x={230} y={1040} w={300} fill={P.white} r={-3} size={40}>đều đặn</Lbl>
+        <Lbl at={12.2} t={t} x={780} y={1040} w={300} fill={P.white} r={3} size={40}>ổn định</Lbl>
         <Lbl at={13.0} t={t} x={500} y={1440} w={560} fill={P.yellow} r={-1} size={42}>như lương hằng tháng</Lbl>
       </g>
     </g>
@@ -68,7 +68,7 @@ const S4: React.FC<SP> = ({t}) => (
       <Pop t={t} at={15.6} x={300} y={760} s={1.0}><Bolt /></Pop>
       <Lbl at={16.0} t={t} x={300} y={940} w={300} fill={P.yellow} r={-3} size={40}>cơ hội</Lbl>
       <Pop t={t} at={17.0} x={720} y={760} s={1.0}><Briefcase /></Pop>
-      <Lbl at={17.3} t={t} x={720} y={940} w={340} fill="#fff" r={2} size={40}>thương vụ</Lbl>
+      <Lbl at={17.3} t={t} x={720} y={940} w={340} fill={P.white} r={2} size={40}>thương vụ</Lbl>
       {[0, 1, 2, 3, 4, 5].map((i) => <Pop key={i} t={t} at={18.5 + i * 0.1} x={200 + i * 120} y={1180 + (i % 2) * 70} s={0.8}><Coin r={40} /></Pop>)}
       <Lbl at={18.9} t={t} x={500} y={1430} w={460} fill={P.coral} r={-1} size={42}>lúc có, lúc không</Lbl>
     </g>
@@ -124,13 +124,13 @@ const S6: React.FC<SP> = ({t}) => {
 
 // 7. ĐỜI SỐNG 34.42–40.98
 const Cart: React.FC = () => (
-  <g><path d="M-120 -80 H-90 L-60 40 H90 L110 -40 H-80" fill={P.sky} {...L} /><circle cx={-40} cy={80} r={20} fill="#fff" {...L} strokeWidth={5} /><circle cx={70} cy={80} r={20} fill="#fff" {...L} strokeWidth={5} /></g>
+  <g><path d="M-120 -80 H-90 L-60 40 H90 L110 -40 H-80" fill={P.sky} {...L} /><circle cx={-40} cy={80} r={20} fill={P.white} {...L} strokeWidth={5} /><circle cx={70} cy={80} r={20} fill={P.white} {...L} strokeWidth={5} /></g>
 );
 const ChartUp: React.FC = () => (
-  <g><rect x={-120} y={-100} width={240} height={200} rx={14} fill="#fff" {...L} />{[0, 1, 2].map((i) => <rect key={i} x={-90 + i * 65} y={60 - (i + 1) * 40} width={45} height={(i + 1) * 40} fill={[P.mint, P.yellow, P.coral][i]} stroke={P.navy} strokeWidth={4} />)}<path d="M-90 -40 L70 -80" stroke={P.red} strokeWidth={7} strokeLinecap="round" /></g>
+  <g><rect x={-120} y={-100} width={240} height={200} rx={14} fill={P.white} {...L} />{[0, 1, 2].map((i) => <rect key={i} x={-90 + i * 65} y={60 - (i + 1) * 40} width={45} height={(i + 1) * 40} fill={[P.mint, P.yellow, P.coral][i]} stroke={P.navy} strokeWidth={4} />)}<path d="M-90 -40 L70 -80" stroke={P.red} strokeWidth={7} strokeLinecap="round" /></g>
 );
 const Weight: React.FC = () => (
-  <g><path d="M-30 -110 C-30 -150 30 -150 30 -110" fill="none" stroke={P.navy} strokeWidth={10} /><path d="M-80 -100 H80 L120 100 H-120Z" fill={P.navy} {...L} /><text y={30} textAnchor="middle" fontFamily={HAND} fontSize={56} fill="#fff">nợ?</text></g>
+  <g><path d="M-30 -110 C-30 -150 30 -150 30 -110" fill="none" stroke={P.navy} strokeWidth={10} /><path d="M-80 -100 H80 L120 100 H-120Z" fill={P.navy} {...L} /><text y={30} textAnchor="middle" fontFamily={HAND} fontSize={56} fill={P.white}>nợ?</text></g>
 );
 const S7: React.FC<SP> = ({t}) => (
   <g>
@@ -138,9 +138,9 @@ const S7: React.FC<SP> = ({t}) => (
     <Head t={t} at={34.5} note="Trong đời sống, ảnh hưởng" text="Cách tiêu tiền" size={120} />
     <g filter="url(#wob)">
       <Pop t={t} at={37.4} x={260} y={760}><Cart /></Pop>
-      <Lbl at={37.5} t={t} x={260} y={930} w={300} fill="#fff" r={-2} size={40}>chi tiêu</Lbl>
+      <Lbl at={37.5} t={t} x={260} y={930} w={300} fill={P.white} r={-2} size={40}>chi tiêu</Lbl>
       <Pop t={t} at={38.3} x={740} y={760}><ChartUp /></Pop>
-      <Lbl at={38.4} t={t} x={740} y={930} w={300} fill="#fff" r={2} size={40}>đầu tư</Lbl>
+      <Lbl at={38.4} t={t} x={740} y={930} w={300} fill={P.white} r={2} size={40}>đầu tư</Lbl>
       <Pop t={t} at={39.6} x={500} y={1180} s={0.9}><Weight /></Pop>
       <Lbl at={40.2} t={t} x={500} y={1400} w={480} fill={P.coral} r={-1} size={42}>áp lực tài chính</Lbl>
     </g>

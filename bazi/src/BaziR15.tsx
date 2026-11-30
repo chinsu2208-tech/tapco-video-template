@@ -14,9 +14,9 @@ const Pillar: React.FC<{name: string; fill: string; hi?: number}> = ({name, fill
   <g>
     <rect x={-85} y={-210} width={170} height={420} rx={18} fill={fill} {...L} />
     <text y={-160} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={40} fill={P.navy}>{name}</text>
-    <rect x={-62} y={-125} width={124} height={130} rx={12} fill="#fff" {...L} strokeWidth={5} />
+    <rect x={-62} y={-125} width={124} height={130} rx={12} fill={P.white} {...L} strokeWidth={5} />
     <text y={-40} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={60} fill={P.navy}>?</text>
-    <rect x={-62} y={40} width={124} height={130} rx={12} fill="#fff" {...L} strokeWidth={5} />
+    <rect x={-62} y={40} width={124} height={130} rx={12} fill={P.white} {...L} strokeWidth={5} />
     <text y={125} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={60} fill={P.navy}>?</text>
     {hi > 0.01 && <rect x={-76} y={-138} width={152} height={156} rx={14} fill="none" stroke={P.red} strokeWidth={10} opacity={hi} />}
   </g>
@@ -41,7 +41,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={2.2} x={260} y={800} s={0.8} r={-3}><GZ can="Ất" chi="Hợi" year="1995" /></Pop>
       <Pop t={t} at={4.0} x={500} y={1340} s={1.1}><Person c={P.blue} mood={t > 6.5 ? 'sad' : 'flat'} /></Pop>
-      <Pop t={t} at={6.6} x={690} y={760} r={3}><Card x={-190} y={-60} w={380} h={120} fill="#fff"><TT x={190} y={76} size={36}>bao giờ lập nghiệp?</TT></Card></Pop>
+      <Pop t={t} at={6.6} x={690} y={760} r={3}><Card x={-190} y={-60} w={380} h={120} fill={P.white}><TT x={190} y={76} size={36}>bao giờ lập nghiệp?</TT></Card></Pop>
       <Pop t={t} at={8.4} x={690} y={950} r={-2}><Card x={-190} y={-60} w={380} h={120} fill={P.peach}><TT x={190} y={76} size={36}>bao giờ thành gia?</TT></Card></Pop>
       <Pop t={t} at={7.0} x={240} y={1150} s={0.55}><Briefcase /></Pop>
       <Pop t={t} at={8.8} x={770} y={1160} s={0.5}><House /></Pop>
@@ -57,7 +57,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={10.3} note="Nguyên nhân ở nhịp lá số" text="Bốn trụ" size={150} />
     <g filter="url(#wob)">
       {PIL.map((n, i) => <Pop key={n} t={t} at={POPS[i]} x={PX[i]} y={950}><Pillar name={n} fill={PF[i]} /></Pop>)}
-      <Lbl at={17.3} t={t} x={500} y={640} w={360} fill="#fff" r={-2} size={36}>trên: thiên can</Lbl>
+      <Lbl at={17.3} t={t} x={500} y={640} w={360} fill={P.white} r={-2} size={36}>trên: thiên can</Lbl>
       <Lbl at={18.2} t={t} x={500} y={1260} w={360} fill={P.yellow} r={2} size={36}>dưới: địa chi</Lbl>
       <Note t={t} at={13.0} x={500} y={1360} size={28}>khung trống minh hoạ, chưa phải lá số thật</Note>
     </g>
@@ -71,7 +71,7 @@ const S3: React.FC<SP> = ({t}) => (
     <Head t={t} at={19.3} note="Can của trụ ngày gọi là" text="Nhật chủ" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={19.6} x={260} y={950} s={0.85}><Pillar name="ngày" fill={P.coral} hi={A(t, 20.6)} /></Pop>
-      <Pop t={t} at={21.0} x={260} y={640} r={-3}><Tag w={260} h={100} fill="#fff"><TT size={56} y={20} font={CJK}>日主</TT></Tag></Pop>
+      <Pop t={t} at={21.0} x={260} y={640} r={-3}><Tag w={260} h={100} fill={P.white}><TT size={56} y={20} font={CJK}>日主</TT></Tag></Pop>
       <g opacity={A(t, 22.0)}>
         <path d="M360 880 Q450 820 520 880" stroke={P.navy} strokeWidth={8} fill="none" strokeLinecap="round" />
         <path d="M500 850 L524 884 L486 896" stroke={P.navy} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -89,10 +89,10 @@ const S4: React.FC<SP> = ({t}) => (
     <Page tint={P.sky} />
     <Head t={t} at={24.3} note="Nhật chủ gặp năng lượng gì?" text="Thập thần" size={150} />
     <g filter="url(#wob)">
-      <Pop t={t} at={24.8} x={760} y={560} r={3}><Tag w={280} h={100} fill="#fff"><TT size={56} y={20} font={CJK}>十神</TT></Tag></Pop>
+      <Pop t={t} at={24.8} x={760} y={560} r={3}><Tag w={280} h={100} fill={P.white}><TT size={56} y={20} font={CJK}>十神</TT></Tag></Pop>
       <TermCard t={t} at={28.0} x={280} y={850} vi="Tài" han="財" fill={P.yellow} r={-3} w={300} />
       <Pop t={t} at={28.8} x={280} y={1110}><Coin r={56} /></Pop>
-      <Lbl at={29.0} t={t} x={280} y={1220} w={260} fill="#fff" r={-2} size={36}>tiền bạc</Lbl>
+      <Lbl at={29.0} t={t} x={280} y={1220} w={260} fill={P.white} r={-2} size={36}>tiền bạc</Lbl>
       <TermCard t={t} at={30.0} x={700} y={850} vi="Quan Sát" han="官殺" fill={P.coral} r={3} w={340} />
       <Pop t={t} at={30.8} x={700} y={1110} s={0.5}><Block txt="áp lực" w={420} /></Pop>
       <Lbl at={31.4} t={t} x={700} y={1220} w={300} fill={P.yellow} r={2} size={36}>trách nhiệm</Lbl>

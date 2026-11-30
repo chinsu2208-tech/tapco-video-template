@@ -55,7 +55,7 @@ const Shop: React.FC = () => (
     <path d="M-112 -120 H112 L96 -176 H-96Z" fill={P.coral} {...L} />
     {[-64, -20, 24, 68].map((x) => <path key={x} d={`M${x} -176 L${x - 8} -120`} stroke={P.navy} strokeWidth={4} />)}
     <rect x={-30} y={-74} width={60} height={74} fill={P.blue} {...L} />
-    <rect x={44} y={-92} width={42} height={36} fill="#fff" {...L} strokeWidth={4} />
+    <rect x={44} y={-92} width={42} height={36} fill={P.white} {...L} strokeWidth={4} />
   </g>
 );
 const Crown: React.FC = () => <path d="M-50 0 L-58 -56 L-26 -28 L0 -72 L26 -28 L58 -56 L50 0Z" fill={P.yellow} {...L} strokeWidth={5} />;
@@ -63,14 +63,14 @@ const Tick: React.FC = () => <g><circle r={34} fill={P.mint} {...L} strokeWidth=
 const Cross: React.FC = () => <g><circle r={34} fill={P.coral} {...L} strokeWidth={5} /><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke={P.navy} strokeWidth={8} strokeLinecap="round" /></g>;
 const Calendar: React.FC = () => (
   <g>
-    <rect x={-90} y={-80} width={180} height={160} rx={14} fill="#fff" {...L} />
+    <rect x={-90} y={-80} width={180} height={160} rx={14} fill={P.white} {...L} />
     <path d="M-90 -80 H90 V-36 H-90Z" fill={P.coral} {...L} />
     <path d="M-48 -100 V-62 M48 -100 V-62" stroke={P.navy} strokeWidth={9} strokeLinecap="round" />
     {[0, 1, 2].flatMap((r) => [0, 1, 2, 3].map((c) => <circle key={r * 4 + c} cx={-54 + c * 36} cy={-8 + r * 36} r={7} fill={r === 1 && c === 2 ? P.red : P.navy} opacity={r === 1 && c === 2 ? 1 : 0.4} />))}
   </g>
 );
 const Clock: React.FC = () => (
-  <g><circle r={84} fill="#fff" {...L} />{[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a})`} d="M0 -72 V-58" stroke={P.navy} strokeWidth={6} strokeLinecap="round" />)}<path d="M0 0 V-52" stroke={P.navy} strokeWidth={8} strokeLinecap="round" /><path d="M0 0 L38 20" stroke={P.red} strokeWidth={8} strokeLinecap="round" /><circle r={9} fill={P.navy} /></g>
+  <g><circle r={84} fill={P.white} {...L} />{[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a})`} d="M0 -72 V-58" stroke={P.navy} strokeWidth={6} strokeLinecap="round" />)}<path d="M0 0 V-52" stroke={P.navy} strokeWidth={8} strokeLinecap="round" /><path d="M0 0 L38 20" stroke={P.red} strokeWidth={8} strokeLinecap="round" /><circle r={9} fill={P.navy} /></g>
 );
 const Tag: React.FC<{w: number; h?: number; fill?: string; children: React.ReactNode; r?: number}> = ({w, h = 76, fill = P.yellow, children, r = 0}) => (
   <g transform={`rotate(${r})`} filter="url(#sh)"><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill={fill} {...L} strokeWidth={5} />{children}</g>
@@ -81,7 +81,7 @@ const TT: React.FC<{y?: number; size?: number; fill?: string; w?: number; childr
 const Card: React.FC<{x: number; y: number; w: number; h: number; fill: string; label?: string; r?: number; dash?: boolean; children?: React.ReactNode}> = ({x, y, w, h, fill, label, r = 0, dash, children}) => (
   <g transform={`translate(${x} ${y}) rotate(${r} ${w / 2} ${h / 2})`} filter="url(#sh)">
     <rect width={w} height={h} rx={16} fill={fill} {...L} strokeDasharray={dash ? '14 12' : undefined} />
-    <rect x={12} y={12} width={w - 24} height={h - 24} rx={10} fill="#fff" opacity={0.78} />
+    <rect x={12} y={12} width={w - 24} height={h - 24} rx={10} fill={P.white} opacity={0.78} />
     {label && <text x={w / 2} y={50} textAnchor="middle" fontFamily={HAND} fontSize={30} fill={P.navy} opacity={0.75}>{label}</text>}
     {children}
   </g>
@@ -100,7 +100,7 @@ const S1: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         {ys.map((o) => (
           <Pop key={o.y} t={t} at={o.at} x={o.x} y={520} r={o.r}>
-            <g filter="url(#sh)"><rect width={240} height={300} rx={16} fill={EC[o.el]} {...L} /><rect x={14} y={14} width={212} height={272} rx={10} fill="#fff" opacity={0.78} /></g>
+            <g filter="url(#sh)"><rect width={240} height={300} rx={16} fill={EC[o.el]} {...L} /><rect x={14} y={14} width={212} height={272} rx={10} fill={P.white} opacity={0.78} /></g>
             <text x={120} y={66} textAnchor="middle" fontFamily={HAND} fontSize={32} fill={P.navy} opacity={0.75}>sinh năm</text>
             <text x={120} y={170} textAnchor="middle" fontFamily={CAL} fontSize={86} fill={P.navy}>{o.y}</text>
             <text x={120} y={240} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={40} fill={P.navy}>{o.n}</text>
@@ -136,7 +136,7 @@ const S2: React.FC<SP> = ({t}) => {
           {xs.map((x, i) => (
             <g key={x}>
               <Pop t={t} at={at[i]} x={x} y={900} s={1.15}><Person c={cs[i]} mood={i === 2 ? 'sad' : 'smile'} /></Pop>
-              <Pop t={t} at={at[i] + 0.1} x={x} y={968}><rect x={-70} y={-30} width={140} height={56} rx={28} fill={P.navy} /><TT size={34} fill="#fff" y={9}>{yrs[i]}</TT></Pop>
+              <Pop t={t} at={at[i] + 0.1} x={x} y={968}><rect x={-70} y={-30} width={140} height={56} rx={28} fill={P.navy} /><TT size={34} fill={P.white} y={9}>{yrs[i]}</TT></Pop>
             </g>
           ))}
         </g>
@@ -154,7 +154,7 @@ const S2: React.FC<SP> = ({t}) => {
           <Fade o={A(t, 14.2, 0.4)}><text x={540} y={1544} textAnchor="middle" fontFamily={HAND} fontSize={36} fill={P.navy}>tài chính mỗi người một khác</text></Fade>
         </g>
         <g transform={`translate(540 ${1230 + (1 - stamp) * 300}) rotate(-3)`} opacity={cl((t - 16.2) / 0.2)}>
-          <g filter="url(#sh)"><rect x={-170} y={-210} width={340} height={420} rx={20} fill={P.yellow} {...L} /><rect x={-154} y={-194} width={308} height={388} rx={12} fill="#fff" opacity={0.8} /></g>
+          <g filter="url(#sh)"><rect x={-170} y={-210} width={340} height={420} rx={20} fill={P.yellow} {...L} /><rect x={-154} y={-194} width={308} height={388} rx={12} fill={P.white} opacity={0.8} /></g>
           <text y={-130} textAnchor="middle" fontFamily={HAND} fontSize={42} fill={P.navy}>Trụ</text>
           <text y={30} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={190} fill={P.navy}>日</text>
           <text y={140} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={66} fill={P.red}>NGÀY</text>
@@ -178,7 +178,7 @@ const S3: React.FC<SP> = ({t}) => {
           return (
             <Pop key={n} t={t} at={at[i]} x={0} y={0}>
               <g opacity={op}>
-                <g transform={`translate(${x} 470) rotate(${i % 2 ? 1.5 : -1.5} 107 30)`}><rect width={214} height={60} rx={30} fill={P.navy} /><TT x={107} y={44} size={36} fill="#fff">{n}</TT></g>
+                <g transform={`translate(${x} 470) rotate(${i % 2 ? 1.5 : -1.5} 107 30)`}><rect width={214} height={60} rx={30} fill={P.navy} /><TT x={107} y={44} size={36} fill={P.white}>{n}</TT></g>
                 <Card x={x} y={560} w={214} h={260} fill={P.cream} label="Thiên can" dash><TT x={107} y={190} size={110} fill={P.navy}>?</TT></Card>
                 <Card x={x} y={850} w={214} h={260} fill={P.cream} label="Địa chi" dash><TT x={107} y={190} size={110} fill={P.navy}>?</TT></Card>
               </g>
@@ -188,7 +188,7 @@ const S3: React.FC<SP> = ({t}) => {
         <rect x={68} y={450} width={238} height={680} rx={30} fill="none" stroke={P.red} strokeWidth={7} strokeDasharray="1500 60" opacity={hl} />
         <g transform="translate(540 1500) rotate(-2)" opacity={A(t, 25.0, 0.3)}><Tag w={640} h={64} fill={P.yellow}><TT size={32} font={HAND} w={400} y={11}>Khung minh hoạ, chưa có dữ liệu thật</TT></Tag></g>
         <Pop t={t} at={26.98} x={300} y={1320} s={0.92}>
-          <circle r={130} fill="#fff" {...L} />
+          <circle r={130} fill={P.white} {...L} />
           <path d="M0 0 L0 -130 A130 130 0 0 1 130 0Z" fill={P.coral} {...L} />
           <path d="M-130 0 H130 M0 -130 V130" stroke={P.navy} strokeWidth={4} strokeDasharray="6 12" />
         </Pop>
@@ -203,7 +203,7 @@ const S4: React.FC<SP> = ({t}) => {
   const flip = A(t, 32.5, 0.4);
   const chart = (y0: number, name: string, cols: (El | null)[], at: number) => (
     <Pop t={t} at={at} x={0} y={0}>
-      <g transform={`translate(95 ${y0}) rotate(-1.5)`}><rect width={210} height={56} rx={28} fill={P.navy} /><TT x={105} y={40} size={34} fill="#fff">{name}</TT></g>
+      <g transform={`translate(95 ${y0}) rotate(-1.5)`}><rect width={210} height={56} rx={28} fill={P.navy} /><TT x={105} y={40} size={34} fill={P.white}>{name}</TT></g>
       {PILLARS.map((n, i) => {
         const x = 95 + i * 224, year = i === 0, el = cols[i];
         const fill = year ? EC['Thủy'] : el && flip > 0.5 ? EC[el] : P.cream;
@@ -224,8 +224,8 @@ const S4: React.FC<SP> = ({t}) => {
       <g filter="url(#wob)">
         {chart(480, 'Người A', colA, 28.9)}
         {chart(1010, 'Người B', colB, 29.4)}
-        <Pop t={t} at={30.6} x={195} y={948}><circle r={38} fill="#fff" {...L} stroke={P.red} /><TT size={60} fill={P.red} y={20}>=</TT></Pop>
-        <Pop t={t} at={32.9} x={643} y={948}><circle r={38} fill="#fff" {...L} stroke={P.red} /><TT size={56} fill={P.red} y={19}>≠</TT></Pop>
+        <Pop t={t} at={30.6} x={195} y={948}><circle r={38} fill={P.white} {...L} stroke={P.red} /><TT size={60} fill={P.red} y={20}>=</TT></Pop>
+        <Pop t={t} at={32.9} x={643} y={948}><circle r={38} fill={P.white} {...L} stroke={P.red} /><TT size={56} fill={P.red} y={19}>≠</TT></Pop>
       </g>
     </g>
   );
@@ -246,15 +246,15 @@ const S5: React.FC<SP> = ({t}) => {
           <path d="M240 690 Q290 790 334 830" markerEnd="url(#aN)" /><path d="M840 690 Q790 790 746 830" markerEnd="url(#aN)" /><path d="M540 1262 L540 1136" markerEnd="url(#aN)" />
         </g>
         <Pop t={t} at={36.2} x={540} y={880} s={pulse}>
-          <g filter="url(#sh)"><rect x={-200} y={-240} width={400} height={480} rx={20} fill={P.yellow} {...L} /><rect x={-184} y={-224} width={368} height={448} rx={12} fill="#fff" opacity={0.8} /></g>
+          <g filter="url(#sh)"><rect x={-200} y={-240} width={400} height={480} rx={20} fill={P.yellow} {...L} /><rect x={-184} y={-224} width={368} height={448} rx={12} fill={P.white} opacity={0.8} /></g>
           <TT y={-170} size={34} font={HAND} w={400}>Thiên can của ngày</TT>
           <TT y={0} size={134} font={CJK} w={700}>日主</TT>
           <TT y={120} size={64} fill={P.red}>Nhật chủ</TT>
           <Wavy x={-150} y={150} w={300} c={P.yellow} />
         </Pop>
-        <Pop t={t} at={39.4} x={880} y={1440} s={1}><Person c={P.blue} /><g transform="translate(0 56)"><rect x={-60} y={-28} width={120} height={52} rx={26} fill={P.red} /><TT size={32} fill="#fff" y={9}>BẠN</TT></g></Pop>
+        <Pop t={t} at={39.4} x={880} y={1440} s={1}><Person c={P.blue} /><g transform="translate(0 56)"><rect x={-60} y={-28} width={120} height={52} rx={26} fill={P.red} /><TT size={32} fill={P.white} y={9}>BẠN</TT></g></Pop>
         <path d="M744 1010 Q820 1060 852 1220" fill="none" stroke={P.red} strokeWidth={6} strokeLinecap="round" markerEnd="url(#aR)" opacity={A(t, 39.5, 0.4)} />
-        <g transform="translate(270 1200) rotate(-3)" opacity={arr}><Tag w={250} h={60} fill="#fff"><TT size={32} font={HAND} w={400} y={10}>đọc so với nhật chủ</TT></Tag></g>
+        <g transform="translate(270 1200) rotate(-3)" opacity={arr}><Tag w={250} h={60} fill={P.white}><TT size={32} font={HAND} w={400} y={10}>đọc so với nhật chủ</TT></Tag></g>
       </g>
     </g>
   );
@@ -263,7 +263,7 @@ const S5: React.FC<SP> = ({t}) => {
 const Gauge: React.FC<{t: number; at: number; v: number; c: string; label: string}> = ({t, at, v, c, label}) => (
   <g opacity={cl((t - at) / 0.2)}>
     <TT y={-30} size={40} x={200} w={800}>{label}</TT>
-    <rect x={0} y={0} width={400} height={50} rx={25} fill="#fff" {...L} />
+    <rect x={0} y={0} width={400} height={50} rx={25} fill={P.white} {...L} />
     <rect x={5} y={5} width={Math.max(0, 390 * v * A(t, at + 0.1, 0.9))} height={40} rx={20} fill={c} />
   </g>
 );
@@ -279,7 +279,7 @@ const S6: React.FC<SP> = ({t}) => {
         <Pop t={t} at={44.5} x={300} y={1000} s={1.4}><Person c={P.blue} mood="smile" /></Pop>
         <Pop t={t} at={45.4} x={780} y={1000} s={1.4}><g opacity={1 - focus}><Person c={P.coral} mood="flat" /></g></Pop>
         {[{x: 300, n: 'Người 1', at: 44.8}, {x: 780, n: 'Người 2', at: 45.6}].map((o, i) => (
-          <Pop key={o.n} t={t} at={o.at} x={o.x} y={1075}><g opacity={i === 1 ? 1 - focus : 1}><rect x={-125} y={-30} width={250} height={56} rx={28} fill={P.navy} /><TT size={32} fill="#fff" y={9}>{o.n} · 1992</TT></g></Pop>
+          <Pop key={o.n} t={t} at={o.at} x={o.x} y={1075}><g opacity={i === 1 ? 1 - focus : 1}><rect x={-125} y={-30} width={250} height={56} rx={28} fill={P.navy} /><TT size={32} fill={P.white} y={9}>{o.n} · 1992</TT></g></Pop>
         ))}
         <g transform="translate(540 700)"><Gauge t={t} at={48.0} v={0.9} c={P.mint} label="Nhật chủ: mạnh" /></g>
         {Array.from({length: 6}).map((_, i) => {
@@ -306,7 +306,7 @@ const S7: React.FC<SP> = ({t}) => {
       <Fade o={A(t, 53.4, 0.4)}><Title note="Người 2 · 1992" text="Người thứ hai" y={330} size={120} /></Fade>
       <g filter="url(#wob)"><g transform="translate(0 120)">
         <Pop t={t} at={53.4} x={300} y={1000} s={1.4}><Person c={P.coral} mood={t > 55.4 ? 'sad' : 'flat'} /></Pop>
-        <Pop t={t} at={53.6} x={300} y={1075}><rect x={-125} y={-30} width={250} height={56} rx={28} fill={P.navy} /><TT size={32} fill="#fff" y={9}>Người 2 · 1992</TT></Pop>
+        <Pop t={t} at={53.6} x={300} y={1075}><rect x={-125} y={-30} width={250} height={56} rx={28} fill={P.navy} /><TT size={32} fill={P.white} y={9}>Người 2 · 1992</TT></Pop>
         <g transform="translate(540 700)"><Gauge t={t} at={54.0} v={0.2} c={P.coral} label="Nhật chủ: yếu" /></g>
         <Pop t={t} at={55.4} x={620} y={1060} s={1.3}><Bag c={P.peach} hole /></Pop>
         {Array.from({length: 6}).map((_, i) => {
@@ -323,7 +323,7 @@ const S7: React.FC<SP> = ({t}) => {
         <Pop t={t} at={59.2} x={770} y={1330}><Tick /></Pop>
         <Pop t={t} at={59.6} x={930} y={1380} s={0.7}><g opacity={0.45}><Person c={P.silver} mood="flat" /></g></Pop>
         <Pop t={t} at={60.0} x={930} y={1230}><Cross /></Pop>
-        <Pop t={t} at={58.7} x={500} y={1190} r={-2}><Tag w={520} h={64} fill="#fff"><TT size={32} font={HAND} w={400} y={11}>có người hỗ trợ hơn là đứng một mình</TT></Tag></Pop>
+        <Pop t={t} at={58.7} x={500} y={1190} r={-2}><Tag w={520} h={64} fill={P.white}><TT size={32} font={HAND} w={400} y={11}>có người hỗ trợ hơn là đứng một mình</TT></Tag></Pop>
       </g></g>
     </g>
   );
@@ -338,7 +338,7 @@ const S8: React.FC<SP> = ({t}) => {
       <Page tint={P.sky} />
       <Fade o={A(t, 61.1, 0.4)}><Title note="Dụng thần · 用神" text="Dụng thần" y={330} size={150} /></Fade>
       <g filter="url(#wob)">
-        <Pop t={t} at={61.6} x={cx} y={cy}><circle r={92} fill="#fff" {...L} /><TT y={-4} size={40}>Lá số</TT><TT y={42} size={40}>của bạn</TT></Pop>
+        <Pop t={t} at={61.6} x={cx} y={cy}><circle r={92} fill={P.white} {...L} /><TT y={-4} size={40}>Lá số</TT><TT y={42} size={40}>của bạn</TT></Pop>
         {els.map((el, i) => {
           const a = (-90 + i * 72) * Math.PI / 180, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
           return (
@@ -408,7 +408,7 @@ const Caption: React.FC<{t: number}> = ({t}) => {
   const w = Math.min(940, Math.max(300, cur.text.length * 25 + 90));
   return (
     <g transform={`translate(540 1650) scale(${0.92 + 0.08 * k})`} opacity={k} filter="url(#sh)">
-      <rect x={-w / 2} y={-58} width={w} height={116} rx={28} fill="#fff" {...L} />
+      <rect x={-w / 2} y={-58} width={w} height={116} rx={28} fill={P.white} {...L} />
       <text y={16} textAnchor="middle" fontFamily={H} fontWeight={600} fontSize={44} fill={P.navy}>{cur.text}</text>
     </g>
   );

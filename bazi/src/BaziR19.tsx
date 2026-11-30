@@ -9,7 +9,7 @@ import cap from './capR19.json';
 export const R19_TOTAL = totalFrames(40.97);
 
 // bong bóng thoại / suy nghĩ
-const Bubble: React.FC<{w: number; h: number; think?: boolean; children?: React.ReactNode; fill?: string}> = ({w, h, think = false, children, fill = '#fff'}) => (
+const Bubble: React.FC<{w: number; h: number; think?: boolean; children?: React.ReactNode; fill?: string}> = ({w, h, think = false, children, fill = P.white}) => (
   <g>
     {think
       ? <g>{[[-w * 0.3, -h * 0.15], [0, -h * 0.3], [w * 0.3, -h * 0.15], [w * 0.28, h * 0.2], [-w * 0.28, h * 0.2], [0, h * 0.25]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={w * 0.3} ry={h * 0.32} fill={fill} {...L} />)}
@@ -55,7 +55,7 @@ const S2: React.FC<SP> = ({t}) => (
       <Pop t={t} at={8.3} x={290} y={950} s={0.95} r={-3}><GZ can="Quý" chi="Dậu" year="1993" /></Pop>
       <Pop t={t} at={9.5} x={700} y={900} s={1.2}><Drop /></Pop>
       <Lbl at={9.6} t={t} x={700} y={1100} w={320} fill={P.blue} r={2} size={36}>can Quý · Thủy</Lbl>
-      <Lbl at={6.0} t={t} x={680} y={640} w={300} fill="#fff" r={3} size={34}>trong lá số</Lbl>
+      <Lbl at={6.0} t={t} x={680} y={640} w={300} fill={P.white} r={3} size={34}>trong lá số</Lbl>
     </g>
   </g>
 );
@@ -68,7 +68,7 @@ const S3: React.FC<SP> = ({t}) => (
     <Head t={t} at={10.7} note="Bát tự gồm" text="Bốn trụ" size={150} />
     <g filter="url(#wob)">
       {PIL.map((n, i) => <Pop key={n} t={t} at={POP3[i]} x={200 + i * 200} y={940}><Pillar name={n} fill={PF[i]} /></Pop>)}
-      <Lbl at={14.2} t={t} x={500} y={650} w={360} fill="#fff" r={-2} size={36}>trên: thiên can</Lbl>
+      <Lbl at={14.2} t={t} x={500} y={650} w={360} fill={P.white} r={-2} size={36}>trên: thiên can</Lbl>
       <Lbl at={15.0} t={t} x={500} y={1240} w={360} fill={P.yellow} r={2} size={36}>dưới: địa chi</Lbl>
       <Note t={t} at={12.0} x={500} y={1340} size={28}>khung trống minh hoạ, chưa phải lá số thật</Note>
     </g>
@@ -82,7 +82,7 @@ const S4: React.FC<SP> = ({t}) => (
     <Head t={t} at={16.15} note="Thủy là hình ảnh của" text="Nước" size={160} />
     <g filter="url(#wob)">
       <Pop t={t} at={16.6} x={500} y={820}><Lake t={t} calm={A(t, 17.9)} deep={A(t, 19.4, 0.8)} /></Pop>
-      <Lbl at={18.0} t={t} x={300} y={690} w={300} fill="#fff" r={-2} size={34}>lặng trên mặt</Lbl>
+      <Lbl at={18.0} t={t} x={300} y={690} w={300} fill={P.white} r={-2} size={34}>lặng trên mặt</Lbl>
       <Lbl at={19.6} t={t} x={660} y={1240} w={340} fill={P.yellow} r={2} size={34}>chảy rất sâu</Lbl>
     </g>
   </g>
@@ -97,7 +97,7 @@ const S5: React.FC<SP> = ({t}) => (
       <Pop t={t} at={22.4} x={560} y={780}><Bubble w={460} h={240} think><g opacity={A(t, 22.8)}>{['?', '…', '!', '?'].map((c, i) => <text key={i} x={-150 + i * 100} y={20 + (i % 2) * 20} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={60} fill={P.navy}>{c}</text>)}</g></Bubble></Pop>
       <Pop t={t} at={22.0} x={280} y={1250} s={1.05}><Person c={P.blue} mood="flat" /></Pop>
       <Pop t={t} at={23.6} x={600} y={1150} s={0.8}><Bubble w={170} h={90} fill={P.yellow}><TT size={36} y={12}>ổn mà</TT></Bubble></Pop>
-      <Lbl at={24.3} t={t} x={620} y={1330} w={300} fill="#fff" r={-1} size={34}>nghĩ nhiều, nói ít</Lbl>
+      <Lbl at={24.3} t={t} x={620} y={1330} w={300} fill={P.white} r={-1} size={34}>nghĩ nhiều, nói ít</Lbl>
     </g>
   </g>
 );
@@ -112,7 +112,7 @@ const S6: React.FC<SP> = ({t}) => (
       <Pop t={t} at={28.4} x={500} y={1080} s={0.5}><Block txt="công việc" w={460} h={150} /></Pop>
       <Pop t={t} at={29.7} x={470} y={960}><Coin r={52} /></Pop>
       <Pop t={t} at={30.4} x={540} y={860} s={1.0}><Heart /></Pop>
-      <Lbl at={27.0} t={t} x={210} y={760} w={260} fill="#fff" r={-3} size={32}>bên trong</Lbl>
+      <Lbl at={27.0} t={t} x={210} y={760} w={260} fill={P.white} r={-3} size={32}>bên trong</Lbl>
       <Pop t={t} at={27.3} x={210} y={880}><Cross /></Pop>
       <Note t={t} at={27.3} x={210} y={950} size={28}>không kể ai</Note>
       <Lbl at={31.0} t={t} x={780} y={1000} w={240} fill={P.yellow} r={3} size={36}>tự gánh</Lbl>

@@ -9,7 +9,7 @@ import cap from './capR49.json';
 // tờ lá số khung trống (minh hoạ)
 export const LaSo: React.FC = () => (
   <g>
-    <rect x={-150} y={-190} width={300} height={380} rx={20} fill="#fff" {...L} />
+    <rect x={-150} y={-190} width={300} height={380} rx={20} fill={P.white} {...L} />
     <text y={-130} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={38} fill={P.navy}>lá số</text>
     {[0, 1, 2, 3].map((i) => <g key={i}><rect x={-126 + i * 64} y={-90} width={52} height={120} rx={8} fill={[P.yellow, P.mint, P.coral, P.blue][i]} {...L} strokeWidth={4} /><rect x={-126 + i * 64} y={44} width={52} height={120} rx={8} fill={P.cream} {...L} strokeWidth={4} /></g>)}
   </g>
@@ -42,7 +42,7 @@ const S2: React.FC<SP> = ({t}) => (
     <Head t={t} at={4.9} note="Ít người để ý" text="Cách gánh vác" size={125} />
     <g filter="url(#wob)">
       <Pop t={t} at={7.6} x={300} y={900} r={-3}><LaSo /></Pop>
-      <Lbl at={8.2} t={t} x={300} y={1180} w={260} fill="#fff" r={2} size={34}>ít ai để ý</Lbl>
+      <Lbl at={8.2} t={t} x={300} y={1180} w={260} fill={P.white} r={2} size={34}>ít ai để ý</Lbl>
       <Pop t={t} at={9.0} x={680} y={900} s={0.85}><Block w={300} h={150} txt="gánh" /></Pop>
       <Lbl at={9.4} t={t} x={680} y={1060} w={280} fill={P.yellow} r={-2} size={34}>nhật chủ</Lbl>
     </g>
@@ -55,7 +55,7 @@ const S3: React.FC<SP> = ({t}) => (
     <Page tint={P.mint} />
     <Head t={t} at={10.3} note="Nhật chủ là" text="Chính bạn" size={145} />
     <g filter="url(#wob)">
-      <Pop t={t} at={10.6} x={300} y={880}><g><circle r={110} fill="#fff" {...L} /><TT size={38} y={14}>nhật chủ</TT></g></Pop>
+      <Pop t={t} at={10.6} x={300} y={880}><g><circle r={110} fill={P.white} {...L} /><TT size={38} y={14}>nhật chủ</TT></g></Pop>
       <Lbl at={11.4} t={t} x={300} y={1080} w={400} fill={P.blue} r={-1} size={34}>thiên can trụ ngày</Lbl>
       <Pop t={t} at={13.0} x={680} y={1120} s={1.4}><Person c={P.blue} mood="smile" /></Pop>
       <Lbl at={13.4} t={t} x={680} y={1230} w={260} fill={P.yellow} r={2} size={36}>là bạn</Lbl>
@@ -74,7 +74,7 @@ const S4: React.FC<SP> = ({t}) => (
       {LOAD.map(([s, at], i) => (
         <Pop key={s} t={t} at={at} x={330 + (i % 2 ? 14 : -14)} y={1070 - i * 110}><Tag w={260} h={100} fill={[P.coral, P.silver, P.peach][i]}><TT size={36} y={12}>{s}</TT></Tag></Pop>
       ))}
-      <Lbl at={19.8} t={t} x={690} y={900} w={300} fill="#fff" r={3} size={34}>chuyện</Lbl>
+      <Lbl at={19.8} t={t} x={690} y={900} w={300} fill={P.white} r={3} size={34}>chuyện</Lbl>
       <Lbl at={20.2} t={t} x={690} y={1010} w={300} fill={P.mint} r={-2} size={34}>đương nhiên</Lbl>
     </g>
   </g>
@@ -89,7 +89,7 @@ const S5: React.FC<SP> = ({t}) => {
       <Head t={t} at={20.95} note="Chịu đựng lâu" text="Quên than" size={145} />
       <g filter="url(#wob)">
         <Pop t={t} at={21.4} x={300} y={1260} s={1.5}><Person c={P.blue} mood="flat" /></Pop>
-        <Pop t={t} at={22.4} x={640} y={780}><g><path d="M-170 -80 H170 V60 H-40 L-90 120 L-80 60 H-170Z" fill="#fff" {...L} /><TT size={40} y={0}>mệt quá…</TT></g></Pop>
+        <Pop t={t} at={22.4} x={640} y={780}><g><path d="M-170 -80 H170 V60 H-40 L-90 120 L-80 60 H-170Z" fill={P.white} {...L} /><TT size={40} y={0}>mệt quá…</TT></g></Pop>
         {cross > 0.01 && <path d={`M480 720 L${480 + 320 * cross} 800`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Lbl at={24.0} t={t} x={640} y={1050} w={330} fill={P.yellow} r={2} size={36}>không nói ra</Lbl>
       </g>
@@ -111,7 +111,7 @@ const S6: React.FC<SP> = ({t}) => {
           <Pop key={s} t={t} at={at} x={x + (480 - x) * gather * 0.2} y={720 + gather * 90 + (i % 2) * 70 * gather} r={(i - 1) * 4}><Tag w={240} h={96} fill={c}><TT size={36} y={12}>{s}</TT></Tag></Pop>
         ))}
         <Pop t={t} at={29.6} x={480} y={1130} s={1.2}><Battery k={k} /></Pop>
-        <Lbl at={30.6} t={t} x={480} y={1290} w={260} fill="#fff" r={-1} size={34}>cuối năm</Lbl>
+        <Lbl at={30.6} t={t} x={480} y={1290} w={260} fill={P.white} r={-1} size={34}>cuối năm</Lbl>
         <Lbl at={31.2} t={t} x={480} y={1390} w={300} fill={P.coral} r={2} size={36}>mỏi thật</Lbl>
       </g>
     </g>
@@ -126,7 +126,7 @@ const S7: React.FC<SP> = ({t}) => {
       <Page tint={P.mint} />
       <Head t={t} at={31.92} note="Nói đơn giản hơn" text="Gánh quá lâu" size={130} />
       <g filter="url(#wob)">
-        <Pop t={t} at={32.9} x={340} y={760}><Tag w={300} h={110} fill="#fff"><TT size={46} y={16}>bạn yếu</TT></Tag></Pop>
+        <Pop t={t} at={32.9} x={340} y={760}><Tag w={300} h={110} fill={P.white}><TT size={46} y={16}>bạn yếu</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M200 780 L${200 + 280 * strike} 740`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={33.6} x={600} y={760}><Cross /></Pop>
         <Pop t={t} at={34.4} x={320} y={1120} s={0.8}><Clock t={t} /></Pop>

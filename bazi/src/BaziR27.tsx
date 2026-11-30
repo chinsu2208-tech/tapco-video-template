@@ -53,11 +53,11 @@ const S3: React.FC<SP> = ({t}) => (
       {SAT.map(([x, y, at], i) => (
         <g key={i}>
           {t > at + 0.2 && <path d={`M${x} ${y} L500 990`} stroke={P.navy} strokeWidth={5} strokeDasharray="14 14" opacity={A(t, at + 0.2) * 0.6} />}
-          <Pop t={t} at={at} x={x} y={y}><g><circle r={80} fill="#fff" {...L} /><TT size={36} y={12}>can</TT></g></Pop>
+          <Pop t={t} at={at} x={x} y={y}><g><circle r={80} fill={P.white} {...L} /><TT size={36} y={12}>can</TT></g></Pop>
         </g>
       ))}
       <Pop t={t} at={13.6} x={500} y={990}><g><circle r={130} fill={P.yellow} {...L} /><TT size={42} y={-4}>nhật chủ</TT><TT size={28} y={40} w={700}>(bạn)</TT></g></Pop>
-      <Lbl at={15.0} t={t} x={500} y={1460} w={460} fill="#fff" r={-1} size={34}>= thiên can trụ ngày</Lbl>
+      <Lbl at={15.0} t={t} x={500} y={1460} w={460} fill={P.white} r={-1} size={34}>= thiên can trụ ngày</Lbl>
     </g>
   </g>
 );
@@ -72,8 +72,8 @@ const S4: React.FC<SP> = ({t}) => (
       <Lbl at={17.6} t={t} x={500} y={760} w={240} fill={P.yellow} size={34}>nhật chủ</Lbl>
       <Pop t={t} at={19.6} x={220} y={1160} s={0.85}><Person c={EC['Mộc']} mood="smile" /></Pop>
       <Pop t={t} at={21.1} x={780} y={1160} s={0.85}><Person c={EC['Mộc']} mood="talk" /></Pop>
-      <Lbl at={19.8} t={t} x={220} y={1260} w={210} fill="#fff" r={-3} size={32}>bạn bè</Lbl>
-      <Lbl at={21.2} t={t} x={780} y={1260} w={210} fill="#fff" r={3} size={32}>anh em</Lbl>
+      <Lbl at={19.8} t={t} x={220} y={1260} w={210} fill={P.white} r={-3} size={32}>bạn bè</Lbl>
+      <Lbl at={21.2} t={t} x={780} y={1260} w={210} fill={P.white} r={3} size={32}>anh em</Lbl>
       <Lbl at={21.8} t={t} x={500} y={1400} w={340} fill={P.sky} size={34}>người cùng nhịp</Lbl>
       <Note t={t} at={18.2} x={500} y={1500} size={26}>ví dụ minh hoạ: cùng hành Mộc</Note>
     </g>
@@ -89,7 +89,7 @@ const S5: React.FC<SP> = ({t}) => {
       <Head t={t} at={23.0} note="Nói đơn giản hơn" text="Nhóm chia sẻ" size={130} />
       <g filter="url(#wob)">
         <Pop t={t} at={24.4} x={300} y={1080}><Jar fill={fill} lid={false} /></Pop>
-        <Lbl at={24.6} t={t} x={730} y={720} w={260} fill="#fff" r={2} size={36}>chia sẻ</Lbl>
+        <Lbl at={24.6} t={t} x={730} y={720} w={260} fill={P.white} r={2} size={36}>chia sẻ</Lbl>
         <Lbl at={26.0} t={t} x={730} y={860} w={260} fill={P.mint} r={-2} size={36}>đồng hành</Lbl>
         <Lbl at={27.4} t={t} x={730} y={1000} w={340} fill={P.coral} r={2} size={36}>chia nguồn lực</Lbl>
         {[0, 1, 2].map((i) => {
@@ -108,7 +108,7 @@ const S6: React.FC<SP> = ({t}) => (
     <Head t={t} at={29.1} note="Khi nhóm này mạnh" text="Dễ gánh" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={29.8} x={300} y={1400}><Person c={EC['Mộc']} mood="talk" /></Pop>
-      <Lbl at={31.6} t={t} x={300} y={1080} w={330} fill="#fff" r={-3} size={36}>ok, để mình!</Lbl>
+      <Lbl at={31.6} t={t} x={300} y={1080} w={330} fill={P.white} r={-3} size={36}>ok, để mình!</Lbl>
       <Pop t={t} at={32.9} x={720} y={700} s={0.75} r={-4}><Briefcase /></Pop>
       <Pop t={t} at={33.2} x={720} y={600} s={0.65} r={5}><Briefcase /></Pop>
       <Note t={t} at={33.1} x={720} y={800} size={30}>gánh việc</Note>
@@ -130,9 +130,9 @@ const S7: React.FC<SP> = ({t}) => {
       <Head t={t} at={36.75} note="Hệ quả thường thấy" text="Mình chậm lại" size={125} />
       <g filter="url(#wob)">
         <Pop t={t} at={37.6} x={250} y={760} s={0.7}><Briefcase /></Pop>
-        <Lbl at={38.4} t={t} x={250} y={900} w={300} fill="#fff" r={-2} size={32}>việc chậm lại</Lbl>
+        <Lbl at={38.4} t={t} x={250} y={900} w={300} fill={P.white} r={-2} size={32}>việc chậm lại</Lbl>
         <Pop t={t} at={39.7} x={750} y={760} s={0.9}><Jar fill={0.12} lid={false} /></Pop>
-        <Lbl at={40.0} t={t} x={750} y={960} w={300} fill="#fff" r={2} size={32}>tiền khó đọng</Lbl>
+        <Lbl at={40.0} t={t} x={750} y={960} w={300} fill={P.white} r={2} size={32}>tiền khó đọng</Lbl>
         <g opacity={drop > 0 ? 1 : 0} transform={`translate(560 ${1050 + drop * 200})`}><Block txt="áp lực" w={380} /></g>
         <Pop t={t} at={41.2} x={250} y={1420} s={0.75}><Person c={EC['Mộc']} mood="sad" /></Pop>
         <Note t={t} at={42.2} x={560} y={1440} size={28}>mà không ai thấy</Note>

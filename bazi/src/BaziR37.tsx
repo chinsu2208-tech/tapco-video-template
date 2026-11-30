@@ -64,7 +64,7 @@ const S1: React.FC<SP> = ({t}) => {
       <Page tint={P.peach} />
       <Head t={t} at={0.05} note="Người mới học bát tự" text="Khắc là xấu?" size={140} />
       <g filter="url(#wob)">
-        <Pop t={t} at={1.4} x={500} y={860} r={-2}><Tag w={520} h={130} fill="#fff"><TT size={60} y={20}>khắc = xấu</TT></Tag></Pop>
+        <Pop t={t} at={1.4} x={500} y={860} r={-2}><Tag w={520} h={130} fill={P.white}><TT size={60} y={20}>khắc = xấu</TT></Tag></Pop>
         {strike > 0.01 && <path d={`M260 880 L${260 + 480 * strike} 840`} stroke={P.red} strokeWidth={12} strokeLinecap="round" />}
         <Pop t={t} at={2.4} x={250} y={1180} s={0.8}><Person c={P.blue} mood="sad" /></Pop>
         <Pop t={t} at={4.3} x={800} y={860}><Cross /></Pop>
@@ -83,7 +83,7 @@ const S2: React.FC<SP> = ({t}) => {
       <Head t={t} at={4.87} note="Ít người để ý" text="Theo vòng" size={150} />
       <g filter="url(#wob)">
         <g transform="translate(500 1000)">
-          <circle r={260} fill="#fff" {...L} opacity={A(t, 5.4)} />
+          <circle r={260} fill={P.white} {...L} opacity={A(t, 5.4)} />
           {loop > 0.01 && <path d="M0 -200 A200 200 0 1 1 -1 -200" fill="none" stroke={P.coral} strokeWidth={22} strokeLinecap="round" pathLength={1} strokeDasharray={`${loop * 0.92} 1`} />}
           {loop > 0.98 && <path d="M-40 -240 L10 -200 L-40 -160" fill="none" stroke={P.coral} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />}
           <text y={24} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={64} fill={P.navy} opacity={A(t, 7.6)}>ngũ hành</text>
@@ -118,7 +118,7 @@ const S4: React.FC<SP> = ({t}) => {
       <Head t={t} at={14.35} note="Còn khắc là" text="Kiềm chế" size={150} />
       <g filter="url(#wob)">
         <Pop t={t} at={16.3} x={500} y={960}><Wheel rot={sway} /></Pop>
-        <Lbl at={15.7} t={t} x={500} y={700} w={300} fill="#fff" r={-2} size={36}>sự kiềm chế</Lbl>
+        <Lbl at={15.7} t={t} x={500} y={700} w={300} fill={P.white} r={-2} size={36}>sự kiềm chế</Lbl>
         <Lbl at={18.5} t={t} x={500} y={1260} w={440} fill={P.mint} r={1} size={36}>xe không lao quá đà</Lbl>
         <Pop t={t} at={18.9} x={820} y={1260}><Tick /></Pop>
       </g>
@@ -133,7 +133,7 @@ const S5: React.FC<SP> = ({t}) => (
     <Head t={t} at={19.49} note="Nói đơn giản hơn" text="Cân bằng" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={19.8} x={500} y={1000}><Scale k={A(t, 21.6, 0.6) * 1.4} /></Pop>
-      <Lbl at={21.0} t={t} x={500} y={700} w={300} fill="#fff" r={-1} size={36}>thiếu khắc</Lbl>
+      <Lbl at={21.0} t={t} x={500} y={700} w={300} fill={P.white} r={-1} size={36}>thiếu khắc</Lbl>
       <Lbl at={22.3} t={t} x={500} y={1300} w={360} fill={P.coral} r={1} size={38}>mất cân bằng</Lbl>
     </g>
   </g>

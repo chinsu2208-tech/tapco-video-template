@@ -12,12 +12,18 @@ import '@fontsource/noto-serif-sc/chinese-simplified-700.css';
 
 // ====== LAYOUT 12: BÁT TỰ · VẼ TAY (sổ tay nhiều màu) — font thư pháp MTD Quảng Ninh cho tiêu đề ======
 // Font nằm ở public/fonts/QuangNinhThuphap.ttf (không có ký tự ₫ — dùng chữ "đ"/"triệu" khi cần).
-export const P = {navy: '#1f2f5c', sky: '#cfe6f7', cream: '#fbf6e9', coral: '#f4907b', peach: '#fbd3bd', mint: '#a9dfc4', yellow: '#fbd35b', orange: '#e8924a', blue: '#8bbdf0', silver: '#dfe6ee', red: '#e2574c'};
+// THEME: 'notebook' = sổ tay pastel (cũ) · 'co' = giấy dó, mực chàm, màu Ngũ hành trầm (Sếp yêu cầu 01/12: cổ hơn, bớt trẻ con)
+export const THEME: 'notebook' | 'co' = (process.env.REMOTION_BAZI_THEME as 'notebook' | 'co') || 'notebook';
+const P_NOTEBOOK = {navy: '#1f2f5c', sky: '#cfe6f7', cream: '#fbf6e9', coral: '#f4907b', peach: '#fbd3bd', mint: '#a9dfc4', yellow: '#fbd35b', orange: '#e8924a', blue: '#8bbdf0', silver: '#dfe6ee', red: '#e2574c', white: '#fff', rule: '#b9d3ea'};
+// cổ: mực chàm-đen (không dùng mực nâu), giấy dó ngà, Ngũ hành trầm: Mộc lục ngọc, Hỏa son, Thổ hoàng thổ, Kim bạc xám, Thủy chàm
+const P_CO = {navy: '#2a2e3a', sky: '#cdd3cf', cream: '#f0e5cb', coral: '#bf6449', peach: '#dcc6a6', mint: '#9fb59a', yellow: '#d3ab55', orange: '#b97a42', blue: '#8aa1b6', silver: '#cdc9be', red: '#a8322a', white: '#f7f0de', rule: '#dccdaa'};
+export const P = THEME === 'co' ? P_CO : P_NOTEBOOK;
+export const CO = THEME === 'co';
 export const CAL = '"QuangNinh","Baloo 2",sans-serif';
 export const H = '"Baloo 2","Be Vietnam Pro",sans-serif';
 export const HAND = '"Patrick Hand","Be Vietnam Pro",sans-serif';
 export const CJK = '"Noto Serif SC","Noto Serif CJK SC","Noto Sans CJK SC",serif';
-export const L = {stroke: P.navy, strokeWidth: 6, strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
+export const L = {stroke: P.navy, strokeWidth: CO ? 4.5 : 6, strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
 
 export type El = 'Mộc' | 'Hỏa' | 'Thổ' | 'Kim' | 'Thủy';
 export const EC: Record<El, string> = {Mộc: P.mint, Hỏa: P.coral, Thổ: P.yellow, Kim: P.silver, Thủy: P.blue}; // màu cố định theo hành, không đổi giữa các cảnh
@@ -31,7 +37,7 @@ const SAMPLE = [{label: 'Giờ', s: 'Canh', b: 'Thân'}, {label: 'Ngày', s: 'M�
 export const Defs = () => (
   <defs>
     <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="5" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="6" /></filter>
-    <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="9" stdDeviation="5" floodColor="#1f2f5c" floodOpacity="0.18" /></filter>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="9" stdDeviation="5" floodColor={P.navy} floodOpacity="0.18" /></filter>
     <marker id="aN" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M2 2 L11 7 L2 12" fill="none" stroke={P.navy} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" /></marker>
     <marker id="aR" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M2 2 L11 7 L2 12" fill="none" stroke={P.red} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" /></marker>
   </defs>
@@ -41,11 +47,25 @@ export const SAFE = {s: 0.88, tx: 20, ty: 115};
 export const SafeCtx = React.createContext(false);
 export const Page: React.FC<{tint: string}> = ({tint}) => {
   const safe = React.useContext(SafeCtx);
+  const bg = <rect width={1080} height={1920} fill={tint} transform={safe ? `scale(${1 / SAFE.s}) translate(${-SAFE.tx} ${-SAFE.ty})` : undefined} />;
+  if (CO) return (
+    <g>
+      {bg}
+      <rect width={1080} height={1920} fill={P.navy} opacity={0.32} transform={safe ? `scale(${1 / SAFE.s}) translate(${-SAFE.tx} ${-SAFE.ty})` : undefined} />
+      <g filter="url(#sh)"><rect x={50} y={90} width={980} height={1740} rx={4} fill={P.cream} stroke={P.navy} strokeWidth={3} /></g>
+      <rect x={74} y={114} width={932} height={1692} fill="none" stroke={P.navy} strokeWidth={1.6} opacity={0.55} />
+      <rect x={84} y={124} width={912} height={1672} fill="none" stroke={P.red} strokeWidth={1.2} opacity={0.45} />
+      {Array.from({length: 18}).map((_, i) => <line key={i} x1={96 + i * 50} x2={96 + i * 50} y1={140} y2={1780} stroke={P.rule} strokeWidth={1.4} opacity={0.55} />)}
+      {[[84, 124, 1, 1], [996, 124, -1, 1], [84, 1796, 1, -1], [996, 1796, -1, -1]].map(([x, y, sx, sy], i) => (
+        <path key={i} d={`M${x} ${y + 46 * sy} V${y} H${x + 46 * sx} M${x + 12 * sx} ${y + 30 * sy} V${y + 12 * sy} H${x + 30 * sx}`} fill="none" stroke={P.red} strokeWidth={3} opacity={0.75} />
+      ))}
+    </g>
+  );
   return (
   <g>
-    <rect width={1080} height={1920} fill={tint} transform={safe ? `scale(${1 / SAFE.s}) translate(${-SAFE.tx} ${-SAFE.ty})` : undefined} />
+    {bg}
     <g filter="url(#sh)"><rect x={50} y={90} width={980} height={1740} rx={14} fill={P.cream} stroke={P.navy} strokeWidth={5} /></g>
-    {Array.from({length: 33}).map((_, i) => <line key={i} x1={70} x2={1010} y1={190 + i * 50} y2={190 + i * 50} stroke="#b9d3ea" strokeWidth={2} />)}
+    {Array.from({length: 33}).map((_, i) => <line key={i} x1={70} x2={1010} y1={190 + i * 50} y2={190 + i * 50} stroke={P.rule} strokeWidth={2} />)}
     <line x1={170} x2={170} y1={100} y2={1820} stroke={P.coral} strokeWidth={3} opacity={0.7} />
     {Array.from({length: 14}).map((_, i) => <circle key={i} cx={50} cy={160 + i * 125} r={14} fill={tint} stroke={P.navy} strokeWidth={4} />)}
   </g>
@@ -54,14 +74,19 @@ export const Page: React.FC<{tint: string}> = ({tint}) => {
 export const Wavy: React.FC<{x: number; y: number; w: number; c?: string}> = ({x, y, w, c = P.coral}) => <path d={`M${x} ${y} q${w / 8} -16 ${w / 4} 0 t${w / 4} 0 t${w / 4} 0 t${w / 4} 0`} stroke={c} strokeWidth={9} fill="none" strokeLinecap="round" />;
 export const Star: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 -26 L7 -7 L27 -7 L11 5 L17 25 L0 13 L-17 25 L-11 5 L-27 -7 L-7 -7Z" fill={P.yellow} {...L} strokeWidth={4} />;
 const Caption: React.FC<{text: string; y?: number}> = ({text, y = 1650}) => (
-  <g transform={`translate(540 ${y})`} filter="url(#sh)"><rect x={-430} y={-60} width={860} height={120} rx={28} fill="#fff" {...L} /><text y={16} textAnchor="middle" fontFamily={H} fontWeight={600} fontSize={40} fill={P.navy}>{text}</text></g>
+  <g transform={`translate(540 ${y})`} filter="url(#sh)"><rect x={-430} y={-60} width={860} height={120} rx={28} fill={P.white} {...L} /><text y={16} textAnchor="middle" fontFamily={H} fontWeight={600} fontSize={40} fill={P.navy}>{text}</text></g>
 );
 export const Foot: React.FC = () => <text x={540} y={1770} textAnchor="middle" fontFamily={HAND} fontSize={30} fill={P.navy} opacity={0.65}>Tham khảo theo mệnh lý truyền thống · không khẳng định vận mệnh</text>;
 export const Title: React.FC<{note: string; text: string; y?: number; size?: number}> = ({note, text, y = 380, size = 150}) => (
   <g>
     <text x={230} y={y - size * 0.85} fontFamily={HAND} fontSize={52} fill={P.navy}>{note}</text>
     <text x={230} y={y} fontFamily={CAL} fontSize={size} fill={P.navy}>{text}</text>
-    <Wavy x={230} y={y + 34} w={text.length * size * 0.42 + 80} c={P.yellow} />
+    {CO ? (
+      <g>
+        <path d={`M226 ${y + 30} Q${230 + text.length * size * 0.22} ${y + 18} ${236 + text.length * size * 0.42 + 60} ${y + 26}`} stroke={P.red} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.85} />
+        <circle cx={196} cy={y - size * 0.85 - 16} r={9} fill={P.red} />
+      </g>
+    ) : <Wavy x={230} y={y + 34} w={text.length * size * 0.42 + 80} c={P.yellow} />}
   </g>
 );
 
@@ -69,8 +94,8 @@ export const Title: React.FC<{note: string; text: string; y?: number; size?: num
 export const Doodle: React.FC<{el: El}> = ({el}) => {
   if (el === 'Mộc') return <g><rect x={-12} y={8} width={24} height={52} rx={8} fill={P.peach} {...L} strokeWidth={5} /><circle cx={-24} cy={-8} r={30} fill="#7ec9a3" {...L} strokeWidth={5} /><circle cx={26} cy={-10} r={28} fill="#7ec9a3" {...L} strokeWidth={5} /><circle cx={0} cy={-34} r={30} fill="#8fd5b0" {...L} strokeWidth={5} /></g>;
   if (el === 'Hỏa') return <g><path d="M0 -62 C30 -30 52 -6 40 28 C32 52 -32 52 -40 28 C-50 -4 -14 -26 0 -62Z" fill={P.coral} {...L} strokeWidth={5} /><path d="M0 -6 C16 10 24 24 14 38 C6 48 -8 48 -14 38 C-22 24 -8 8 0 -6Z" fill={P.yellow} {...L} strokeWidth={4} /></g>;
-  if (el === 'Thổ') return <g><path d="M-62 46 L-18 -26 L24 46Z" fill={P.orange} {...L} strokeWidth={5} /><path d="M-6 46 L34 -8 L66 46Z" fill={P.yellow} {...L} strokeWidth={5} /><path d="M-34 4 L-18 -26 L-2 0" fill="#fff" {...L} strokeWidth={4} /></g>;
-  if (el === 'Kim') return <g><path d="M-62 30 L-40 -26 H40 L62 30Z" fill="#fff" {...L} strokeWidth={5} /><path d="M-42 6 H42" stroke={P.navy} strokeWidth={4} /><path d="M-26 -12 L-16 -12 M12 18 L26 18" stroke="#9fb0cc" strokeWidth={5} strokeLinecap="round" /><path d="M46 -52 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill={P.yellow} stroke={P.navy} strokeWidth={3} strokeLinejoin="round" /></g>;
+  if (el === 'Thổ') return <g><path d="M-62 46 L-18 -26 L24 46Z" fill={P.orange} {...L} strokeWidth={5} /><path d="M-6 46 L34 -8 L66 46Z" fill={P.yellow} {...L} strokeWidth={5} /><path d="M-34 4 L-18 -26 L-2 0" fill={P.white} {...L} strokeWidth={4} /></g>;
+  if (el === 'Kim') return <g><path d="M-62 30 L-40 -26 H40 L62 30Z" fill={P.white} {...L} strokeWidth={5} /><path d="M-42 6 H42" stroke={P.navy} strokeWidth={4} /><path d="M-26 -12 L-16 -12 M12 18 L26 18" stroke="#9fb0cc" strokeWidth={5} strokeLinecap="round" /><path d="M46 -52 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill={P.yellow} stroke={P.navy} strokeWidth={3} strokeLinejoin="round" /></g>;
   return <g><path d="M0 -62 C34 -14 48 6 40 30 C32 54 -32 54 -40 30 C-48 6 -34 -14 0 -62Z" fill="#6aa7e8" {...L} strokeWidth={5} /><path d="M-18 26 C-22 12 -14 2 -6 -6" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" /></g>;
 };
 
@@ -89,9 +114,9 @@ const Opening = () => (
         return <g key={n} transform={`translate(${x} ${y})`}><circle r={44} fill={EC[BR[n][1]]} {...L} strokeWidth={5} /><text y={11} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={32} fill={P.navy}>{n}</text></g>;
       })}
       <g transform="translate(540 1060) rotate(-15)">
-        <circle r={200} fill="#fff" {...L} />
+        <circle r={200} fill={P.white} {...L} />
         <path d="M0 -200 A200 200 0 0 1 0 200 A100 100 0 0 1 0 0 A100 100 0 0 0 0 -200Z" fill={P.navy} />
-        <circle cy={-100} r={28} fill="#fff" /><circle cy={100} r={28} fill={P.navy} />
+        <circle cy={-100} r={28} fill={P.white} /><circle cy={100} r={28} fill={P.navy} />
       </g>
       <g transform="translate(880 700) rotate(6)"><rect x={-90} y={-70} width={180} height={140} fill={P.yellow} {...L} /><text y={22} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={96} fill={P.navy}>命</text></g>
     </g>
@@ -124,7 +149,7 @@ const Five = () => {
             <text y={(el === 'Kim' || el === 'Thủy') ? NR + 54 : -(NR + 24)} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>{el} <tspan fontFamily={CJK} fontWeight={700} fontSize={38}>{EZ[el]}</tspan></text>
           </g>
         ))}
-        <g transform={`translate(${cx} ${cy})`}><circle r={96} fill="#fff" {...L} /><text y={-6} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>Ngũ</text><text y={44} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>hành</text></g>
+        <g transform={`translate(${cx} ${cy})`}><circle r={96} fill={P.white} {...L} /><text y={-6} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>Ngũ</text><text y={44} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>hành</text></g>
         <g transform="translate(200 1480)"><path d="M0 0 H110" stroke={P.navy} strokeWidth={7} strokeLinecap="round" markerEnd="url(#aN)" /><text x={135} y={12} fontFamily={H} fontWeight={600} fontSize={34} fill={P.navy}>Tương sinh</text>
           <path d="M430 0 H540" stroke={P.red} strokeWidth={5} strokeDasharray="12 12" strokeLinecap="round" markerEnd="url(#aR)" /><text x={565} y={12} fontFamily={H} fontWeight={600} fontSize={34} fill={P.navy}>Tương khắc</text></g>
       </g>
@@ -148,7 +173,7 @@ const Pillars = () => {
           const note = (y: number, ch: string, name: string, el: El, kind: string, rot: number) => (
             <g transform={`translate(${x} ${y}) rotate(${rot} ${w / 2} 150)`} filter="url(#sh)">
               <rect width={w} height={300} rx={16} fill={EC[el]} {...L} />
-              <rect x={14} y={14} width={w - 28} height={272} rx={10} fill="#fff" opacity={0.78} />
+              <rect x={14} y={14} width={w - 28} height={272} rx={10} fill={P.white} opacity={0.78} />
               <text x={w / 2} y={52} textAnchor="middle" fontFamily={kind === 'NHẬT CHỦ' ? H : HAND} fontWeight={kind === 'NHẬT CHỦ' ? 800 : 400} fontSize={kind === 'NHẬT CHỦ' ? 30 : 28} fill={kind === 'NHẬT CHỦ' ? P.red : P.navy} opacity={kind === 'NHẬT CHỦ' ? 1 : 0.7}>{kind}</text>
               <text x={w / 2} y={172} textAnchor="middle" fontFamily={CJK} fontWeight={700} fontSize={118} fill={P.navy}>{ch}</text>
               <text x={w / 2} y={236} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={44} fill={P.navy}>{name}</text>
@@ -157,7 +182,7 @@ const Pillars = () => {
           );
           return (
             <g key={i}>
-              <g transform={`translate(${x} 470) rotate(${i % 2 ? 1.5 : -1.5} ${w / 2} 30)`}><rect width={w} height={60} rx={30} fill={P.navy} /><text x={w / 2} y={44} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={36} fill="#fff">{p.label}</text></g>
+              <g transform={`translate(${x} 470) rotate(${i % 2 ? 1.5 : -1.5} ${w / 2} 30)`}><rect width={w} height={60} rx={30} fill={P.navy} /><text x={w / 2} y={44} textAnchor="middle" fontFamily={H} fontWeight={800} fontSize={36} fill={P.white}>{p.label}</text></g>
               {note(570, sc, p.s, se, day ? 'NHẬT CHỦ' : 'Thiên can', i % 2 ? 1.2 : -1.2)}
               {note(900, bc, p.b, be, 'Địa chi', i % 2 ? -1 : 1)}
               {day && <ellipse cx={x + w / 2} cy={735} rx={w / 2 + 14} ry={176} fill="none" stroke={P.red} strokeWidth={7} strokeDasharray="520 40" />}

@@ -51,7 +51,7 @@ const S1: React.FC<SP> = ({t}) => (
     <g filter="url(#wob)">
       <Pop t={t} at={0.6} x={690} y={900} s={0.95} r={3}><GZ can="Bính" chi="Dần" year="1986" /></Pop>
       <Pop t={t} at={2.6} x={290} y={1300} s={1.05}><Person c={P.coral} mood="flat" /></Pop>
-      <Lbl at={2.9} t={t} x={290} y={980} w={300} fill="#fff" r={-3} size={32}>hết vội vã rồi</Lbl>
+      <Lbl at={2.9} t={t} x={290} y={980} w={300} fill={P.white} r={-3} size={32}>hết vội vã rồi</Lbl>
       <Pop t={t} at={4.6} x={290} y={790}><TT size={120}>?</TT></Pop>
       <Note t={t} at={1.4} x={690} y={1200} size={26}>can chi năm · tính từ Lập xuân</Note>
     </g>
@@ -67,7 +67,7 @@ const S2: React.FC<SP> = ({t}) => (
       <Pop t={t} at={6.6} x={500} y={1120} s={1.4}><Heart c={P.coral} /></Pop>
       <Pop t={t} at={10.2} x={500} y={820} r={-3}><Glasses /></Pop>
       <Lbl at={10.5} t={t} x={500} y={640} w={300} fill={P.yellow} r={-2} size={38}>nhật chủ</Lbl>
-      <Lbl at={11.7} t={t} x={500} y={1330} w={300} fill="#fff" r={2} size={36}>tình cảm</Lbl>
+      <Lbl at={11.7} t={t} x={500} y={1330} w={300} fill={P.white} r={2} size={36}>tình cảm</Lbl>
     </g>
   </g>
 );
@@ -84,7 +84,7 @@ const S3: React.FC<SP> = ({t}) => (
         </Pop>
       ))}
       <Pop t={t} at={15.3} x={600} y={1430} s={0.8}><Person c={P.coral} mood="smile" /></Pop>
-      <Lbl at={15.5} t={t} x={330} y={1300} w={290} fill="#fff" r={-2} size={36}>chính bạn</Lbl>
+      <Lbl at={15.5} t={t} x={330} y={1300} w={290} fill={P.white} r={-2} size={36}>chính bạn</Lbl>
       {t > 15.4 && <path d="M600 1170 V1240" stroke={P.red} strokeWidth={10} strokeLinecap="round" opacity={A(t, 15.4)} />}
       <Note t={t} at={13.5} x={500} y={1150} size={26}>khung trống minh hoạ</Note>
     </g>
@@ -97,7 +97,7 @@ const S4: React.FC<SP> = ({t}) => (
     <Page tint={P.mint} />
     <Head t={t} at={16.7} note="Nói đơn giản hơn" text="Cần gì?" size={150} />
     <g filter="url(#wob)">
-      <Pop t={t} at={18.5} x={300} y={980} r={-2}><Card x={-190} y={-280} w={380} h={560} fill="#fff" label="mình cần"><g transform="translate(190 270)"><Heart c={P.coral} /></g><TT x={190} y={420} size={34}>được đối xử</TT><TT x={190} y={466} size={34}>thế nào</TT></Card></Pop>
+      <Pop t={t} at={18.5} x={300} y={980} r={-2}><Card x={-190} y={-280} w={380} h={560} fill={P.white} label="mình cần"><g transform="translate(190 270)"><Heart c={P.coral} /></g><TT x={190} y={420} size={34}>được đối xử</TT><TT x={190} y={466} size={34}>thế nào</TT></Card></Pop>
       <Pop t={t} at={20.4} x={480} y={720}><Tick /></Pop>
       <Pop t={t} at={21.1} x={720} y={980} r={2}><Card x={-170} y={-280} w={340} h={560} fill={P.silver} label="người khác"><g transform="translate(170 340) scale(0.8)"><Person c={P.blue} mood="smile" /></g><TT x={170} y={430} size={32}>trông ra sao</TT></Card></Pop>
       <Pop t={t} at={22.4} x={870} y={720}><Cross /></Pop>
@@ -141,7 +141,7 @@ const S7: React.FC<SP> = ({t}) => (
     <Head t={t} at={31.1} note="Điều này có nghĩa là" text="Gọi đúng tên" size={130} />
     <g filter="url(#wob)">
       <g transform="translate(330 900)"><HalfHeart k={Math.min(0.55, Math.max(0, (t - 32.0) / 2))} /></g>
-      <Lbl at={32.2} t={t} x={330} y={1120} w={260} fill="#fff" r={-2} size={34}>dở dang</Lbl>
+      <Lbl at={32.2} t={t} x={330} y={1120} w={260} fill={P.white} r={-2} size={34}>dở dang</Lbl>
       <Lbl at={33.6} t={t} x={760} y={760} w={300} fill={P.silver} r={3} size={34}>thiếu duyên?</Lbl>
       <Pop t={t} at={34.6} x={910} y={700}><Cross /></Pop>
       <Pop t={t} at={35.4} x={540} y={1330}><Tag w={720} h={120} fill={P.mint} r={-1}><TT size={40} y={14}>{'điều mình cần: ' + '……'.slice(0, t > 36.6 ? 2 : t > 36 ? 1 : 0)}</TT></Tag></Pop>

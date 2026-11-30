@@ -14,7 +14,7 @@ const Pie: React.FC<{k: number}> = ({k}) => {
   const cols = [P.yellow, P.mint, P.coral, P.blue];
   return (
     <g>
-      <circle r={180} fill="#fff" {...L} />
+      <circle r={180} fill={P.white} {...L} />
       {cols.map((c, i) => {
         const o = Math.max(0, Math.min(1, k - i));
         if (o < 0.01) return null;
@@ -34,7 +34,7 @@ const S1: React.FC<SP> = ({t}) => (
     <Head t={t} at={0.05} note="Bạn chưa biết" text="Giờ sinh?" size={150} />
     <g filter="url(#wob)">
       <Pop t={t} at={0.5} x={280} y={1220} s={0.95}><Person c={P.blue} mood="flat" /></Pop>
-      <Pop t={t} at={0.9} x={280} y={900} r={-4}><Tag w={110} h={100} fill="#fff"><TT size={70} y={24}>?</TT></Tag></Pop>
+      <Pop t={t} at={0.9} x={280} y={900} r={-4}><Tag w={110} h={100} fill={P.white}><TT size={70} y={24}>?</TT></Tag></Pop>
       <Pop t={t} at={1.5} x={700} y={1220} s={1.1}><Person c={P.coral} mood="smile" /></Pop>
       <Lbl at={1.7} t={t} x={700} y={1330} w={140} fill={P.yellow} r={2} size={34}>mẹ</Lbl>
       <Pop t={t} at={2.5} x={700} y={820} s={0.6}><Clock t={t} /></Pop>
@@ -68,7 +68,7 @@ const S3: React.FC<SP> = ({t}) => (
         <Pop key={n} t={t} at={PAT[i]} x={170 + i * 220} y={1000} s={0.85}><Pillar name={n} fill={PF[i]} hi={i === 3 ? A(t, 11.4, 0.4) : 0} /></Pop>
       ))}
       <Lbl at={13.2} t={t} x={300} y={1290} w={260} fill={P.yellow} r={-2} size={34}>thiên can ↑</Lbl>
-      <Lbl at={14.0} t={t} x={680} y={1290} w={260} fill="#fff" r={2} size={34}>địa chi ↓</Lbl>
+      <Lbl at={14.0} t={t} x={680} y={1290} w={260} fill={P.white} r={2} size={34}>địa chi ↓</Lbl>
       <Note t={t} at={8.2} x={500} y={1420} size={24}>khung trụ trống · minh hoạ</Note>
     </g>
   </g>
@@ -102,7 +102,7 @@ const S5: React.FC<SP> = ({t}) => (
       <Pop t={t} at={23.6} x={330} y={1070} s={0.45}><Block txt="áp lực" /></Pop>
       <Pop t={t} at={24.5} x={670} y={1070}><Heart /></Pop>
       <Note t={t} at={24.6} x={670} y={1150} size={26}>các mối quan hệ</Note>
-      <Lbl at={26.0} t={t} x={500} y={1330} w={460} fill="#fff" r={-1} size={36}>chi tiết quan trọng</Lbl>
+      <Lbl at={26.0} t={t} x={500} y={1330} w={460} fill={P.white} r={-1} size={36}>chi tiết quan trọng</Lbl>
       <Pop t={t} at={26.6} x={790} y={1260} r={6}><Tag w={90} h={90} fill={P.yellow}><TT size={60} y={20}>?</TT></Tag></Pop>
     </g>
   </g>

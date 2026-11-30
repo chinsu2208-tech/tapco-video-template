@@ -17,8 +17,8 @@ const S1: React.FC<SP> = ({t}) => (
       <Pop t={t} at={3.4} x={700} y={820} s={1.05}>
         <Phone>
           <g opacity={A(t, 3.6)}><rect x={-86} y={-140} width={172} height={64} rx={14} fill={P.coral} stroke={P.navy} strokeWidth={4} /><text y={-98} textAnchor="middle" fontFamily={HAND} fontSize={34} fill={P.navy}>deadline!</text></g>
-          <g opacity={A(t, 4.5)}><rect x={-86} y={-60} width={172} height={64} rx={14} fill="#fff" stroke={P.navy} strokeWidth={4} /><text y={-18} textAnchor="middle" fontFamily={HAND} fontSize={34} fill={P.navy}>Sếp: ?</text></g>
-          <g opacity={A(t, 5.0)}><rect x={-86} y={20} width={172} height={64} rx={14} fill="#fff" stroke={P.navy} strokeWidth={4} /><text y={62} textAnchor="middle" fontFamily={HAND} fontSize={34} fill={P.navy}>Sếp: ??</text></g>
+          <g opacity={A(t, 4.5)}><rect x={-86} y={-60} width={172} height={64} rx={14} fill={P.white} stroke={P.navy} strokeWidth={4} /><text y={-18} textAnchor="middle" fontFamily={HAND} fontSize={34} fill={P.navy}>Sếp: ?</text></g>
+          <g opacity={A(t, 5.0)}><rect x={-86} y={20} width={172} height={64} rx={14} fill={P.white} stroke={P.navy} strokeWidth={4} /><text y={62} textAnchor="middle" fontFamily={HAND} fontSize={34} fill={P.navy}>Sếp: ??</text></g>
         </Phone>
       </Pop>
       <Lbl at={7.3} t={t} x={680} y={1340} w={420} fill={P.yellow} r={2} size={40}>khá phổ biến</Lbl>
@@ -56,8 +56,8 @@ const S3: React.FC<SP> = ({t}) => {
           {Array.from({length: 8}).map((_, i) => <path key={i} d={`M${210 + i * 90} 1240 V1340`} stroke={P.orange} strokeWidth={10} strokeLinecap="round" />)}
         </g>
         <g transform={`translate(${240 + walk * 520} 1250) scale(0.9)`} opacity={A(t, 17.2)}><Person c={P.mint} mood="smile" /></g>
-        <Pop t={t} at={18.9} x={300} y={720} s={1}><Card x={-160} y={-110} w={320} h={220} fill={P.silver}><g transform="translate(160 120)">{[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={-75 + c * 52} y={-60 + r * 42} width={44} height={34} rx={6} fill="#fff" stroke={P.navy} strokeWidth={4} />))}</g></Card></Pop>
-        <Lbl at={19.2} t={t} x={300} y={900} w={380} fill="#fff" r={-2} size={38}>có khuôn có phép</Lbl>
+        <Pop t={t} at={18.9} x={300} y={720} s={1}><Card x={-160} y={-110} w={320} h={220} fill={P.silver}><g transform="translate(160 120)">{[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={-75 + c * 52} y={-60 + r * 42} width={44} height={34} rx={6} fill={P.white} stroke={P.navy} strokeWidth={4} />))}</g></Card></Pop>
+        <Lbl at={19.2} t={t} x={300} y={900} w={380} fill={P.white} r={-2} size={38}>có khuôn có phép</Lbl>
         <Pop t={t} at={20.2} x={720} y={720} s={1.6}><Tick /></Pop>
         <Lbl at={20.3} t={t} x={720} y={900} w={300} fill={P.yellow} r={2} size={40}>rõ ràng</Lbl>
       </g>
@@ -80,7 +80,7 @@ const S4: React.FC<SP> = ({t}) => {
           return <g key={i} transform={`translate(${800 - k * 200 - i * 60} ${700 + i * 80})`} opacity={k}><path d="M-60 0 H40 M-80 30 H20" stroke={P.navy} strokeWidth={6} strokeLinecap="round" /><circle cx={60} cy={15} r={22} fill={P.yellow} stroke={P.navy} strokeWidth={4} /></g>;
         })}
         <Lbl at={23.1} t={t} x={700} y={940} w={280} fill={P.yellow} r={2} size={42}>nhanh</Lbl>
-        {[0, 1, 2, 3, 4].map((i) => <Pop key={i} t={t} at={24.0 + i * 0.1} x={360 + i * 70 + shake} y={1260 - i * 46} r={(i % 2 ? 4 : -4)}><rect x={-120} y={-22} width={240} height={44} rx={6} fill={i % 2 ? '#fff' : P.silver} {...L} strokeWidth={4} /></Pop>)}
+        {[0, 1, 2, 3, 4].map((i) => <Pop key={i} t={t} at={24.0 + i * 0.1} x={360 + i * 70 + shake} y={1260 - i * 46} r={(i % 2 ? 4 : -4)}><rect x={-120} y={-22} width={240} height={44} rx={6} fill={i % 2 ? P.white : P.silver} {...L} strokeWidth={4} /></Pop>)}
         <Pop t={t} at={24.3} x={740 + shake} y={1340} s={0.6}><Burst txt="dồn!" size={60} /></Pop>
       </g>
     </g>
