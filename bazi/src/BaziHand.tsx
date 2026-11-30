@@ -12,8 +12,8 @@ import '@fontsource/noto-serif-sc/chinese-simplified-700.css';
 
 // ====== LAYOUT 12: BÁT TỰ · VẼ TAY (sổ tay nhiều màu) — font thư pháp MTD Quảng Ninh cho tiêu đề ======
 // Font nằm ở public/fonts/QuangNinhThuphap.ttf (không có ký tự ₫ — dùng chữ "đ"/"triệu" khi cần).
-// THEME: 'notebook' = sổ tay pastel (cũ) · 'co' = giấy dó, mực chàm, màu Ngũ hành trầm (Sếp yêu cầu 01/12: cổ hơn, bớt trẻ con)
-export const THEME: 'notebook' | 'co' = (process.env.REMOTION_BAZI_THEME as 'notebook' | 'co') || 'notebook';
+// THEME (mặc định 'co' từ 01/12, Sếp duyệt): 'notebook' = sổ tay pastel (cũ, bật bằng REMOTION_BAZI_THEME=notebook) · 'co' = giấy dó, mực chàm, màu Ngũ hành trầm (Sếp yêu cầu 01/12: cổ hơn, bớt trẻ con)
+export const THEME: 'notebook' | 'co' = (process.env.REMOTION_BAZI_THEME as 'notebook' | 'co') || 'co';
 const P_NOTEBOOK = {navy: '#1f2f5c', sky: '#cfe6f7', cream: '#fbf6e9', coral: '#f4907b', peach: '#fbd3bd', mint: '#a9dfc4', yellow: '#fbd35b', orange: '#e8924a', blue: '#8bbdf0', silver: '#dfe6ee', red: '#e2574c', white: '#fff', rule: '#b9d3ea'};
 // cổ: mực chàm-đen (không dùng mực nâu), giấy dó ngà, Ngũ hành trầm: Mộc lục ngọc, Hỏa son, Thổ hoàng thổ, Kim bạc xám, Thủy chàm
 const P_CO = {navy: '#2a2e3a', sky: '#cdd3cf', cream: '#f0e5cb', coral: '#bf6449', peach: '#dcc6a6', mint: '#9fb59a', yellow: '#d3ab55', orange: '#b97a42', blue: '#8aa1b6', silver: '#cdc9be', red: '#a8322a', white: '#f7f0de', rule: '#dccdaa'};
