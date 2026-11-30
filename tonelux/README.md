@@ -6,7 +6,7 @@ Khách hàng: nữ dân văn phòng có thu nhập, yêu cái đẹp bản thân
 
 ## Tông Giáng sinh luxury (theme `xmas`)
 Nền xanh lục bảo, chữ ngà, nhấn vàng gold, phụ đề đỏ rượu vang, bụi vàng lấp lánh. Sếp duyệt 01/12/2026 (demo `ToneXmasDemo`).
-`v()` TỰ BẬT tông này cho mọi video tới hết 31/12/2026 (xem `XMAS_UNTIL` trong `src/make.ts`), không cần thêm gì vào spec. Ép tông thường: `{theme: 'thuong'}`.
+`v()` TỰ BẬT tông này cho mọi video tới hết 25/12/2026 (xem `XMAS_UNTIL` trong `src/make.ts`), không cần thêm gì vào spec. Ép tông thường: `{theme: 'thuong'}`.
 
 ## Cấu trúc
 - `src/theme.ts`: 12 mùa (`SEASONS`, mỗi mùa 8 màu + 3 đặc điểm), `FAMILY` (4 nhóm), `RAINBOW`, font (Playfair Display, Cormorant Garamond, Be Vietnam Pro — đều có tiếng Việt).

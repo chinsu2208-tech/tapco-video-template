@@ -49,7 +49,7 @@ type Opt = {season?: SeasonKey; dark?: boolean; audio?: string; theme?: 'xmas' |
 
 // MÙA GIÁNG SINH (Sếp duyệt 01/12/2026): mọi video Tonelux tự dùng tông Giáng sinh luxury tới hết 31/12/2026
 // (giờ VN), sau đó tự về tông tạp chí thường. Muốn ép tông thường cho 1 video: {theme: 'thuong'}.
-export const XMAS_UNTIL = Date.parse('2027-01-01T00:00:00+07:00');
+export const XMAS_UNTIL = Date.parse('2026-12-26T00:00:00+07:00');
 export const seasonTheme = (): 'xmas' | undefined => (Date.now() < XMAS_UNTIL ? 'xmas' : undefined);
 // script là chuỗi = phụ đề chia theo cả voice; mảng (1 câu / cảnh) = phụ đề khớp từng cảnh (bản demo không voice).
 export const v = (id: string, dur: number, script: string | string[], scenes: Scene[], opt: Opt = {}): VideoData => ({
