@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, random} from 'remotion';
 import '@fontsource/playfair-display/vietnamese-500.css';
 import '@fontsource/playfair-display/vietnamese-700.css';
 import '@fontsource/playfair-display/vietnamese-900.css';
@@ -28,8 +28,13 @@ import type {Scene, VideoData} from './make';
 type Pal = {dark: boolean; bg: string; ink: string; muted: string; rule: string};
 const LIGHT: Pal = {dark: false, bg: '#f4efe7', ink: '#141110', muted: '#6f655d', rule: '#141110'};
 const DARK: Pal = {dark: true, bg: '#14110f', ink: '#f4ece0', muted: '#a89a8a', rule: '#f4ece0'};
-const Ctx = React.createContext<{P: Pal; S?: Season; page: number}>({P: LIGHT, page: 1});
+// Bộ màu GIÁNG SINH LUXURY (theme: 'xmas'): nền xanh lục bảo sâu, chữ ngà, nhấn vàng gold, khối đỏ rượu vang.
+const XMAS: Pal = {dark: true, bg: '#0c2a1f', ink: '#f5ead2', muted: '#cdb27a', rule: '#c9a24a'};
+const GOLD = '#d6b25e'; const WINE = '#6e0f1d';
+const XRB = ['#5c0b18', '#7a1022', '#a3192f', '#c9a24a', '#e6cf8f', '#f5ead2', '#d6b25e', '#2e6b4f', '#1f5a43', '#123d2d', '#8c1c2c', '#b8923f'];
+const Ctx = React.createContext<{P: Pal; S?: Season; page: number; xm?: boolean}>({P: LIGHT, page: 1});
 const use = () => React.useContext(Ctx);
+const useRB = () => (use().xm ? XRB : RAINBOW);
 
 const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return f / fps; };
 const pop = (f: number, fps: number, delay = 0) => spring({frame: f - delay * fps, fps, config: {damping: 200, mass: 0.8}});
@@ -49,7 +54,7 @@ const Kicker: React.FC<{text: string; x?: number; y: number; delay?: number; col
 
 // Tiêu đề Didone: cụm `hi` in nghiêng
 const Head: React.FC<{text: string; y: number; size?: number; delay?: number; hi?: string; color?: string; hiColor?: string; x?: number; w?: number; align?: 'left' | 'center' | 'right'; weight?: number}> = ({text, y, size = 100, delay = 0.15, hi, color, hiColor, x = SAFE_L, w = SAFE_W, align = 'left', weight = 500}) => {
-  const {P} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const {P, xm} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const maxLen = Math.max(...text.split('\n').map((l) => l.length));
   size = Math.min(size, Math.floor(w / (maxLen * 0.5)));
   return (
@@ -60,7 +65,7 @@ const Head: React.FC<{text: string; y: number; size?: number; delay?: number; hi
         return (
           <div key={i} style={{overflow: 'hidden', paddingTop: size * 0.2, marginTop: -size * 0.2, paddingBottom: size * 0.1}}>
             <div style={{fontFamily: SERIF, fontWeight: weight, fontSize: size, lineHeight: 1.04, letterSpacing: -size * 0.02, color: color ?? P.ink, transform: `translateY(${(1 - k) * 110}%)`}}>
-              {parts ? <>{parts[0]}<span style={{fontStyle: 'italic', fontWeight: 500, color: hiColor ?? color ?? P.ink}}>{hi}</span>{parts[1]}</> : ln}
+              {parts ? <>{parts[0]}<span style={{fontStyle: 'italic', fontWeight: 500, color: hiColor ?? (xm ? GOLD : color ?? P.ink)}}>{hi}</span>{parts[1]}</> : ln}
             </div>
           </div>
         );
@@ -122,8 +127,8 @@ const Photo: React.FC<{img: string; x: number; y: number; w: number; h: number; 
 };
 
 const Masthead: React.FC<{y?: number; line?: string; color?: string; size?: number}> = ({y = 262, line = ISSUE, color, size = 188}) => {
-  const {P} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig(); const k = pop(f, fps, 0);
-  const c = color ?? P.ink;
+  const {P, xm} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig(); const k = pop(f, fps, 0);
+  const c = xm ? GOLD : color ?? P.ink;
   return (
     <>
       <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 22, letterSpacing: 8, textTransform: 'uppercase', color: c, opacity: k}}>{line}</div>
@@ -137,8 +142,8 @@ const Masthead: React.FC<{y?: number; line?: string; color?: string; size?: numb
 // ---------- cảnh ----------
 // 1. BÌA: masthead khổng lồ + khối dải màu tràn mép + cover line
 const Hook: React.FC<{sc: Scene}> = ({sc}) => {
-  const {P, S} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  const colors = S ? S.colors : RAINBOW;
+  const {P, S} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig(); const RB = useRB();
+  const colors = S ? S.colors : RB;
   return (
     <AbsoluteFill style={{background: P.bg}}>
       {sc.img ? <Photo img={sc.img} x={0} y={800} w={1080} h={1120} delay={0.15} />
@@ -156,7 +161,7 @@ const Hook: React.FC<{sc: Scene}> = ({sc}) => {
 const Steps: React.FC<{sc: Scene}> = ({sc}) => {
   const {P} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const items = (sc.items ?? ['Nhiệt độ\nấm hay lạnh', 'Độ sáng\nnhạt hay đậm', 'Độ trong\ntrong hay dịu']).slice(0, 3);
-  const accents = [RAINBOW[1], RAINBOW[4], RAINBOW[10]];
+  const RB = useRB(); const accents = [RB[1], RB[4], RB[10]];
   return (
     <AbsoluteFill style={{background: P.bg}}>
       <Folio section={sc.tag ?? 'Contents'} />
@@ -350,10 +355,10 @@ const Product: React.FC<{sc: Scene}> = ({sc}) => {
 // 8. ẢNH / CLIP thật phủ kín 9:16 + lớp chữ tạp chí
 // cover = true: masthead TONELUX lớn như bìa; còn lại: đầu trang mảnh (TONELUX · mục · trang).
 const Full: React.FC<{sc: Scene}> = ({sc}) => {
-  const {S, page} = use(); const t = useT(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const {S, page, xm} = use(); const t = useT(); const RB = useRB(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const ty = sc.ty ?? 1150;
   const nLines = sc.title.split('\n').length;
-  const strip = S ? S.colors.slice(1, 7) : [RAINBOW[1], RAINBOW[2], RAINBOW[4], RAINBOW[7], RAINBOW[9], RAINBOW[10]];
+  const strip = S ? S.colors.slice(1, 7) : [RB[1], RB[2], RB[4], RB[7], RB[9], RB[10]];
   const kf = ease(t, 0.1, 0.9);
   return (
     <AbsoluteFill style={{background: '#14110f'}}>
@@ -361,10 +366,12 @@ const Full: React.FC<{sc: Scene}> = ({sc}) => {
         {sc.vid ? <Loop durationInFrames={Math.round((sc.e - sc.s) * fps) + 1}><OffthreadVideo src={staticFile(sc.vid)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Loop>
           : sc.img ? <Img src={staticFile(sc.img)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : null}
       </AbsoluteFill>
-      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(20,17,16,.55) 0%, rgba(20,17,16,0) ${sc.cover ? 30 : 22}%, rgba(20,17,16,0) ${ty / 19.2 - 16}%, rgba(20,17,16,.78) ${ty / 19.2 + 6}%, rgba(20,17,16,.86) 100%)`}} />
+      <AbsoluteFill style={{background: xm
+        ? `linear-gradient(180deg, rgba(8,30,22,.6) 0%, rgba(8,30,22,0) ${sc.cover ? 30 : 22}%, rgba(8,30,22,0) ${ty / 19.2 - 16}%, rgba(8,30,22,.8) ${ty / 19.2 + 6}%, rgba(8,30,22,.9) 100%)`
+        : `linear-gradient(180deg, rgba(20,17,16,.55) 0%, rgba(20,17,16,0) ${sc.cover ? 30 : 22}%, rgba(20,17,16,0) ${ty / 19.2 - 16}%, rgba(20,17,16,.78) ${ty / 19.2 + 6}%, rgba(20,17,16,.86) 100%)`}} />
       {/* khung chỉ mảnh vẽ dần */}
-      <div style={{position: 'absolute', left: 36, top: 36, right: 36, bottom: 36, border: '1.5px solid rgba(251,248,243,.55)', clipPath: wipe(kf, 'x')}} />
-      <Ctx.Provider value={{P: DARK, S, page}}>
+      <div style={{position: 'absolute', left: 36, top: 36, right: 36, bottom: 36, border: xm ? `2px solid ${GOLD}` : '1.5px solid rgba(251,248,243,.55)', clipPath: wipe(kf, 'x')}} />
+      <Ctx.Provider value={{P: DARK, S, page, xm}}>
         {sc.cover ? <Masthead color="#fbf8f3" size={170} line={sc.sub ? undefined : undefined} /> : <Folio section={sc.tag ?? 'Studio'} color="#fbf8f3" />}
         {!sc.cover && <Rule y={306} color="rgba(251,248,243,.7)" />}
         {/* dải màu nhỏ */}
@@ -381,10 +388,10 @@ const Full: React.FC<{sc: Scene}> = ({sc}) => {
 
 // 9. BÌA SAU: masthead + CTA + dải 12 ô màu ở chân trang
 const End: React.FC<{sc: Scene}> = ({sc}) => {
-  const {P} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
+  const {P, xm} = use(); const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const RB = useRB();
     return (
     <AbsoluteFill style={{background: P.bg}}>
-      {RAINBOW.map((c, i) => {
+      {RB.map((c, i) => {
         const col = i % 6; const row = Math.floor(i / 6); const d = 0.05 + i * 0.05; const k = ease(t, d, d + 0.6);
         return <div key={i} style={{position: 'absolute', left: col * 180, top: 1500 + row * 210, width: 180, height: 210, background: c, clipPath: wipe(k, 'y')}} />;
       })}
@@ -394,7 +401,7 @@ const End: React.FC<{sc: Scene}> = ({sc}) => {
       <div style={{position: 'absolute', top: 1040, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
         {(sc.sub ?? 'Đặt lịch tư vấn').split('|').map((b, i) => {
           const k = pop(f, fps, 1.3 + i * 0.2);
-          return <div key={i} style={{opacity: k, transform: `translateY(${(1 - k) * 20}px)`, fontFamily: SANS, fontWeight: 600, fontSize: 27, letterSpacing: 5, textTransform: 'uppercase', color: i === 0 ? (P.dark ? '#141110' : '#f4efe7') : P.ink, background: i === 0 ? P.ink : 'transparent', border: `2px solid ${P.ink}`, padding: '20px 44px', width: 600, textAlign: 'center', boxSizing: 'border-box'}}>{b.trim()} →</div>;
+          return <div key={i} style={{opacity: k, transform: `translateY(${(1 - k) * 20}px)`, fontFamily: SANS, fontWeight: 600, fontSize: 27, letterSpacing: 5, textTransform: 'uppercase', color: i === 0 ? (xm ? XMAS.bg : P.dark ? '#141110' : '#f4efe7') : P.ink, background: i === 0 ? (xm ? GOLD : P.ink) : 'transparent', border: `2px solid ${xm ? GOLD : P.ink}`, padding: '20px 44px', width: 600, textAlign: 'center', boxSizing: 'border-box'}}>{b.trim()} →</div>;
         })}
       </div>
       <div style={{position: 'absolute', top: (sc.sub ?? '').includes('|') ? 1290 : 1230, left: 0, right: 0, textAlign: 'center', fontFamily: ITALIC, fontStyle: 'italic', fontSize: 42, color: P.muted, opacity: pop(f, fps, 1.6)}}>12 mùa · 1 bảng màu của riêng bạn</div>
@@ -403,13 +410,13 @@ const End: React.FC<{sc: Scene}> = ({sc}) => {
 };
 
 // ---------- phụ đề ----------
-const Caption: React.FC<{caps: VideoData['caps']; dark: boolean}> = ({caps, dark}) => {
+const Caption: React.FC<{caps: VideoData['caps']; dark: boolean; xm?: boolean}> = ({caps, dark, xm}) => {
   const t = useT();
   const c = caps.find((c) => t >= c.s && t < c.e);
   if (!c) return null;
   return (
     <div style={{position: 'absolute', left: 100, width: 780, top: 1590, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: dark ? '#f4efe7' : '#141110', padding: '12px 28px', fontFamily: SANS, fontWeight: 500, fontSize: 36, lineHeight: 1.3, color: dark ? '#141110' : '#f4efe7', textAlign: 'center'}}>{c.t}</div>
+      <div style={{background: xm ? WINE : dark ? '#f4efe7' : '#141110', border: xm ? `2px solid ${GOLD}` : undefined, padding: '12px 28px', fontFamily: SANS, fontWeight: 500, fontSize: 36, lineHeight: 1.3, color: xm ? '#f5ead2' : dark ? '#141110' : '#f4efe7', textAlign: 'center'}}>{c.t}</div>
     </div>
   );
 };
@@ -420,26 +427,45 @@ const SceneWrap: React.FC<{dur: number; children: React.ReactNode}> = ({dur, chi
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
+// Bụi vàng lấp lánh rơi chậm (chỉ bản xmas) — nhẹ, không che chữ.
+const Sparkle: React.FC = () => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {Array.from({length: 46}).map((_, i) => {
+        const x = random(`x${i}`) * 1080; const sp = 18 + random(`s${i}`) * 34; const sz = 3 + random(`z${i}`) * 6;
+        const y = ((random(`y${i}`) * 2100 + t * sp) % 2100) - 90;
+        const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * (1.2 + random(`w${i}`) * 2) + i));
+        return i % 7 === 0
+          ? <div key={i} style={{position: 'absolute', left: x, top: y, width: sz * 3, height: sz * 3, opacity: tw * 0.85, background: 'radial-gradient(circle, #fff6d8 0%, rgba(214,178,94,.9) 18%, rgba(214,178,94,0) 60%)', clipPath: 'polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%)'}} />
+          : <div key={i} style={{position: 'absolute', left: x, top: y, width: sz, height: sz, borderRadius: '50%', background: '#ecd391', opacity: tw * 0.55, boxShadow: '0 0 8px rgba(236,211,145,.8)'}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 const KINDS = {hook: Hook, seasons: Seasons, palette: Palette, drape: Drape, steps: Steps, tips: Tips, product: Product, full: Full, end: End};
 
 export const Tonelux: React.FC<{data: VideoData}> = ({data}) => {
   const {fps} = useVideoConfig(); const t = useT();
   const cur = data.scenes.find((s) => t >= s.s && t < s.e);
+  const xm = data.theme === 'xmas';
   const curDark = cur?.kind === 'full' || (cur?.dark ?? data.dark ?? false);
   return (
-    <AbsoluteFill style={{background: data.dark ? DARK.bg : LIGHT.bg}}>
+    <AbsoluteFill style={{background: xm ? XMAS.bg : data.dark ? DARK.bg : LIGHT.bg}}>
       {data.scenes.map((sc, i) => {
         const from = Math.round(sc.s * fps); const dur = Math.round((sc.e - sc.s) * fps);
         const Comp = KINDS[sc.kind];
         const sk = (sc.season ?? data.season) as SeasonKey | undefined;
-        const P = (sc.dark ?? data.dark) ? DARK : LIGHT;
+        const P = xm ? XMAS : (sc.dark ?? data.dark) ? DARK : LIGHT;
         return (
           <Sequence key={i} from={from} durationInFrames={dur}>
-            <Ctx.Provider value={{P, S: sk ? SEASONS[sk] : undefined, page: i + 1}}><SceneWrap dur={dur}><Comp sc={sc} /></SceneWrap></Ctx.Provider>
+            <Ctx.Provider value={{P, S: sk ? SEASONS[sk] : undefined, page: i + 1, xm}}><SceneWrap dur={dur}><Comp sc={sc} /></SceneWrap></Ctx.Provider>
           </Sequence>
         );
       })}
-      <Caption caps={data.caps} dark={curDark} />
+      {xm && <Sparkle />}
+      <Caption caps={data.caps} dark={curDark} xm={xm} />
       {data.audio && <Audio src={staticFile(data.audio)} />}
     </AbsoluteFill>
   );

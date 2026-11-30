@@ -26,6 +26,7 @@ export type VideoData = {
   id: string;
   season?: SeasonKey; // mùa mặc định của cả video (bản 1 mùa); bỏ trống = bản tổng quan
   dark?: boolean; // cả video nền tối
+  theme?: 'xmas'; // 'xmas' = bộ màu Giáng sinh luxury (xanh lục bảo + đỏ rượu vang + vàng gold, bụi vàng lấp lánh)
   audio?: string; // để trống = bản xem thử không tiếng
   dur: number;
   scenes: Scene[];
@@ -44,7 +45,7 @@ export const makeCaps = (script: string, dur: number, lead = 0.15) => {
   return parts.map((p) => { const d = ((p.length + 4) / total) * span; const c = {s: t, e: t + d, t: p.replace(/[,.]$/, '')}; t += d; return c; });
 };
 
-type Opt = {season?: SeasonKey; dark?: boolean; audio?: string};
+type Opt = {season?: SeasonKey; dark?: boolean; audio?: string; theme?: 'xmas'};
 // script là chuỗi = phụ đề chia theo cả voice; mảng (1 câu / cảnh) = phụ đề khớp từng cảnh (bản demo không voice).
 export const v = (id: string, dur: number, script: string | string[], scenes: Scene[], opt: Opt = {}): VideoData => ({
   id, dur, scenes, ...opt,
