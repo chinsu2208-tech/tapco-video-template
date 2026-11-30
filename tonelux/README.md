@@ -4,6 +4,10 @@ Video 9:16 (1080x1920, 30fps) cho **Tonelux**: tư vấn personal color (hệ 12
 Phong cách: **tạp chí thời trang hiện đại** — masthead TONELUX chữ Didone cực lớn, chữ nhỏ in hoa giãn, số trang, đường kẻ mảnh. Nền ngà `#f4efe7` (hoặc đen espresso khi `dark`), màu sắc chỉ xuất hiện dưới dạng khối màu tràn mép / thẻ Pantone → đa màu mà vẫn sang.
 Khách hàng: nữ dân văn phòng có thu nhập, yêu cái đẹp bản thân (có cả khách nam). Giọng: sang trọng, chuyên môn, gần gũi.
 
+## Tông Giáng sinh luxury (theme `xmas`)
+Nền xanh lục bảo, chữ ngà, nhấn vàng gold, phụ đề đỏ rượu vang, bụi vàng lấp lánh. Sếp duyệt 01/12/2026 (demo `ToneXmasDemo`).
+`v()` TỰ BẬT tông này cho mọi video tới hết 31/12/2026 (xem `XMAS_UNTIL` trong `src/make.ts`), không cần thêm gì vào spec. Ép tông thường: `{theme: 'thuong'}`.
+
 ## Cấu trúc
 - `src/theme.ts`: 12 mùa (`SEASONS`, mỗi mùa 8 màu + 3 đặc điểm), `FAMILY` (4 nhóm), `RAINBOW`, font (Playfair Display, Cormorant Garamond, Be Vietnam Pro — đều có tiếng Việt).
 - `src/Tonelux.tsx`: các cảnh. `src/make.ts`: type `Scene`, `v(id, dur, script, scenes, {season, dark, audio})`, `makeCaps()`.
