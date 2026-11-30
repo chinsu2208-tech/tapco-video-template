@@ -1,5 +1,6 @@
 import type {MemeSpec} from '../MemeVideo';
 export const tap108: MemeSpec = {
+  theme: 'xmas',
   voice: 'dl/v108.mp3',
   caps: [[0.04, 1.19, "Lịch tuần của bạn bỏ"], [1.19, 2.18, "dở vì việc nào cũng"], [2.18, 2.87, "quá to đúng không?"], [2.87, 4.25, "Bí quyết là mỗi việc nhỏ"], [4.25, 5.12, "đến mức không thể bỏ."], [5.12, 5.88, "Thứ Hai,"], [5.88, 6.8, "uống một ly nước thật"], [6.8, 7.68, "đầy trước giờ đi học."], [7.68, 8.44, "Thứ Ba,"], [8.44, 9.24, "nghe đúng một bài"], [9.24, 9.69, "nhạc bạn thích."], [9.69, 10.46, "Thứ Tư,"], [10.46, 11.82, "xịt Baby Chuchu lên áo,"], [11.82, 12.62, "cả ngày thơm như"], [12.62, 13.21, "vừa được cưng nựng."], [13.21, 13.95, "Thứ Năm,"], [13.95, 14.94, "nhắn một câu hỏi thăm"], [14.94, 15.56, "cho bạn cùng bàn."], [15.56, 16.28, "Thứ Sáu,"], [16.28, 17.27, "rủ bạn thân đi chơi,"], [17.27, 18.27, "đó là phần thưởng cho"], [18.27, 18.91, "cả tuần cố gắng."], [18.91, 19.92, "Ngày mệt thì làm"], [19.92, 20.37, "bản rút gọn,"], [20.37, 21.38, "một việc thôi cũng được."], [21.38, 22.11, "Nên lịch của bạn chỉ bền"], [22.11, 22.47, "khi nhỏ xíu và có thứ"], [22.47, 22.71, "Sáu để mong chờ."], [22.71, 23.5, "Lưu lại,"], [23.5, 24.31, "chọn một việc cho"], [24.31, 24.8, "ngày mai nha."], [24.8, 26.83, "Nghía giỏ hàng bên dưới nha."]],
   scenes: [

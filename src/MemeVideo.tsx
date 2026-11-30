@@ -8,7 +8,7 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Loop, Sequence, staticFile, us
  * Dùng theo spec dữ liệu (xem src/memeSpecs/*.ts và README mục Meme).
  */
 
-export type MemeSticker = {type: 'burst' | 'heart' | 'star' | 'arrow' | 'sparkle' | 'tag'; x: number; y: number; size?: number; rot?: number; text?: string; t0?: number; color?: string};
+export type MemeSticker = {type: 'burst' | 'heart' | 'star' | 'arrow' | 'sparkle' | 'tag' | 'santa' | 'snowman' | 'cane' | 'candy' | 'gift'; x: number; y: number; size?: number; rot?: number; text?: string; t0?: number; color?: string};
 export type MemeScene = {
   s: number; // giây bắt đầu
   e: number; // giây kết thúc
@@ -33,6 +33,7 @@ export type MemeSpec = {
   scenes: MemeScene[];
   day?: number; // series: tập thứ mấy
   total?: number; // mặc định 100
+  theme?: 'xmas' | 'none'; // xmas = tone trắng đỏ hồng, tuyết rơi, dây đèn, viền kẹo gậy, sticker Noel. Bỏ trống: tự dùng xmas tới hết 25/12/2026 (Sếp duyệt 01/12/2026)
 };
 
 const INK = '#111111';
@@ -43,7 +44,13 @@ const BG: Record<string, [string, string]> = {
   yellow: ['#ffd23a', '#ffe680'],
   violet: ['#9b5cff', '#c3a0ff'],
   orange: ['#ff7a3a', '#ffa66e'],
+  xred: ['#c4122f', '#ee3b55'],
+  xpink: ['#ff7eaa', '#ffc2d6'],
+  xwhite: ['#ffd9e6', '#fff7fa'],
 };
+const XGOLD = '#ff9ec7'; // điểm nhấn hồng (tone trắng đỏ hồng)
+const ThemeCtx = createContext<'xmas' | undefined>(undefined);
+const useTheme = () => useContext(ThemeCtx);
 const ACCENT = ['#ffe600', '#00e5ff', '#ff3d81', '#7CFF4D', '#ffffff'];
 
 const TCtx = createContext(0);
@@ -86,6 +93,12 @@ const SceneBox: React.FC<{s: number; e: number; soft?: boolean; children: React.
 
 const Halftone: React.FC<{c1: string; c2: string}> = ({c1, c2}) => {
   const t = useT();
+  const th = useTheme();
+  if (th === 'xmas') return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, ${c2} 0%, ${c1} 75%)`}}>
+      <div style={{position: 'absolute', inset: -80, backgroundImage: 'radial-gradient(rgba(255,255,255,0.22) 4px, transparent 5px)', backgroundSize: '64px 64px', transform: `translateY(${(t * 18) % 64}px)`}} />
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{background: `linear-gradient(160deg, ${c1} 0%, ${c2} 100%)`}}>
       <div style={{position: 'absolute', inset: -80, backgroundImage: 'radial-gradient(rgba(255,255,255,0.35) 6px, transparent 7px)', backgroundSize: '56px 56px', transform: `translate(${(t * 24) % 56}px, ${(t * 24) % 56}px)`}} />
@@ -167,11 +180,12 @@ const Pill: React.FC<{y: number; t0: number; n: number; text: string; color: str
 
 const Note: React.FC<{y: number; t0: number; text: string; flat?: boolean}> = ({y, t0, text, flat}) => {
   const t = useT();
+  const th = useTheme();
   const p = pop(t, t0);
   if (p <= 0) return null;
   return (
     <div style={{position: 'absolute', left: 130, width: 720, top: y, transform: `scale(${p}) rotate(${flat ? 0 : 2}deg)`}}>
-      <div style={{background: '#ffe600', border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `8px 9px 0 ${INK}`, padding: '14px 24px', fontFamily: 'Baloo2', fontWeight: 800, fontSize: 44, lineHeight: 1.1, color: INK, textAlign: 'center'}}>{text}</div>
+      <div style={{background: th === 'xmas' ? '#ffc2d6' : '#ffe600', border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `8px 9px 0 ${INK}`, padding: '14px 24px', fontFamily: 'Baloo2', fontWeight: 800, fontSize: 44, lineHeight: 1.1, color: INK, textAlign: 'center'}}>{text}</div>
     </div>
   );
 };
@@ -203,6 +217,45 @@ const Sticker: React.FC<MemeSticker & {t0: number}> = ({type, x, y, size = 200, 
     inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}><path d="M100 10 Q108 92 190 100 Q108 108 100 190 Q92 108 10 100 Q92 92 100 10Z" fill="#00e5ff" {...outl} /></svg>);
   } else if (type === 'arrow') {
     inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}><path d="M30 60 Q110 20 150 110" stroke={INK} strokeWidth={30} fill="none" strokeLinecap="round" /><path d="M30 60 Q110 20 150 110" stroke="#ffe600" strokeWidth={14} fill="none" strokeLinecap="round" /><path d="M110 100 L152 128 L170 80" stroke={INK} strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M110 100 L152 128 L170 80" stroke="#ffe600" strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>);
+  } else if (type === 'santa') {
+    inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}>
+      <path d="M44 86 Q70 8 150 30 Q176 44 172 74 L158 70 Q150 50 128 50 Q150 70 156 86Z" fill="#e0203f" {...outl} />
+      <circle cx={170} cy={78} r={15} fill="#fff" {...outl} />
+      <circle cx={100} cy={104} r={44} fill="#ffd9c2" {...outl} />
+      <path d="M50 112 Q52 186 100 192 Q148 186 150 112 Q132 136 100 130 Q68 136 50 112Z" fill="#fff" {...outl} />
+      <path d="M78 134 Q90 124 100 132 Q110 124 122 134" fill="#fff" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      <rect x={38} y={76} width={124} height={30} rx={15} fill="#fff" {...outl} />
+      <circle cx={84} cy={112} r={5} fill={INK} /><circle cx={116} cy={112} r={5} fill={INK} />
+      <circle cx={70} cy={124} r={7} fill="#ff8fb0" /><circle cx={130} cy={124} r={7} fill="#ff8fb0" />
+      <circle cx={100} cy={124} r={8} fill="#ff7a8a" stroke={INK} strokeWidth={4} /></svg>);
+  } else if (type === 'snowman') {
+    inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}>
+      <circle cx={100} cy={142} r={54} fill="#fff" {...outl} />
+      <circle cx={100} cy={66} r={40} fill="#fff" {...outl} />
+      <path d="M62 96 Q100 116 138 96 L140 110 Q100 128 60 110Z" fill="#ff4d6d" {...outl} />
+      <path d="M118 104 L130 140 L112 138Z" fill="#ff4d6d" {...outl} />
+      <circle cx={86} cy={58} r={5} fill={INK} /><circle cx={114} cy={58} r={5} fill={INK} />
+      <path d="M100 68 L130 76 L100 78Z" fill="#ff9a3c" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M58 30 Q100 4 142 30 Q132 40 100 40 Q68 40 58 30Z" fill="#ff9ec7" {...outl} /><circle cx={100} cy={12} r={10} fill="#fff" {...outl} />
+      <circle cx={100} cy={136} r={6} fill={INK} /><circle cx={100} cy={160} r={6} fill={INK} /></svg>);
+  } else if (type === 'cane') {
+    const d = 'M118 186 L118 64 Q118 24 86 24 Q56 24 56 56';
+    inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}>
+      <path d={d} stroke={INK} strokeWidth={46} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#fff" strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#e0203f" strokeWidth={30} fill="none" strokeDasharray="14 16" /></svg>);
+  } else if (type === 'candy') {
+    inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}>
+      <path d="M46 100 L8 70 L14 130Z" fill="#ff9ec7" {...outl} /><path d="M154 100 L192 70 L186 130Z" fill="#ff9ec7" {...outl} />
+      <circle cx={100} cy={100} r={56} fill="#fff" {...outl} />
+      {[0, 1, 2, 3, 4, 5].map((k) => <path key={k} d="M100 100 Q118 70 100 46 Q128 60 126 86Z" fill="#e0203f" transform={`rotate(${k * 60} 100 100)`} />)}
+      <circle cx={100} cy={100} r={56} fill="none" {...outl} /></svg>);
+  } else if (type === 'gift') {
+    inner = (<svg viewBox="0 0 200 200" width="100%" height="100%" style={{overflow: 'visible'}}>
+      <rect x={34} y={84} width={132} height={100} rx={10} fill="#ff9ec7" {...outl} />
+      <rect x={24} y={62} width={152} height={34} rx={8} fill="#ffc2d6" {...outl} />
+      <rect x={88} y={62} width={24} height={122} fill="#e0203f" stroke={INK} strokeWidth={6} />
+      <path d="M100 62 Q60 20 52 46 Q50 66 100 62Z" fill="#e0203f" {...outl} /><path d="M100 62 Q140 20 148 46 Q150 66 100 62Z" fill="#e0203f" {...outl} /></svg>);
   } else if (type === 'tag') {
     inner = (<div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{background: INK, color: fill, fontFamily: 'Baloo2', fontWeight: 800, fontSize: size * 0.3, padding: '6px 22px', borderRadius: 14, whiteSpace: 'nowrap', border: '5px solid #fff'}}>{text}</div></div>);
@@ -213,6 +266,7 @@ const Sticker: React.FC<MemeSticker & {t0: number}> = ({type, x, y, size = 200, 
 // ---------- Caption karaoke ----------
 const Caption: React.FC<{caps: [number, number, string][]}> = ({caps}) => {
   const t = useT();
+  const hi = useTheme() === 'xmas' ? XGOLD : '#ffe600';
   const c = caps.find(([s, e]) => t >= s && t < e);
   if (!c) return null;
   const words = c[2].split(' ');
@@ -227,7 +281,7 @@ const Caption: React.FC<{caps: [number, number, string][]}> = ({caps}) => {
           const from = acc / total; acc += w.length; const to = acc / total;
           const on = prog >= from && prog <= to + 0.02;
           return (
-            <span key={i} style={{display: 'inline-block', marginRight: 14, color: on ? '#ffe600' : '#fff', WebkitTextStroke: `13px ${INK}`, paintOrder: 'stroke fill', transform: on ? 'scale(1.1) rotate(-2deg)' : 'none'}}>{w}</span>
+            <span key={i} style={{display: 'inline-block', marginRight: 14, color: on ? hi : '#fff', WebkitTextStroke: `13px ${INK}`, paintOrder: 'stroke fill', transform: on ? 'scale(1.1) rotate(-2deg)' : 'none'}}>{w}</span>
           );
         })}
       </div>
@@ -241,6 +295,14 @@ const AUTO: MemeSticker[][] = [
   [{type: 'star', x: 130, y: 1330, size: 130, rot: -12}, {type: 'heart', x: 940, y: 1330, size: 120, rot: 10}],
   [{type: 'sparkle', x: 110, y: 1000, size: 110, rot: 8}, {type: 'burst', x: 890, y: 1250, size: 200, rot: 12, text: 'NÈ!'}],
   [{type: 'heart', x: 180, y: 300, size: 130, rot: -10}, {type: 'arrow', x: 860, y: 1180, size: 200, rot: 20}],
+];
+
+// Sticker Giáng sinh tự thêm (tránh mặt, tránh cột nút TikTok bên phải)
+const XAUTO: MemeSticker[][] = [
+  [{type: 'santa', x: 170, y: 1530, size: 250, rot: -6}, {type: 'candy', x: 120, y: 330, size: 120, rot: -15}],
+  [{type: 'snowman', x: 165, y: 1640, size: 240, rot: -4}, {type: 'cane', x: 915, y: 250, size: 150, rot: 18}],
+  [{type: 'gift', x: 170, y: 1540, size: 210, rot: -8}, {type: 'candy', x: 120, y: 330, size: 120, rot: 12}],
+  [{type: 'santa', x: 165, y: 1640, size: 240, rot: -6}, {type: 'cane', x: 915, y: 250, size: 150, rot: 18}],
 ];
 
 const ReviewCard: React.FC<{r: NonNullable<MemeScene['review']>; t0: number}> = ({r, t0}) => {
@@ -290,18 +352,22 @@ const DayBadge: React.FC<{day: number; total: number}> = ({day, total}) => {
 };
 
 const SceneView: React.FC<{sc: MemeScene; idx: number}> = ({sc, idx}) => {
-  const [c1, c2] = BG[sc.bg || (['pink', 'lime', 'blue', 'yellow', 'violet', 'orange'] as const)[idx % 6]];
+  const th = useTheme();
+  const [c1, c2] = BG[th === 'xmas' ? (['xpink', 'xred', 'xpink', 'xwhite'] as const)[idx % 4] : sc.bg || (['pink', 'lime', 'blue', 'yellow', 'violet', 'orange'] as const)[idx % 6]];
   const t = useT();
   const media = sc.photos && sc.photos.length ? sc.photos[Math.min(sc.photos.length - 1, Math.max(0, Math.floor((t - sc.s) / ((sc.e - sc.s) / sc.photos.length))))] : sc.photo;
   const mode = sc.mode || (media ? 'full' : 'none');
   const flat = mode === 'bleed' || mode === 'frame';
   const zoom = 1.03 + 0.07 * clamp((t - sc.s) / (sc.e - sc.s));
-  const stickers = sc.stickers || AUTO[idx % AUTO.length];
+  const stickers = th === 'xmas' && !(sc.stickers && sc.stickers.length) ? XAUTO[idx % XAUTO.length] : sc.stickers || AUTO[idx % AUTO.length];
   const ty = sc.titleY ?? (mode === 'none' ? 640 : 430);
   const ts = sc.titleSize ?? 88;
   return (
     <SceneBox s={sc.s} e={sc.e} soft={flat}>
       <Halftone c1={c1} c2={c2} />
+      {mode === 'frame' && th === 'xmas' && (sc.photos?.length || sc.photo) && (
+        <div style={{position: 'absolute', left: 94, top: 178, width: 892, height: 1564, borderRadius: 68, background: 'repeating-linear-gradient(45deg, #d6202f 0 30px, #ffffff 30px 60px)', boxShadow: '0 24px 60px rgba(0,0,0,0.35)'}} />
+      )}
       {mode === 'frame' && (sc.photos?.length || sc.photo) && (
         <div style={{position: 'absolute', left: 108, top: 192, width: 864, height: 1536, borderRadius: 56, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.28)'}}>
           <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: 'scale(0.8)', transformOrigin: '0 0'}}>
@@ -309,7 +375,7 @@ const SceneView: React.FC<{sc: MemeScene; idx: number}> = ({sc, idx}) => {
           </div>
           <div style={{position: 'absolute', left: 0, top: 0, width: 864, height: 560, background: 'linear-gradient(to bottom, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 100%)'}} />
           <div style={{position: 'absolute', left: 0, top: 1000, width: 864, height: 536, background: 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%)'}} />
-          <div style={{position: 'absolute', inset: 0, borderRadius: 56, border: '8px solid rgba(255,255,255,0.92)'}} />
+          {th !== 'xmas' && <div style={{position: 'absolute', inset: 0, borderRadius: 56, border: '8px solid rgba(255,255,255,0.92)'}} />}
         </div>
       )}
       {mode === 'bleed' && (sc.photos?.length || sc.photo) && (
@@ -334,8 +400,8 @@ const SceneView: React.FC<{sc: MemeScene; idx: number}> = ({sc, idx}) => {
           </div>
         </div>
       )}
-      {sc.title && <BigText y={ty} t0={sc.s + 0.1} lines={sc.title} size={ts} color={idx % 3 === 1 ? '#ffe600' : '#fff'} rot={idx % 2 ? 2 : -2} flat={flat} />}
-      {sc.list && sc.list.map((it, i) => <Pill key={i} y={Math.min(sc.listY ?? 960, 1040 - (sc.list!.length - 1) * 150) + i * 150} t0={sc.listAt?.[i] ?? sc.s + 0.5 + i * 0.5} n={i + 1} text={it} color={ACCENT[i % 4]} flat={flat} />)}
+      {sc.title && <BigText y={ty} t0={sc.s + 0.1} lines={sc.title} size={ts} color={th === 'xmas' ? (idx % 2 ? XGOLD : '#fff') : idx % 3 === 1 ? '#ffe600' : '#fff'} rot={idx % 2 ? 2 : -2} flat={flat} />}
+      {sc.list && sc.list.map((it, i) => <Pill key={i} y={Math.min(sc.listY ?? 960, 1040 - (sc.list!.length - 1) * 150) + i * 150} t0={sc.listAt?.[i] ?? sc.s + 0.5 + i * 0.5} n={i + 1} text={it} color={th === 'xmas' ? ['#ff4d6d', '#ffc2d6', '#ffffff'][i % 3] : ACCENT[i % 4]} flat={flat} />)}
       {sc.review && <ReviewCard r={sc.review} t0={sc.s + 0.3} />}
       {sc.qa && <QA q={sc.qa} t0={sc.s + 0.3} />}
       {sc.note && <Note y={1050} t0={sc.s + 0.7} text={sc.note} flat={flat} />}
@@ -344,19 +410,65 @@ const SceneView: React.FC<{sc: MemeScene; idx: number}> = ({sc, idx}) => {
   );
 };
 
+// ---------- Giáng sinh: tuyết rơi + dây đèn ----------
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const Snow: React.FC = () => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {Array.from({length: 60}).map((_, i) => {
+        const sz = 6 + rnd(i) * 12, sp = 60 + rnd(i + 99) * 90;
+        const y = ((rnd(i + 7) * 2000 + t * sp) % 2000) - 40;
+        const x = rnd(i + 3) * 1080 + Math.sin(t * (0.6 + rnd(i + 5)) + i) * 26;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, width: sz, height: sz, borderRadius: '50%', background: '#fff', opacity: 0.55 + rnd(i + 11) * 0.4, boxShadow: '0 0 5px rgba(214,32,80,0.45)'}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+const Garland: React.FC = () => {
+  const t = useT();
+  const cols = ['#ff2e4d', '#ff9ec7', '#ffffff', '#ff5c8a'];
+  const pts = Array.from({length: 13}).map((_, i) => {
+    const x = 20 + i * 86; const u = ((x - 20) % 360) / 360; const y = 120 + Math.sin(u * Math.PI) * 50;
+    return {x, y};
+  });
+  return (
+    <svg width={1080} height={260} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <path d={'M-20 120 ' + [0, 1, 2].map((k) => `Q ${200 + k * 360} 220 ${380 + k * 360} 120`).join(' ')} stroke="#7a0f22" strokeWidth={6} fill="none" />
+      {pts.map((p, i) => {
+        const on = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + i * 1.3));
+        const c = cols[i % 4];
+        return (
+          <g key={i} transform={`translate(${p.x} ${p.y + 4}) rotate(${(i % 2 ? 8 : -8)})`}>
+            <rect x={-7} y={-6} width={14} height={10} rx={2} fill="#2d2d2d" />
+            <ellipse cx={0} cy={16} rx={12} ry={17} fill={c} opacity={on} />
+            <ellipse cx={0} cy={16} rx={26} ry={30} fill={c} opacity={on * 0.25} />
+            <ellipse cx={-4} cy={10} rx={3} ry={5} fill="#fff" opacity={0.7} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
 export const MemeVideo: React.FC<{spec: MemeSpec}> = ({spec}) => {
   useFonts();
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
+  const xmas = spec.theme === 'xmas' || (spec.theme == null && Date.now() < Date.parse('2026-12-26T00:00:00+07:00'));
   return (
     <TCtx.Provider value={t}>
-      <AbsoluteFill style={{background: BG.pink[0]}}>
+    <ThemeCtx.Provider value={xmas ? 'xmas' : undefined}>
+      <AbsoluteFill style={{background: xmas ? BG.xred[0] : BG.pink[0]}}>
         {spec.voice && <Audio src={staticFile(spec.voice)} />}
         {spec.scenes.map((sc, i) => <SceneView key={i} sc={sc} idx={i} />)}
         {spec.day != null && <DayBadge day={spec.day} total={spec.total ?? 100} />}
+        {xmas && <Snow />}
+        {xmas && <Garland />}
         <Caption caps={spec.caps} />
       </AbsoluteFill>
+    </ThemeCtx.Provider>
     </TCtx.Provider>
   );
 };
