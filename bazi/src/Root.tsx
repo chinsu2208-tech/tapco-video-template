@@ -57,6 +57,7 @@ import {BaziR58, R58_TOTAL} from './BaziR58';
 import {BaziR59, R59_TOTAL} from './BaziR59';
 import {BaziR60, R60_TOTAL} from './BaziR60';
 import {BaziR61, R61_TOTAL} from './BaziR61';
+import {BaziR62, R62_TOTAL} from './BaziR62';
 
 export const Root: React.FC = () => (
   <>
@@ -229,5 +230,8 @@ export const Root: React.FC = () => (
     <Composition id="BaziR61" component={BaziR61} width={1080} height={1920} fps={30} durationInFrames={R61_TOTAL} />
     <Composition id="BaziR61-15" component={BaziR61} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R61_TOTAL / 2)} />
     <Composition id="BaziR61-guide" component={BaziR61} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R61_TOTAL / 2)} defaultProps={{guide: true}} />
+    <Composition id="BaziR62" component={BaziR62} width={1080} height={1920} fps={30} durationInFrames={R62_TOTAL} />
+    <Composition id="BaziR62-15" component={BaziR62} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R62_TOTAL / 2)} />
+    <Composition id="BaziR62-guide" component={BaziR62} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R62_TOTAL / 2)} defaultProps={{guide: true}} />
   </>
 );
