@@ -54,6 +54,9 @@ import {BaziR55, R55_TOTAL} from './BaziR55';
 import {BaziR56, R56_TOTAL} from './BaziR56';
 import {BaziR57, R57_TOTAL} from './BaziR57';
 import {BaziR58, R58_TOTAL} from './BaziR58';
+import {BaziR59, R59_TOTAL} from './BaziR59';
+import {BaziR60, R60_TOTAL} from './BaziR60';
+import {BaziR61, R61_TOTAL} from './BaziR61';
 
 export const Root: React.FC = () => (
   <>
@@ -217,5 +220,14 @@ export const Root: React.FC = () => (
     <Composition id="BaziR58" component={BaziR58} width={1080} height={1920} fps={30} durationInFrames={R58_TOTAL} />
     <Composition id="BaziR58-15" component={BaziR58} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R58_TOTAL / 2)} />
     <Composition id="BaziR58-guide" component={BaziR58} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R58_TOTAL / 2)} defaultProps={{guide: true}} />
+    <Composition id="BaziR59" component={BaziR59} width={1080} height={1920} fps={30} durationInFrames={R59_TOTAL} />
+    <Composition id="BaziR59-15" component={BaziR59} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R59_TOTAL / 2)} />
+    <Composition id="BaziR59-guide" component={BaziR59} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R59_TOTAL / 2)} defaultProps={{guide: true}} />
+    <Composition id="BaziR60" component={BaziR60} width={1080} height={1920} fps={30} durationInFrames={R60_TOTAL} />
+    <Composition id="BaziR60-15" component={BaziR60} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R60_TOTAL / 2)} />
+    <Composition id="BaziR60-guide" component={BaziR60} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R60_TOTAL / 2)} defaultProps={{guide: true}} />
+    <Composition id="BaziR61" component={BaziR61} width={1080} height={1920} fps={30} durationInFrames={R61_TOTAL} />
+    <Composition id="BaziR61-15" component={BaziR61} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R61_TOTAL / 2)} />
+    <Composition id="BaziR61-guide" component={BaziR61} width={1080} height={1920} fps={15} durationInFrames={Math.ceil(R61_TOTAL / 2)} defaultProps={{guide: true}} />
   </>
 );
