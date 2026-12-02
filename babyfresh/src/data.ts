@@ -29,6 +29,9 @@ import CM90 from './specs/CM90';
 import CM91 from './specs/CM91';
 import CM92 from './specs/CM92';
 import CM93 from './specs/CM93';
+import CM111 from './specs/CM111';
+import CM112 from './specs/CM112';
+import CM113 from './specs/CM113';
 
 // Thêm spec mới: tạo src/specs/CMxx.ts rồi import + thêm vào mảng dưới.
-export const VIDEOS: VideoData[] = [CM34, CM35, CM36, CM37, CM38, CM39, CM45, CM46, CM47, CM55, CM56, CM57, CM58, CM59, CM60, CM61, CM80, CM81, CM82, CM83, CM84, CM85, CM86, CM87, CM88, CM89, CM90, CM91, CM92, CM93];
+export const VIDEOS: VideoData[] = [CM34, CM35, CM36, CM37, CM38, CM39, CM45, CM46, CM47, CM55, CM56, CM57, CM58, CM59, CM60, CM61, CM80, CM81, CM82, CM83, CM84, CM85, CM86, CM87, CM88, CM89, CM90, CM91, CM92, CM93, CM111, CM112, CM113];
