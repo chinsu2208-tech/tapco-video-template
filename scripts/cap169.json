@@ -1,0 +1,140 @@
+{
+ "phrases": [
+  {
+   "s": 0.05,
+   "e": 1.53,
+   "text": "Sáng thứ Hai cuống áo đồng"
+  },
+  {
+   "s": 1.53,
+   "e": 1.53,
+   "text": "phục,"
+  },
+  {
+   "s": 1.53,
+   "e": 2.7,
+   "text": "lỗi không phải tại bạn đâu,"
+  },
+  {
+   "s": 2.7,
+   "e": 4.09,
+   "text": "mà tại bạn làm sai giờ."
+  },
+  {
+   "s": 4.09,
+   "e": 5.39,
+   "text": "Mình hay để tới sáng đi"
+  },
+  {
+   "s": 5.39,
+   "e": 6.42,
+   "text": "học mới lôi áo ra ngắm"
+  },
+  {
+   "s": 6.42,
+   "e": 7.26,
+   "text": "nghía rồi hốt hoảng."
+  },
+  {
+   "s": 7.26,
+   "e": 8.16,
+   "text": "Giờ đổi nhé."
+  },
+  {
+   "s": 8.16,
+   "e": 9.03,
+   "text": "Cuối tuần dọn tủ,"
+  },
+  {
+   "s": 9.03,
+   "e": 10.02,
+   "text": "lấy áo đồng phục ra,"
+  },
+  {
+   "s": 10.3,
+   "e": 10.97,
+   "text": "treo sẵn một chỗ,"
+  },
+  {
+   "s": 11.25,
+   "e": 12.17,
+   "text": "rồi xịt nhẹ một lớp Baby"
+  },
+  {
+   "s": 12.17,
+   "e": 13.03,
+   "text": "hoặc Baby Chuchu lên áo."
+  },
+  {
+   "s": 13.03,
+   "e": 14.88,
+   "text": "Chỉ mất chừng một phút thôi,"
+  },
+  {
+   "s": 14.88,
+   "e": 15.81,
+   "text": "mà áo thơm tho,"
+  },
+  {
+   "s": 15.81,
+   "e": 16.77,
+   "text": "nhìn là thấy tự tin đi"
+  },
+  {
+   "s": 16.77,
+   "e": 17.44,
+   "text": "gặp bạn thân,"
+  },
+  {
+   "s": 17.69,
+   "e": 18.05,
+   "text": "bạn cùng bàn,"
+  },
+  {
+   "s": 18.05,
+   "e": 19.26,
+   "text": "cả lớp trưởng khó tính."
+  },
+  {
+   "s": 19.26,
+   "e": 20.7,
+   "text": "Sáng thứ Hai mở tủ ra,"
+  },
+  {
+   "s": 20.7,
+   "e": 21.67,
+   "text": "áo đã sẵn sàng,"
+  },
+  {
+   "s": 21.67,
+   "e": 22.77,
+   "text": "chỉ việc mặc rồi đi."
+  },
+  {
+   "s": 22.77,
+   "e": 23.69,
+   "text": "Hết cuống luôn,"
+  },
+  {
+   "s": 23.69,
+   "e": 23.69,
+   "text": "nghe chưa."
+  },
+  {
+   "s": 23.94,
+   "e": 25.52,
+   "text": "Nên lỗi đâu phải tại bạn,"
+  },
+  {
+   "s": 25.84,
+   "e": 26.61,
+   "text": "chỉ tại giờ làm thôi."
+  },
+  {
+   "s": 26.96,
+   "e": 28.02,
+   "text": "Nghía giỏ hàng bên dưới nha."
+  }
+ ],
+ "method": "silencedetect"
+}
