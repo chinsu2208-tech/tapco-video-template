@@ -22,6 +22,10 @@ import BM106 from './specs/BM106';
 import BM107 from './specs/BM107';
 import BM108 from './specs/BM108';
 import BM109 from './specs/BM109';
+import BM443 from './specs/BM443';
+import BM444 from './specs/BM444';
+import BM445 from './specs/BM445';
+import BM446 from './specs/BM446';
 
 // Thêm spec mới: tạo src/specs/<ID>.ts rồi import + thêm vào mảng dưới.
-export const VIDEOS: VideoData[] = [MistLineupDemo, MistNightDemo, MistAngelDemo, BM62, BM63, BM64, BM65, BM94, BM95, BM96, BM97, BM98, BM99, BM100, BM101, BM102, BM103, BM104, BM105, BM106, BM107, BM108, BM109];
+export const VIDEOS: VideoData[] = [MistLineupDemo, MistNightDemo, MistAngelDemo, BM62, BM63, BM64, BM65, BM94, BM95, BM96, BM97, BM98, BM99, BM100, BM101, BM102, BM103, BM104, BM105, BM106, BM107, BM108, BM109, BM443, BM444, BM445, BM446];
