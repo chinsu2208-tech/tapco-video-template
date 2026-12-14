@@ -26,4 +26,4 @@ Spec thêm `day` (tập thứ mấy), `total` (mặc định 100). Scene thêm `
 Dự án Remotion riêng (cài `npm i` trong `bazi/`). Video bát tự/lưu niên, font thư pháp, màu Ngũ hành, có thẻ comment thật. Mẫu: `Bazi1992` (Sinh 1992, nửa cuối 2026). Xem `bazi/README.md`.
 
 ## Template "Y2K DEAL" (kênh phụ săn deal, thư mục `y2kdeal/`)
-Dự án Remotion riêng (`npm i` trong `y2kdeal/`). Style Y2K / ảnh film CCD cho video săn deal giảm giá. Composition mẫu `DEAL1-SanDeal`. Xem `y2kdeal/README.md`.
+Dự án Remotion riêng (`npm i` trong `y2kdeal/`). Style Y2K / ảnh film CCD cho video săn deal giảm giá. Composition mẫu `DEAL1-SanDeal`. Có thêm `VD06-MemeY2K` (meme tapyclassy style Y2K, cùng kiểu spec với MemeVideo). Xem `y2kdeal/README.md`.

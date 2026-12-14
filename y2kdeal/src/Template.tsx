@@ -36,15 +36,15 @@ export const totalFrames = (scenes: Scene[], fps: number) => scenes.reduce((a, s
 /* ---------- Font: Unbounded (tiêu đề), Be Vietnam Pro (chữ), VT323 (date stamp CCD) ---------- */
 const LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
 const VIET = "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB";
-const HEAD = "'Unbounded', sans-serif";
-const BODY = "'Be Vietnam Pro', sans-serif";
-const MONO = "'VT323', monospace";
+export const HEAD = "'Unbounded', sans-serif";
+export const BODY = "'Be Vietnam Pro', sans-serif";
+export const MONO = "'VT323', monospace";
 const FONT_FILES: [string, string, string][] = [
   ["Unbounded", "700", "unbounded"], ["Unbounded", "800", "unbounded"], ["Unbounded", "900", "unbounded"],
   ["Be Vietnam Pro", "500", "be-vietnam-pro"], ["Be Vietnam Pro", "700", "be-vietnam-pro"],
   ["VT323", "400", "vt323"],
 ];
-const useFonts = () => {
+export const useFonts = () => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     const jobs: Promise<unknown>[] = [];
@@ -63,7 +63,7 @@ const pop = (frame: number, fps: number, delay = 0) =>
 const fade = (frame: number, delay = 0) => interpolate(frame, [delay, delay + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
 /* ---------- Hiệu ứng máy ảnh CCD (luôn bật, rất nhẹ, không nháy) ---------- */
-const CcdOverlay = ({ stamp }: { stamp: string }) => {
+export const CcdOverlay = ({ stamp }: { stamp: string }) => {
   const frame = useCurrentFrame();
   const leak = 0.16 + 0.05 * Math.sin(frame / 40);
   const bracket: React.CSSProperties = { position: "absolute", width: 44, height: 44, borderColor: "rgba(255,255,255,0.9)", borderStyle: "solid", borderWidth: 0 };
@@ -92,7 +92,7 @@ const CcdOverlay = ({ stamp }: { stamp: string }) => {
 };
 
 /* ---------- Ảnh/clip nền: filter kiểu CCD + zoom nhẹ ---------- */
-const CCD_FILTER = "saturate(1.18) contrast(1.06) brightness(1.04) sepia(0.1) hue-rotate(-4deg)";
+export const CCD_FILTER = "saturate(1.18) contrast(1.06) brightness(1.04) sepia(0.1) hue-rotate(-4deg)";
 const Media = ({ scene, dur, blur }: { scene: Scene; dur: number; blur?: number }) => {
   const frame = useCurrentFrame();
   const z0 = scene.focus?.zoom ?? 1;
@@ -107,13 +107,13 @@ const Media = ({ scene, dur, blur }: { scene: Scene; dur: number; blur?: number 
 };
 
 /* ---------- Thành phần nhỏ ---------- */
-const Sparkle = ({ x, y, s = 40, c = "#fff" }: { x: number; y: number; s?: number; c?: string }) => (
+export const Sparkle = ({ x, y, s = 40, c = "#fff" }: { x: number; y: number; s?: number; c?: string }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" style={{ position: "absolute", left: x, top: y }}>
     <path d="M12 0 C12.6 7 17 11.4 24 12 C17 12.6 12.6 17 12 24 C11.4 17 7 12.6 0 12 C7 11.4 11.4 7 12 0Z" fill={c} />
   </svg>
 );
 
-const Starburst = ({ text, cx, cy, size = 250 }: { text: string; cx: number; cy: number; size?: number }) => {
+export const Starburst = ({ text, cx, cy, size = 250 }: { text: string; cx: number; cy: number; size?: number }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const pts: string[] = [];
   const n = 18;
@@ -132,7 +132,7 @@ const Starburst = ({ text, cx, cy, size = 250 }: { text: string; cx: number; cy:
   );
 };
 
-const ChromePill = ({ text, top, size = 40 }: { text: string; top: number; size?: number }) => (
+export const ChromePill = ({ text, top, size = 40 }: { text: string; top: number; size?: number }) => (
   <div style={{ position: "absolute", left: SAFE.x1, width: SAFE.x2 - SAFE.x1, top, display: "flex", justifyContent: "center" }}>
     <div style={{ background: CHROME, border: "4px solid #fff", borderRadius: 60, padding: "10px 34px", fontFamily: BODY, fontWeight: 700, fontSize: size, color: NAVY, boxShadow: "0 6px 0 rgba(27,20,64,.8)", textAlign: "center" }}>{text}</div>
   </div>
