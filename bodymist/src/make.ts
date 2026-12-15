@@ -40,9 +40,12 @@ export const makeCaps = (script: string, dur: number, lead = 0.15) => {
   return parts.map((p) => { const d = ((p.length + 4) / total) * span; const c = {s: t, e: t + d, t: p.replace(/[,.]$/, '')}; t += d; return c; });
 };
 
-// script là chuỗi = chia phụ đề theo cả voice; là mảng (1 câu / cảnh) = phụ đề khớp từng cảnh (hợp bản demo không voice).
-export const v = (id: string, theme: ThemeKey, audio: string | undefined, dur: number, script: string | string[], scenes: Scene[], brand?: string): VideoData => ({
+export type Cap = {s: number; e: number; t: string};
+// script là chuỗi = chia phụ đề theo cả voice (ước lượng theo ký tự); mảng chuỗi (1 câu / cảnh) = phụ đề khớp từng cảnh (bản demo không voice);
+// mảng {s,e,t} = phụ đề đã căn theo mốc từng từ của voice (faster-whisper) — nên dùng khi có mp3 thật.
+export const v = (id: string, theme: ThemeKey, audio: string | undefined, dur: number, script: string | string[] | Cap[], scenes: Scene[], brand?: string): VideoData => ({
   id, theme, audio, dur, scenes, brand,
   caps: typeof script === 'string' ? makeCaps(script, dur)
-    : scenes.flatMap((sc, i) => (script[i] ? makeCaps(script[i], sc.e - sc.s, 0.1).map((c) => ({...c, s: c.s + sc.s, e: c.e + sc.s})) : [])),
+    : typeof script[0] === 'object' ? (script as Cap[])
+    : scenes.flatMap((sc, i) => ((script as string[])[i] ? makeCaps((script as string[])[i], sc.e - sc.s, 0.1).map((c) => ({...c, s: c.s + sc.s, e: c.e + sc.s})) : [])),
 });

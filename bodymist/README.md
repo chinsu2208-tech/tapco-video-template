@@ -83,9 +83,24 @@ Tham số script của `v()`:
 ## Dựng
 ```
 npm install
-B=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+# DÙNG chrome-headless-shell (Remotion thiết kế cho bản này). Bản chrome đầy đủ chromium-1243 thỉnh thoảng
+# chụp hỏng 1 khung (chữ lặp thành dải, mất ảnh) → video "giật chữ" (lỗi ca 14/12, BM443–446). Headless shell còn nhanh gấp đôi.
+B=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 npx remotion still src/index.ts MistNightDemo out/a.png --frame=150 --browser-executable=$B
 npx remotion render src/index.ts MistNightDemo out/raw.mp4 --concurrency=2 --browser-executable=$B
 ffmpeg -i out/raw.mp4 -c:v libx264 -preset veryfast -crf 22 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out/MistNightDemo.mp4
 ```
 Thêm spec mới: tạo `src/specs/<ID>.ts`, import vào `src/data.ts`.
+
+**Kiểm tra sau render (bắt buộc):** dò khung hỏng — 1 khung khác hẳn 2 khung kề nhau trong khi 2 khung kề giống nhau:
+```
+python3 - out/BDM30_BM<số>.mp4 <<'PY'
+import sys,subprocess,numpy as np
+r=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-vf','scale=270:480','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout
+a=np.frombuffer(r,np.uint8).reshape(-1,480,270).astype(float); d=np.abs(np.diff(a,axis=0)).mean(axis=(1,2))
+print([i for i in range(1,len(a)-1) if d[i-1]>8 and d[i]>8 and np.abs(a[i+1]-a[i-1]).mean()<d[i-1]/3])
+PY
+```
+Ra `[]` mới giao. Có khung hỏng thì render lại bằng headless shell.
+
+**Phụ đề khớp voice:** truyền mảng `{s, e, t}` cho `v()` thay vì chuỗi: căn chữ kịch bản cột F theo mốc từng từ của faster-whisper (word_timestamps), chia cụm ≤ 38 ký tự, gộp cụm < 16 ký tự hoặc < 0,9 s vào cụm kề (tối đa ~56 ký tự = 2 dòng) để phụ đề không nháy. Mẫu: `src/specs/BM443.ts`–`BM446.ts`.
