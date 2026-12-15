@@ -118,6 +118,16 @@ import T714 from './specs/T714';
 import T715 from './specs/T715';
 import T716 from './specs/T716';
 import T717 from './specs/T717';
+import T743 from './specs/T743';
+import T744 from './specs/T744';
+import T745 from './specs/T745';
+import T746 from './specs/T746';
+import T747 from './specs/T747';
+import T748 from './specs/T748';
+import T749 from './specs/T749';
+import T750 from './specs/T750';
+import T751 from './specs/T751';
+import T752 from './specs/T752';
 
 // Thêm spec mới: tạo src/specs/<ID>.ts rồi import + thêm vào mảng dưới.
-export const VIDEOS: VideoData[] = [ToneOverviewDemo, ToneAutumnDemo, ToneNamTest, ToneXmasDemo, T602, T592, T593, T594, T595, T596, T597, T598, T599, T600, T601, T618, T619, T620, T621, T622, T623, T624, T625, T626, T627, T608, T609, T610, T611, T612, T613, T614, T615, T616, T617, T587, T588, T589, T590, T591, T603, T604, T605, T606, T607, T577, T578, T579, T580, T581, T582, T583, T584, T585, T586, T643, T644, T645, T646, T647, T648, T649, T650, T651, T652, T633, T634, T635, T636, T637, T638, T639, T640, T641, T642, T668, T669, T670, T671, T672, T673, T674, T675, T676, T677, T718, T719, T720, T721, T722, T723, T724, T725, T726, T727, T708, T709, T710, T711, T712, T713, T714, T715, T716, T717];
+export const VIDEOS: VideoData[] = [ToneOverviewDemo, ToneAutumnDemo, ToneNamTest, ToneXmasDemo, T602, T592, T593, T594, T595, T596, T597, T598, T599, T600, T601, T618, T619, T620, T621, T622, T623, T624, T625, T626, T627, T608, T609, T610, T611, T612, T613, T614, T615, T616, T617, T587, T588, T589, T590, T591, T603, T604, T605, T606, T607, T577, T578, T579, T580, T581, T582, T583, T584, T585, T586, T643, T644, T645, T646, T647, T648, T649, T650, T651, T652, T633, T634, T635, T636, T637, T638, T639, T640, T641, T642, T668, T669, T670, T671, T672, T673, T674, T675, T676, T677, T718, T719, T720, T721, T722, T723, T724, T725, T726, T727, T708, T709, T710, T711, T712, T713, T714, T715, T716, T717, T743, T744, T745, T746, T747, T748, T749, T750, T751, T752];
