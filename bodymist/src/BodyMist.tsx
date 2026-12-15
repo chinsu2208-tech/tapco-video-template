@@ -26,7 +26,7 @@ const Background: React.FC<{alt?: boolean}> = ({alt}) => {
 };
 
 // ---------- chữ ----------
-const Title: React.FC<{text: string; y: number; size?: number; delay?: number; left?: number; width?: number; hi?: string; align?: 'center' | 'left'}> = ({text, y, size = 96, delay = 0, left = 90, width = 800, hi, align = 'center'}) => {
+const Title: React.FC<{text: string; y: number; size?: number; delay?: number; left?: number; width?: number; hi?: string; align?: 'center' | 'left'}> = ({text, y, size = 96, delay = 0, left = 130, width = 720, hi, align = 'center'}) => {
   const {T} = useTh(); const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const maxLen = Math.max(...text.split('\n').map((l) => l.length));
   size = Math.min(size, Math.floor((width - 20) / (maxLen * 0.5)));
@@ -83,13 +83,13 @@ const Hook: React.FC<{sc: Scene}> = ({sc}) => {
   return (
     <AbsoluteFill>
       <Background />
-      {sc.tag && <Chip x={110} y={260} text={sc.tag} alt rot={-3} size={34} />}
+      {sc.tag && <Chip x={130} y={260} text={sc.tag} alt rot={-3} size={34} />}
       <Title text={sc.title} y={sc.tag ? 350 : 290} size={108} hi={sc.hi} />
-      {sc.img ? <PhotoCard img={sc.img} x={160} y={700} w={660} h={780} rot={-2} delay={0.25} />
+      {sc.img ? <PhotoCard img={sc.img} x={170} y={640} w={640} h={600} rot={-2} delay={0.25} />
         : T.key === 'mix'
           ? SCENTS.map((k, i) => <Bottle key={k} th={k} x={140 + i * 150} y={760 + Math.abs(i - 2) * 50} s={1.55} rot={(i - 2) * 8} delay={0.25 + i * 0.1} />)
-          : <Bottle th={T.key} x={330} y={700} s={2.4} spray glow delay={0.25} />}
-      {sc.sub && <Chip x={130} y={1440} text={sc.sub} delay={0.8} rot={2} />}
+          : <Bottle th={T.key} x={390} y={640} s={2.0} spray glow delay={0.25} />}
+      {sc.sub && <Chip x={150} y={1090} text={sc.sub} delay={0.8} rot={2} />}
     </AbsoluteFill>
   );
 };
@@ -124,15 +124,15 @@ const ScentCard: React.FC<{sc: Scene}> = ({sc}) => {
   return (
     <AbsoluteFill>
       <Background />
-      {sc.n && <Chip x={100} y={250} text={`${sc.n}/5`} alt rot={-6} size={34} />}
-      <div style={{position: 'absolute', left: 90, width: 800, top: 330, textAlign: 'center'}}>
+      {sc.n && <Chip x={130} y={250} text={`${sc.n}/5`} alt rot={-6} size={34} />}
+      <div style={{position: 'absolute', left: 130, width: 720, top: 330, textAlign: 'center'}}>
         <ScentName name={T.name} />
       </div>
       <Title text={sc.title || T.vibe} y={505} size={70} hi={sc.hi} />
       {sc.img ? <PhotoCard img={sc.img} x={120} y={640} w={480} h={680} rot={-3} delay={0.2} />
-        : <Bottle th={T.key} x={150} y={630} s={2.2} spray glow delay={0.2} rot={-4} />}
-      {T.tags.map((tg, i) => <Chip key={tg} x={560 + (i % 2) * 20} y={760 + i * 150} text={tg} alt={i === 1} rot={i % 2 ? 4 : -3} delay={0.5 + i * 0.25} size={40} />)}
-      {sc.line && <SpeechCard text={sc.line} y={1340} delay={1} />}
+        : <Bottle th={T.key} x={170} y={620} s={2.0} spray glow delay={0.2} rot={-4} />}
+      {T.tags.map((tg, i) => <Chip key={tg} x={520 + (i % 2) * 20} y={740 + i * 140} text={tg} alt={i === 1} rot={i % 2 ? 4 : -3} delay={0.5 + i * 0.25} size={40} />)}
+      {sc.line && <SpeechCard text={sc.line} y={1100} delay={1} />}
     </AbsoluteFill>
   );
 };
@@ -148,7 +148,7 @@ const ScentName: React.FC<{name: string}> = ({name}) => {
 const SpeechCard: React.FC<{text: string; y: number; delay?: number}> = ({text, y, delay = 0}) => {
   const {T} = useTh(); const k = usePop(delay);
   return (
-    <div style={{position: 'absolute', left: 110, width: 760, top: y, display: 'flex', justifyContent: 'center', transform: `scale(${k})`}}>
+    <div style={{position: 'absolute', left: 130, width: 720, top: y, display: 'flex', justifyContent: 'center', transform: `scale(${k})`}}>
       <div style={{background: '#fff', border: `5px solid ${T.main}`, borderRadius: 34, padding: '14px 34px', fontFamily: HAND, fontSize: 46, color: T.dark ? '#3b2256' : T.ink, textAlign: 'center', lineHeight: 1.15, boxShadow: '0 10px 22px rgba(80,30,70,.18)'}}>{text}</div>
     </div>
   );
@@ -191,10 +191,10 @@ const Features: React.FC<{sc: Scene}> = ({sc}) => {
       {labels.map((lb, i) => {
         const a = pop(f, fps, 0.4 + i * 0.45); const Ic = icons[i];
         return (
-          <div key={i} style={{position: 'absolute', left: 110, top: 590 + i * 280, width: 760, height: 240, transform: `scale(${a})`, opacity: Math.min(1, a * 1.3)}}>
+          <div key={i} style={{position: 'absolute', left: 130, top: 560 + i * 220, width: 720, height: 190, transform: `scale(${a})`, opacity: Math.min(1, a * 1.3)}}>
             <div style={{position: 'absolute', inset: 0, background: T.dark ? 'rgba(255,255,255,.96)' : '#fff', borderRadius: 48, boxShadow: '0 14px 28px rgba(80,30,70,.16)', border: `6px solid ${T.light}`}} />
-            <div style={{position: 'absolute', left: 24, top: 20, width: 200, height: 200}}><Ic T={T} /></div>
-            <div style={{position: 'absolute', left: 250, right: 30, top: 0, bottom: 0, display: 'flex', alignItems: 'center', fontFamily: TITLE, fontWeight: 800, fontSize: 54, lineHeight: 1.08, color: T.dark ? '#3b2256' : T.ink}}>{lb}</div>
+            <div style={{position: 'absolute', left: 20, top: 5, width: 180, height: 180}}><Ic T={T} /></div>
+            <div style={{position: 'absolute', left: 220, right: 24, top: 0, bottom: 0, display: 'flex', alignItems: 'center', fontFamily: TITLE, fontWeight: 800, fontSize: 46, lineHeight: 1.08, color: T.dark ? '#3b2256' : T.ink}}>{lb}</div>
           </div>
         );
       })}
@@ -216,11 +216,11 @@ const Occasion: React.FC<{sc: Scene}> = ({sc}) => {
     <AbsoluteFill>
       <Background />
       <Title text={sc.title} y={280} size={96} hi={sc.hi} />
-      {sc.img ? <PhotoCard img={sc.img} x={230} y={540} w={520} h={720} rot={2} delay={0.2} />
-        : <Bottle th={T.key === 'mix' ? 'soft' : T.key} x={390} y={620} s={1.75} spray glow delay={0.2} />}
+      {sc.img ? <PhotoCard img={sc.img} x={250} y={520} w={480} h={640} rot={2} delay={0.2} />
+        : <Bottle th={T.key === 'mix' ? 'soft' : T.key} x={390} y={560} s={1.6} spray glow delay={0.2} />}
       {labels.slice(0, 4).map((lb, i) => {
         const a = pop(f, fps, 0.5 + i * 0.3);
-        const pos = [[110, 600], [600, 680], [110, 1000], [580, 1100]][i];
+        const pos = [[130, 540], [550, 620], [130, 900], [550, 980]][i];
         return (
           <div key={i} style={{position: 'absolute', left: pos[0], top: pos[1], width: 300, transform: `scale(${a}) rotate(${i % 2 ? 4 : -4}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <div style={{width: 130, height: 120}}>{OCC_ICON[i](T)}</div>
@@ -228,7 +228,7 @@ const Occasion: React.FC<{sc: Scene}> = ({sc}) => {
           </div>
         );
       })}
-      {sc.sub && <Chip x={150} y={1420} text={sc.sub} delay={1.6} rot={-2} alt />}
+      {sc.sub && <Chip x={150} y={1180} text={sc.sub} delay={1.6} rot={-2} alt />}
     </AbsoluteFill>
   );
 };
@@ -244,9 +244,9 @@ const Full: React.FC<{sc: Scene}> = ({sc}) => {
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(60,20,50,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(60,20,50,.55) 82%, rgba(60,20,50,.6) 100%)'}} />
       {/* ảnh thật: brand trên cùng, tiêu đề nửa dưới để không che mặt / chai trên tay */}
-      {(sc.img || sc.vid) && <BrandPill x={110} y={250} delay={0.3} />}
-      {sc.tag && <Chip x={110} y={(sc.ty ?? 1180) - 60} text={sc.tag} alt size={32} />}
-      <Title text={sc.title} y={(sc.ty ?? 1180) + (sc.tag ? 20 : 0)} size={100} hi={sc.hi} />
+      {(sc.img || sc.vid) && <BrandPill x={130} y={250} delay={0.3} />}
+      {sc.tag && <Chip x={130} y={(sc.ty ?? 1000) - 60} text={sc.tag} alt size={32} />}
+      <Title text={sc.title} y={(sc.ty ?? 1000) + (sc.tag ? 20 : 0)} size={100} hi={sc.hi} />
       {!sc.img && !sc.vid && T.key !== 'mix' && <Bottle th={T.key} x={110} y={1080} s={1} delay={0.4} spray />}
     </AbsoluteFill>
   );
@@ -258,15 +258,15 @@ const End: React.FC<{sc: Scene}> = ({sc}) => {
     <AbsoluteFill>
       <Background alt />
       {T.key === 'mix'
-        ? SCENTS.map((k, i) => <Bottle key={k} th={k} x={115 + i * 155} y={500 + Math.abs(i - 2) * 45} s={1.45} rot={(i - 2) * 8} delay={0.1 + i * 0.08} spray={i === 2} />)
+        ? SCENTS.map((k, i) => <Bottle key={k} th={k} x={115 + i * 155} y={440 + Math.abs(i - 2) * 45} s={1.45} rot={(i - 2) * 8} delay={0.1 + i * 0.08} spray={i === 2} />)
         : <>
-            <Bottle th={T.key} x={380} y={420} s={1.9} spray glow delay={0.1} />
-            {SCENTS.filter((k) => k !== T.key).map((k, i) => <Bottle key={k} th={k} x={[110, 230, 690, 800][i]} y={[700, 650, 650, 700][i]} s={0.9} delay={0.4 + i * 0.1} />)}
+            <Bottle th={T.key} x={380} y={270} s={1.7} spray glow delay={0.1} />
+            {SCENTS.filter((k) => k !== T.key).map((k, i) => <Bottle key={k} th={k} x={[130, 250, 670, 780][i]} y={[560, 510, 510, 560][i]} s={0.9} delay={0.4 + i * 0.1} />)}
           </>}
       <div style={{position: 'absolute', left: 680, top: 300, width: 200, height: 200}}><FxLimited T={T} /></div>
-      <Title text={sc.title} y={1090} size={96} delay={0.35} hi={sc.hi} />
-      <BrandPill x={0} y={1340} delay={0.5} center />
-      {sc.sub && <div style={{position: 'absolute', left: 90, width: 800, top: 1440, textAlign: 'center', fontFamily: HAND, fontSize: 34, color: T.dark ? T.ink : T.deep}}>{sc.sub}</div>}
+      <Title text={sc.title} y={900} size={96} delay={0.35} hi={sc.hi} />
+      <BrandPill x={0} y={1130} delay={0.5} center />
+      {sc.sub && <div style={{position: 'absolute', left: 130, width: 720, top: 1030, textAlign: 'center', fontFamily: HAND, fontSize: 34, color: T.dark ? T.ink : T.deep}}>{sc.sub}</div>}
     </AbsoluteFill>
   );
 };
@@ -277,15 +277,15 @@ const Caption: React.FC<{caps: VideoData['caps']}> = ({caps}) => {
   const c = caps.find((c) => t >= c.s && t < c.e);
   if (!c) return null;
   return (
-    <div style={{position: 'absolute', left: 110, width: 760, top: 1590, display: 'flex', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 130, width: 720, top: 1215, height: 160, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}>
       <div style={{background: 'rgba(255,255,255,.96)', borderLeft: `10px solid ${T.main}`, borderRadius: 22, padding: '12px 28px', fontFamily: TITLE, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: T.dark ? '#3b2256' : T.ink, textAlign: 'center', boxShadow: '0 6px 14px rgba(80,30,70,.15)'}}>{c.t}</div>
     </div>
   );
 };
 
-const SceneWrap: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
+const SceneWrap: React.FC<{dur: number; first?: boolean; children: React.ReactNode}> = ({dur, first, children}) => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, 7, dur - 5, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = first ? 1 : interpolate(f, [0, 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const z = interpolate(f, [0, dur], [1, 1.03]);
   return <AbsoluteFill style={{opacity: o, transform: `scale(${z})`}}>{children}</AbsoluteFill>;
 };
@@ -299,12 +299,12 @@ export const BodyMist: React.FC<{data: VideoData}> = ({data}) => {
   return (
     <AbsoluteFill style={{background: base.bg}}>
       {data.scenes.map((sc, i) => {
-        const from = Math.round(sc.s * fps); const dur = Math.round((sc.e - sc.s) * fps);
+        const from = Math.round(sc.s * fps); const dur = Math.round((sc.e - sc.s) * fps) + (i < data.scenes.length - 1 ? 10 : 0);
         const Comp = KINDS[sc.kind];
         const T = THEMES[(sc.scent ?? data.theme) as ThemeKey];
         return (
           <Sequence key={i} from={from} durationInFrames={dur}>
-            <Ctx.Provider value={{T, brand}}><SceneWrap dur={dur}><Comp sc={sc} /></SceneWrap></Ctx.Provider>
+            <Ctx.Provider value={{T, brand}}><SceneWrap dur={dur} first={i === 0}><Comp sc={sc} /></SceneWrap></Ctx.Provider>
           </Sequence>
         );
       })}
