@@ -75,6 +75,9 @@ import {tap314} from './memeSpecs/tap314';
 import {tap315} from './memeSpecs/tap315';
 import {tap312} from './memeSpecs/tap312';
 import {tap265} from './memeSpecs/tap265';
+import {tap253} from './memeSpecs/tap253';
+import {tap258} from './memeSpecs/tap258';
+import {tap259} from './memeSpecs/tap259';
 import {tap266} from './memeSpecs/tap266';
 import {tap309} from './memeSpecs/tap309';
 import {tap311} from './memeSpecs/tap311';
@@ -208,6 +211,9 @@ export const Root: React.FC = () => (
   <Composition id="MemeTap311" component={MemeVideo} durationInFrames={922} fps={30} width={1080} height={1920} defaultProps={{spec: tap311}} />
   <Composition id="MemeTap312" component={MemeVideo} durationInFrames={782} fps={30} width={1080} height={1920} defaultProps={{spec: tap312}} />
   <Composition id="MemeTap265" component={MemeVideo} durationInFrames={806} fps={30} width={1080} height={1920} defaultProps={{spec: tap265}} />
+  <Composition id="MemeTap253" component={MemeVideo} durationInFrames={858} fps={30} width={1080} height={1920} defaultProps={{spec: tap253}} />
+  <Composition id="MemeTap258" component={MemeVideo} durationInFrames={762} fps={30} width={1080} height={1920} defaultProps={{spec: tap258}} />
+  <Composition id="MemeTap259" component={MemeVideo} durationInFrames={867} fps={30} width={1080} height={1920} defaultProps={{spec: tap259}} />
   <Composition id="MemeTap266" component={MemeVideo} durationInFrames={920} fps={30} width={1080} height={1920} defaultProps={{spec: tap266}} />
   <Composition id="MemeTap309" component={MemeVideo} durationInFrames={801} fps={30} width={1080} height={1920} defaultProps={{spec: tap309}} />
   <Composition id="MemeTap315" component={MemeVideo} durationInFrames={909} fps={30} width={1080} height={1920} defaultProps={{spec: tap315}} />
