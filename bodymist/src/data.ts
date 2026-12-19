@@ -43,5 +43,11 @@ import CM440 from './specs/CM440';
 import CM432 from './specs/CM432';
 import CM430 from './specs/CM430';
 
+import CM429R291 from './specs/CM429R291';
+import CM430R292 from './specs/CM430R292';
+import CM431R293 from './specs/CM431R293';
+import CM432R294 from './specs/CM432R294';
+import CM419R295 from './specs/CM419R295';
+
 // Thêm spec mới: tạo src/specs/<ID>.ts rồi import + thêm vào mảng dưới.
-export const VIDEOS: VideoData[] = [CM424, CM423, CM422, CM421, CM420, MistLineupDemo, MistNightDemo, MistAngelDemo, BM62, BM63, BM64, BM65, BM94, BM95, BM96, BM97, BM98, BM99, BM100, BM101, BM102, BM103, BM104, BM105, BM106, BM107, BM108, BM109, BM443, BM444, BM445, BM446, CM442, CM441, CM440, CM432, CM430, CM429, CM428, CM427, CM426, CM425];
+export const VIDEOS: VideoData[] = [CM429R291, CM430R292, CM431R293, CM432R294, CM419R295, CM424, CM423, CM422, CM421, CM420, MistLineupDemo, MistNightDemo, MistAngelDemo, BM62, BM63, BM64, BM65, BM94, BM95, BM96, BM97, BM98, BM99, BM100, BM101, BM102, BM103, BM104, BM105, BM106, BM107, BM108, BM109, BM443, BM444, BM445, BM446, CM442, CM441, CM440, CM432, CM430, CM429, CM428, CM427, CM426, CM425];
