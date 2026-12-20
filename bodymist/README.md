@@ -29,6 +29,20 @@ Nguồn: Drive thư mục BDM30 (https://drive.google.com/drive/folders/12aI6q-U
 | `k4.mp4` | Angel | tối, quán trà sữa đèn dây lung linh, cầm chai cạnh ly trà sữa (hợp Noel/đi chơi tối) |
 | `k5.mp4` | Angel | yếm jean, trạm xe buýt trước cổng trường, đưa chai sát camera rồi xịt cổ tay |
 
+**Clip cặp đôi không có sản phẩm** (`public/bmv/c*.mp4`, từ Kho ảnh CLIP008–017, Brand = Chung; đã xem khung, không dính chai nào → dùng được cho MỌI mùi, hợp ý crush / đi date / đi chơi tối):
+
+| file | cảnh |
+|---|---|
+| `c008.mp4` | tối, trước quán cà phê đèn dây, nam khoác áo cho nữ |
+| `c010.mp4` | tối, cõng nhau đi trên phố |
+| `c011.mp4` | tối, khoác vai đi trên phố (quay lưng) |
+| `c013.mp4` | ban ngày, dắt nhau qua đường, xe chạy ngang |
+| `c014.mp4` | tối, ngồi bậc thềm tựa vai |
+| `c016.mp4` | chiều, ngồi ghế đá bên hồ |
+| `c017.mp4` | ban ngày, đập tay trên vỉa hè |
+
+Lưu ý: cảnh `end` có `sub` thì tiêu đề chỉ 1 dòng (2 dòng sẽ đè lên `sub`); tiêu đề `hook`/`full` mỗi dòng nên ≤ 13 ký tự để không rớt thành 3 dòng.
+
 ### Kho ảnh chung (`public/kho/`, không có sản phẩm → dùng được cho MỌI mùi)
 Lấy từ kho chung `assets/` (tab 'Kho ảnh', Brand = Chung, sản phẩm = khongsanpham), cảnh đời thường học sinh. Ưu tiên dùng ở cảnh `full` (`img`/`vid`) để video có người thật, không chỉ toàn chai. Cần thêm thì copy `assets/<ID>.*` vào đây (thiếu thì tải Drive, nén 720x1280 7s như mục clip Kling).
 

@@ -1,0 +1,35 @@
+import {v} from '../make';
+
+// BDM30 · CM-421 (sheet 'Kho y tuong' dòng 283). Voice: public/voice/b283.mp3. Phụ đề = lời kịch bản cột F, mốc theo faster-whisper + silencedetect (ca 21/12).
+export default v('BM421R283', 'angel', 'voice/b283.mp3', 29.8,
+  [
+    {"s": 0, "e": 1.86, "t": "Mẹ đón về sau buổi đi chơi Noel"},
+    {"s": 1.86, "e": 3.2, "t": "ngồi sát nhau trên xe"},
+    {"s": 3.2, "e": 4.9, "t": "hôm nay bạn muốn làm ai?"},
+    {"s": 4.9, "e": 7.3, "t": "Mẹo nhỏ nè: mỗi mùi có một tính cách"},
+    {"s": 7.3, "e": 9.55, "t": "nên cứ chọn mùi theo vai của ngày hôm đó"},
+    {"s": 9.55, "e": 10.8, "t": "Đi học thì nhẹ nhàng"},
+    {"s": 10.8, "e": 12.1, "t": "đi date thì ngọt ngào"},
+    {"s": 12.1, "e": 14.45, "t": "còn tối Noel muốn thành tiểu thư sang chảnh"},
+    {"s": 14.45, "e": 16.6, "t": "hơi điệu đà thì có Baby Angel"},
+    {"s": 16.6, "e": 18.22, "t": "Một chai xinh xíu bỏ túi thôi"},
+    {"s": 18.22, "e": 19.3, "t": "mà như thêm cả nhân vật chính"},
+    {"s": 19.3, "e": 20.52, "t": "vào buổi tối của bạn"},
+    {"s": 20.52, "e": 22.52, "t": "ngồi cạnh mẹ cũng thấy mình lung linh luôn"},
+    {"s": 22.52, "e": 23.72, "t": "Vậy nên trước khi xịt"},
+    {"s": 23.72, "e": 25.5, "t": "hãy hỏi mình hôm nay muốn làm ai"},
+    {"s": 25.5, "e": 27.28, "t": "Nếu câu trả lời là tiểu thư điệu đà"},
+    {"s": 27.28, "e": 29.2, "t": "thì nghía giỏ hàng bên dưới nha"},
+  ],
+  [
+    {"kind": "full", "s": 0, "title": "Ngồi sát mẹ\ntrên xe tối Noel", "hi": "tối Noel", "img": "bm/u-xe-buyt.jpg", "ty": 1075, "e": 3.1},
+    {"kind": "hook", "s": 3.1, "title": "Hôm nay bạn\nmuốn làm ai?", "hi": "làm ai?", "tag": "tối Noel", "e": 4.96},
+    {"kind": "lineup", "s": 4.96, "title": "Mỗi mùi một\ntính cách", "hi": "tính cách", "e": 7.36},
+    {"kind": "full", "s": 7.36, "title": "Chọn mùi theo\nvai hôm nay", "hi": "vai hôm nay", "img": "bm/u-selfie-rap.jpg", "e": 9.6},
+    {"kind": "occasion", "s": 9.6, "title": "Mỗi ngày\nmột vai khác", "hi": "một vai", "items": ["Đi date", "Tối Noel", "Đi chơi", "Đi học"], "e": 12.12},
+    {"kind": "scent", "s": 12.12, "title": "tiểu thư sang chảnh", "hi": "sang chảnh", "e": 16.6},
+    {"kind": "full", "s": 16.6, "title": "Chai xinh xíu\nbỏ túi mang đi", "hi": "bỏ túi", "img": "bm/u-ca-phe.jpg", "e": 20.5},
+    {"kind": "full", "s": 20.5, "title": "Nhân vật chính", "hi": "Nhân vật chính", "vid": "bmv/k4.mp4", "ty": 1095, "e": 22.55},
+    {"kind": "hook", "s": 22.55, "title": "Trước khi xịt\nhỏi mình nha", "hi": "hỏi mình", "tag": "mẹo nhỏ", "e": 25.55},
+    {"kind": "end", "s": 25.55, "title": "Tiểu thư điệu đà\nchọn Baby Angel", "hi": "Baby Angel", "e": 29.8},
+  ]);
