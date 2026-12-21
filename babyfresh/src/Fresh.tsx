@@ -109,7 +109,7 @@ const Chip: React.FC<{x: number; y: number; text: string; green?: boolean; rot?:
   );
 };
 
-const Title: React.FC<{text: string; y: number; size?: number; delay?: number; left?: number; width?: number; hi?: string}> = ({text, y, size = 92, delay = 0, left = 90, width = 800, hi}) => {
+const Title: React.FC<{text: string; y: number; size?: number; delay?: number; left?: number; width?: number; hi?: string}> = ({text, y, size = 92, delay = 0, left = 130, width = 720, hi}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const maxLen = Math.max(...text.split('\n').map((l) => l.length));
   size = Math.min(size, Math.floor((width - 20) / (maxLen * 0.5)));
@@ -228,10 +228,10 @@ const Full: React.FC<{sc: Scene}> = ({sc}) => {
           : <Img src={staticFile(sc.img!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(47,42,90,.45) 0%, rgba(47,42,90,0) 34%, rgba(47,42,90,0) 70%, rgba(47,42,90,.35) 100%)'}} />
-      {sc.tag && <Chip x={110} y={250} text={sc.tag} green size={32} rot={-2} />}
-      <Title text={sc.title} y={sc.tag ? 330 : 290} size={sc.n ? 92 : 100} hi={sc.hi} />
-      {sc.fx?.map((k, i) => <FxBadge key={i} k={k as FxKind} label={sc.fxl?.[i]} x={i % 2 ? 110 : 640} y={1050 - i * 40 + (i % 2) * 120} size={i ? 200 : 230} delay={0.35 + i * 0.25} />)}
-      {sc.brand && <Brand x={110} y={1420} delay={0.5} />}
+      {sc.brand && <Brand x={130} y={236} delay={0.5} />}
+      {sc.tag && <Chip x={130} y={sc.brand ? 330 : 250} text={sc.tag} green size={32} rot={-2} />}
+      <Title text={sc.title} y={(sc.brand ? 410 : sc.tag ? 330 : 290)} size={sc.n ? 92 : 100} hi={sc.hi} />
+      {sc.fx?.map((k, i) => <FxBadge key={i} k={k as FxKind} label={sc.fxl?.[i]} x={i % 2 ? 130 : 620} y={1000 - i * 40 + (i % 2) * 40} size={i ? 200 : 230} delay={0.35 + i * 0.25} />)}
     </AbsoluteFill>
   );
 };
@@ -240,14 +240,14 @@ const Full: React.FC<{sc: Scene}> = ({sc}) => {
 const Cover: React.FC<{sc: Scene}> = ({sc}) => (
   <AbsoluteFill>
     <Background />
-    <Brand x={110} y={250} />
-    {sc.tag && <Chip x={560} y={252} text={sc.tag} green rot={3} size={32} delay={0.15} />}
+    <Brand x={130} y={250} />
+    {sc.tag && <Chip x={520} y={252} text={sc.tag} green rot={3} size={32} delay={0.15} />}
     <Title text={sc.title} y={360} size={102} hi={sc.hi} />
     <PhotoCard img={sc.img!} x={95} y={600} w={790} h={900} rot={-1.5} delay={0.25} />
     <Leaf x={40} y={540} s={1.3} rot={-30} delay={0.45} />
     <Leaf x={800} y={1380} s={1.0} rot={120} delay={0.55} c="#6cc596" />
     <Shield x={800} y={540} s={1.0} delay={0.6} />
-    {sc.sub && <Chip x={130} y={1455} text={sc.sub} rot={-2} delay={0.8} size={36} />}
+    {sc.sub && <Chip x={130} y={1130} text={sc.sub} rot={-2} delay={0.8} size={36} />}
   </AbsoluteFill>
 );
 
@@ -267,13 +267,13 @@ const NumBadge: React.FC<{n: number; x: number; y: number}> = ({n, x, y}) => {
 const Tip: React.FC<{sc: Scene}> = ({sc}) => (
   <AbsoluteFill>
     <Background alt={sc.n === 2} />
-    <NumBadge n={sc.n!} x={90} y={290} />
-    <Title text={sc.title} y={300} size={88} left={290} width={590} hi={sc.hi} />
+    <NumBadge n={sc.n!} x={130} y={290} />
+    <Title text={sc.title} y={300} size={88} left={300} width={550} hi={sc.hi} />
     <PhotoCard img={sc.img!} x={95} y={540} w={790} h={950} rot={sc.n! % 2 ? 1.5 : -1.5} delay={0.2} />
     <Leaf x={sc.n! % 2 ? 800 : 30} y={480} s={1.1} rot={sc.n! % 2 ? 20 : -60} delay={0.35} />
     <Sparkle x={900} y={1000} s={1.2} c={P.purple} />
-    {sc.fx?.[0] && <FxBadge k={sc.fx[0] as FxKind} label={sc.fxl?.[0]} x={sc.n! % 2 ? 60 : 690} y={1150} size={200} delay={0.45} />}
-    {sc.note && <Chip x={sc.n! % 2 ? 300 : 120} y={1450} text={sc.note} green={sc.n === 2} delay={0.6} size={36} />}
+    {sc.fx?.[0] && <FxBadge k={sc.fx[0] as FxKind} label={sc.fxl?.[0]} x={sc.n! % 2 ? 130 : 650} y={590} size={200} delay={0.45} />}
+    {sc.note && <Chip x={130} y={1120} text={sc.note} green={sc.n === 2} delay={0.6} size={36} />}
   </AbsoluteFill>
 );
 
@@ -304,12 +304,12 @@ const Check: React.FC<{sc: Scene}> = ({sc}) => {
 const End: React.FC<{sc: Scene}> = ({sc}) => (
   <AbsoluteFill>
     <Background />
-    <PhotoCard img={sc.img!} x={240} y={360} w={520} h={680} rot={-3} delay={0.1} />
-    <Leaf x={170} y={330} s={1.2} rot={-30} delay={0.25} />
-    <Shield x={690} y={940} s={1} delay={0.3} />
-    <Title text={sc.title} y={1090} size={82} delay={0.35} hi={sc.hi} />
-    <Brand x={340} y={1300} delay={0.5} />
-    {sc.sub && <div style={{position: 'absolute', left: 90, width: 800, top: 1400, textAlign: 'center', fontFamily: HAND, fontSize: 30, color: P.soft}}>{sc.sub}</div>}
+    <PhotoCard img={sc.img!} x={240} y={270} w={520} h={600} rot={-3} delay={0.1} />
+    <Leaf x={170} y={300} s={1.2} rot={-30} delay={0.25} />
+    <Shield x={690} y={800} s={1} delay={0.3} />
+    <Title text={sc.title} y={890} size={82} delay={0.35} hi={sc.hi} />
+    <Brand x={340} y={1095} delay={0.5} />
+    {sc.sub && <div style={{position: 'absolute', left: 130, width: 720, top: 1170, textAlign: 'center', fontFamily: HAND, fontSize: 28, color: P.soft}}>{sc.sub}</div>}
   </AbsoluteFill>
 );
 
@@ -318,15 +318,16 @@ const Caption: React.FC<{caps: VideoData['caps']}> = ({caps}) => {
   const c = caps.find((c) => t >= c.s && t < c.e);
   if (!c) return null;
   return (
-    <div style={{position: 'absolute', left: 110, width: 760, top: 1590, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: 'rgba(255,255,255,.95)', borderLeft: `10px solid ${P.leaf}`, borderRadius: 22, padding: '12px 28px', fontFamily: TITLE, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: P.ink, textAlign: 'center', boxShadow: '0 6px 14px rgba(75,63,158,.15)'}}>{c.t}</div>
+    <div style={{position: 'absolute', left: 130, width: 720, top: 1215, height: 160, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}>
+      <div style={{background: 'rgba(255,255,255,.95)', borderLeft: `10px solid ${P.leaf}`, borderRadius: 22, padding: '10px 22px', fontFamily: TITLE, fontWeight: 600, fontSize: 36, lineHeight: 1.2, color: P.ink, textAlign: 'center', boxShadow: '0 6px 14px rgba(75,63,158,.15)'}}>{c.t}</div>
     </div>
   );
 };
 
-const SceneWrap: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
+const OV = 10; // frames chồng nhau giữa 2 cảnh để cross-dissolve mượt
+const SceneWrap: React.FC<{dur: number; first?: boolean; children: React.ReactNode}> = ({dur, first, children}) => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, 8, dur - 6, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = first ? 1 : interpolate(f, [0, OV], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const z = interpolate(f, [0, dur], [1, 1.03]);
   return <AbsoluteFill style={{opacity: o, transform: `scale(${z})`}}>{children}</AbsoluteFill>;
 };
@@ -336,9 +337,10 @@ export const Fresh: React.FC<{data: VideoData}> = ({data}) => {
   return (
     <AbsoluteFill style={{background: P.bg}}>
       {data.scenes.map((sc, i) => {
-        const from = Math.round(sc.s * fps); const dur = Math.round((sc.e - sc.s) * fps);
+        const first = i === 0;
+        const from = Math.max(0, Math.round(sc.s * fps) - (first ? 0 : OV)); const dur = Math.round(sc.e * fps) - from;
         const Comp = ({cover: Cover, tip: Tip, check: Check, end: End, full: Full} as any)[sc.kind];
-        return <Sequence key={i} from={from} durationInFrames={dur}><SceneWrap dur={dur}><Comp sc={sc} /></SceneWrap></Sequence>;
+        return <Sequence key={i} from={from} durationInFrames={dur}><SceneWrap dur={dur} first={first}><Comp sc={sc} /></SceneWrap></Sequence>;
       })}
       <Caption caps={data.caps} />
       {data.audio && <Audio src={staticFile(data.audio)} />}

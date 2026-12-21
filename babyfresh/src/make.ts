@@ -13,5 +13,7 @@ export const makeCaps = (script: string, dur: number, lead = 0.15) => {
   return parts.map((p) => { const d = ((p.length + 4) / total) * span; const c = {s: t, e: t + d, t: p.replace(/[,.]$/, '')}; t += d; return c; });
 };
 
-export const v = (id: string, audio: string, dur: number, script: string, scenes: Scene[]): VideoData => ({id, audio, dur, scenes, caps: makeCaps(script, dur)});
+export type Cap = {s: number; e: number; t: string};
+// script là chuỗi = chia phụ đề theo ký tự; mảng {s,e,t} = phụ đề đã căn theo mốc từng từ của voice (nên dùng khi có mp3 thật).
+export const v = (id: string, audio: string, dur: number, script: string | Cap[], scenes: Scene[]): VideoData => ({id, audio, dur, scenes, caps: typeof script === 'string' ? makeCaps(script, dur) : script});
 
